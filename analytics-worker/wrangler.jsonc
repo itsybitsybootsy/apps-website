@@ -19,7 +19,7 @@
       "binding": "DB",
       "database_name": "skinmetrics-site-analytics",
       // Replaced by setup.sh after `wrangler d1 create --jurisdiction eu`.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "cc36dec7-7a90-4853-bf17-267eeb879636",
       "migrations_dir": "migrations"
     }
   ],
