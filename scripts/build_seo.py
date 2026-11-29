@@ -77,8 +77,11 @@ def faq_pairs(strings):
 def seo_block(code, strings, canonical, codes):
     title, description = strings['meta.title'], strings['meta.description']
     graph = [
-        {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Q Systems', 'url': SITE + '/',
-         'logo': LOGO, 'email': 'hello@q-systems.app'},
+        {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'QSYS GmbH',
+         'legalName': 'QSYS GmbH', 'alternateName': 'QSYS', 'url': SITE + '/', 'logo': LOGO,
+         'email': 'contact.qsystems@gmail.com', 'duns': '303269840',
+         'address': {'@type': 'PostalAddress', 'streetAddress': 'Gisela-Legath-Gasse 5/1',
+                     'postalCode': '1220', 'addressLocality': 'Wien', 'addressCountry': 'AT'}},
         {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Skinmetrics',
          'alternateName': BRAND_ALIASES, 'url': SITE + '/', 'publisher': {'@id': SITE + '/#org'}},
         {'@type': 'WebPage', '@id': canonical + '#page', 'url': canonical, 'name': title,
