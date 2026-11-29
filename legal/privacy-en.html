@@ -7,7 +7,7 @@
 <meta name="description" content="Privacy Policy of QSYS GmbH for the website and Skinmetrics. GDPR, Austria." />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href="https://skinmetrics.app/legal/privacy-en.html" />
-<link rel="stylesheet" href="../assets/css/legal.css?v=2" />
+<link rel="stylesheet" href="../assets/css/legal.css?v=3" />
 <link rel="icon" href="../assets/img/favicon.png" type="image/png" />
 </head>
 <body class="legal-doc">
@@ -48,7 +48,7 @@
         <ol>
           <li><a href="#verantwortlicher">Controller and contact</a></li>
           <li><a href="#geltungsbereich">Scope and basic principle</a></li>
-          <li><a href="#website">This website</a></li>
+          <li><a href="#website">This website</a> (<a href="#reichweitenmessung">Our own audience measurement</a>)</li>
           <li><a href="#kontakt">Contacting us by email</a></li>
           <li><a href="#apps">The apps in detail</a> (<a href="#ds-skinmetrics">Skinmetrics</a>, <a href="#nutzungsstatistik">Usage statistics</a>)</li>
           <li><a href="#empfaenger">Recipients and transfers to third countries</a></li>
@@ -138,7 +138,7 @@
 
       <p>This website is a purely static site and is delivered via <strong>GitHub Pages</strong>, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (a subsidiary of Microsoft Corporation). According to GitHub's privacy statement, GitHub B.V. (Netherlands) also acts as a controller toward users in the EEA.</p>
 
-      <p>There is <strong>no server of our own</strong>, no server-side scripts, no database, no contact form and no comment function. The site consists of HTML, CSS and — where present — JavaScript that runs exclusively in the browser. Fonts are system fonts; no Google Fonts, no external libraries, no external images and no advertising services are loaded. The only third-party resource loaded is the Cloudflare analytics script (see below).</p>
+      <p>For delivering the pages there is <strong>no server of our own</strong>, no server-side scripts, no contact form and no comment function. The site consists of HTML, CSS and JavaScript that runs in the browser. Fonts are system fonts; no Google Fonts, no external libraries, no external images and no advertising services are loaded. The Cloudflare analytics script is loaded as a third-party resource (see below). For our own audience measurement, a script of this site also sends measurement data to a Cloudflare Worker with a database that we operate (see below); that service does not deliver any page content.</p>
 
       <h4>What data GitHub processes when you visit</h4>
 
@@ -169,7 +169,7 @@
 
       <h3>No cookies, no cookie banner</h3>
 
-      <p>This website sets <strong>no cookies</strong> and uses neither Local Storage nor Session Storage nor fingerprinting or comparable techniques. The audience measurement (see below) works without cookies and without storage on your device.</p>
+      <p>This website sets <strong>no cookies</strong> and uses neither Session Storage nor fingerprinting or comparable techniques. The audience measurement (see below) works without cookies and without storage on your device. We place only two entries without an identifier in your browser's local storage, both only after you act: if you pick a language in the language menu, the website remembers that choice (solely to show the site in your language, <span class="lawtag">§ 165 (3) TKG</span>). And if you object to our own audience measurement (button in the section "Our own audience measurement"), a single entry without an identifier is placed in your browser's local storage so that your objection is honoured.</p>
 
       <p>We have checked this:</p>
 
@@ -192,6 +192,36 @@
       <p><strong>Purpose and legal basis:</strong> Improving the website and evaluating reach; legitimate interest under <span class="lawtag">Art. 6 (1) f GDPR</span>. Since nothing is stored on or read from your end device, in our assessment no consent under <span class="lawtag">§ 165 (3) TKG 2021</span> is required. You can object to the measurement (Art. 21 GDPR), e.g. by email to us or by using a script or tracking blocker in your browser.</p>
 
       <p><strong>Role and third country:</strong> Cloudflare processes the data on our behalf; according to its wording, Cloudflare's Data Processing Addendum is part of the main agreement (including the self-serve terms). The transfer to the USA is based on the EU-U.S. Data Privacy Framework insofar as Cloudflare is certified (Cloudflare states that it is certified under the framework) and otherwise, or additionally, on the standard contractual clauses in Cloudflare's Data Processing Addendum (<span class="lawtag">Art. 46 (2) lit. c GDPR</span>). Cloudflare's privacy policy: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>.</p>
+
+      <h3 id="reichweitenmessung">Our own audience measurement without cookies</h3>
+
+      <p>In addition to Cloudflare Web Analytics, we measure the use of this website with a cookieless method of our own. We want to understand which parts of the page are read, and to improve it. No cookies are set, no identifiers are stored on your device and no cross-device profiles are created. No third parties are used for analytics or advertising. Your browser sends the measurement data to a service operated by QSYS GmbH on Cloudflare Workers (address <code>skinmetrics-site.contact-qsystems.workers.dev</code>); the controller is QSYS GmbH (see <a href="#verantwortlicher">section 1</a>).</p>
+
+      <p>For each page view, the following is processed:</p>
+
+      <ul>
+        <li>the page viewed (including its language version), the previous page of this website, the referring website (without parameters) and campaign parameters (<code>utm_*</code>); for ad clicks only that a click parameter was present, not its value</li>
+        <li>time spent, time per page section, scroll depth and scrolling behaviour, clicks on links and buttons (including the click position within the page section, e.g. on the App Store button), copy actions (without the copied text) and use of the contact options</li>
+        <li>load times and technical error messages of the page</li>
+        <li>rounded window size, pixel density, input type (touch or mouse), language, colour and motion settings of the browser, and connection type</li>
+        <li>derived from the IP address: country, region, city, time zone and network operator or organisation (e.g. internet provider or company)</li>
+        <li>derived from the browser identification: browser, operating system and device class (smartphone, tablet or computer)</li>
+      </ul>
+
+      <p>Your IP address and the full browser identification are <strong>not stored</strong>. Your browser transmits them technically when it sends the measurement data; the service uses them only to derive the details above and to form the hash value. To be able to count the visitors of a day, we form a hash value from the IP address, the browser identification and a random value that is newly generated every day. The random value is deleted when the day ends; afterwards the hash value can no longer be assigned to an IP address, and visits on different days cannot be linked.</p>
+
+      <p><strong>Storage location and third country:</strong> The data is stored in a Cloudflare database (Cloudflare D1) located in the EU (jurisdiction "EU") and is deleted automatically after <strong>25 months</strong>. Because Cloudflare, Inc. is a US company, access from the USA cannot be ruled out. The basis is <span class="lawtag">Art. 45 GDPR</span> (Cloudflare states that it is certified under the EU-U.S. Data Privacy Framework), additionally <span class="lawtag">Art. 46 GDPR</span> (standard contractual clauses in Cloudflare's Data Processing Addendum).</p>
+
+      <p><strong>Purpose and legal basis:</strong> Improving our website; legitimate interest under <span class="lawtag">Art. 6 (1) f GDPR</span>. For the measurement, no information on your end device is accessed, and no information is stored on it; in our assessment no consent under <span class="lawtag">§ 165 (3) TKG 2021</span> is therefore required.</p>
+
+      <p><strong>Objection:</strong> You can object to the measurement at any time (<span class="lawtag">Art. 21 GDPR</span>), including by email to <a href="mailto:contact.qsystems@gmail.com">contact.qsystems@gmail.com</a>. If your browser sends the "Global Privacy Control" or "Do Not Track" signal, no measurement takes place. Alternatively, you can switch the measurement off in this browser here:</p>
+
+      <p class="optout" data-sm-optout-wrap hidden>
+        <button type="button" data-sm-optout data-label-off="Turn off audience measurement in this browser" data-label-on="Turn audience measurement back on"></button>
+        <span role="status" data-sm-optout-status data-text-on="Measurement is active." data-text-off="Measurement is off. A single entry without an identifier is stored in your browser's local storage for this." data-text-signal="Measurement is off because your browser sends &quot;Global Privacy Control&quot; or &quot;Do Not Track&quot;."></span>
+      </p>
+
+      <p>The entry in your browser's local storage is created only at your express request and serves solely to honour your objection on later visits; it is not read or used for the measurement. Without JavaScript, no measurement takes place.</p>
 
       <h3>External links</h3>
 
@@ -538,6 +568,16 @@
         <li><strong>Data:</strong> Page view, referrer, browser/device type, country, performance metrics; IP address when the connection is established. No cookies.</li>
       </ul>
 
+      <h3>Cloudflare — our own audience measurement of this website (Workers, D1)</h3>
+
+      <ul>
+        <li><strong>Recipient:</strong> Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA — as infrastructure provider for the service <code>skinmetrics-site</code> (Cloudflare Worker with D1 database) operated by QSYS GmbH in QSYS GmbH's Cloudflare account.</li>
+        <li><strong>Area concerned:</strong> this website only, none of the apps.</li>
+        <li><strong>Data:</strong> the details named in the section <a href="#reichweitenmessung">Our own audience measurement without cookies</a>. The IP address is technically visible to Cloudflare as infrastructure provider; we do not store it, nor the full browser identification. No cookies.</li>
+        <li><strong>Role:</strong> Processor of QSYS GmbH <span class="lawtag">Art. 28 GDPR</span>. According to its wording, Cloudflare's Data Processing Addendum is part of the main agreement, which includes the self-serve terms.</li>
+        <li><strong>Third country:</strong> Storage in the EU (D1 jurisdiction "EU"); access by Cloudflare, Inc. from the USA is possible. Basis: <span class="lawtag">Art. 45 GDPR</span> (Cloudflare states that it is certified under the EU-U.S. Data Privacy Framework), additionally <span class="lawtag">Art. 46 GDPR</span> (standard contractual clauses in Cloudflare's Data Processing Addendum).</li>
+      </ul>
+
       <h3>Other possible recipients</h3>
 
       <ul>
@@ -545,7 +585,7 @@
         <li><strong>Authorities and courts:</strong> insofar as we are legally obliged to provide information, <span class="lawtag">Art. 6 (1) c GDPR</span>.</li>
       </ul>
 
-      <p>There are no other recipients. In particular, there are <strong>no advertising networks, no data brokers and no attribution services</strong>. For the audience measurement of this website (not of the apps), we use Cloudflare Web Analytics, see <a href="#website">This website</a>. When you click product links in Skinmetrics, the respective target page opens directly in your browser; details on this are in the chapter <a href="#ds-skinmetrics">Skinmetrics</a>.</p>
+      <p>There are no other recipients. In particular, there are <strong>no advertising networks, no data brokers and no attribution services</strong>. For the audience measurement of this website (not of the apps), we use Cloudflare Web Analytics and a measurement of our own that runs on Cloudflare Workers, see <a href="#website">This website</a>. When you click product links in Skinmetrics, the respective target page opens directly in your browser; details on this are in the chapter <a href="#ds-skinmetrics">Skinmetrics</a>.</p>
 
       <h2 id="speicherdauer">7 &middot; Storage period</h2>
 
@@ -555,6 +595,7 @@
         <li><strong>Data in the app:</strong> All app content is stored in the local database on your device. It stays there until you delete it yourself ("Clear All Data") or uninstall the app. When the app is deleted, iOS removes the entire app container including the database and the photos. There is <strong>no server-side copy of your content at QSYS GmbH</strong>.</li>
         <li><strong>Relay service:</strong> Images, prompts and responses are not stored. The pseudonymous App Attest identifier (key ID, public key, counter) is deleted after <strong>180 days without use</strong>; quota counters expire within one day; IP addresses are used only as a daily rotating salted hash for request limiting.</li>
         <li><strong>Usage statistics (only with consent):</strong> Raw events are <strong>deleted automatically after 14 months</strong>. Unsent events on the device are deleted upon withdrawal, events buffered before your decision are deleted if you decline. With "Delete analytics data" or "Clear All Data" you delete the server-side records of your installation immediately; on request we delete them by email.</li>
+        <li><strong>Our own audience measurement of the website:</strong> The measurement data is <strong>deleted automatically after 25 months</strong>. The daily random value for the hash is deleted when the day ends; the IP address and the full browser identification are not stored. The objection entry stays in your browser until you revert it with the button or clear the site data.</li>
         <li><strong>Email correspondence:</strong> see <a href="#kontakt">Contacting us by email</a>.</li>
         <li><strong>Server logs of the website:</strong> are held by GitHub. GitHub publishes no specific period for this; we have no access to them and cannot delete them.</li>
         <li><strong>Content transmitted to OpenRouter and model providers:</strong> We only request providers that commit to non-storage and non-use for training (zero data retention). Beyond that, their rules apply; for OpenRouter's own logging, see the section "What OpenRouter and the model providers do".</li>
@@ -743,6 +784,7 @@
   </div>
 </footer>
 
+<script src="/assets/js/analytics.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "854a4d1ae3cc4b05836044b8bea45467"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
