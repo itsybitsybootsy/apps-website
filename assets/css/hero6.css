@@ -113,3 +113,6 @@ html[data-g="f"] .hero6-photo { --subject-scale:.86; --subject-shift:-2.1%; }
   html.h6-on body { background:#fff; }
   .hero6 { height:100vh; height:100svh; height:100dvh; contain:layout style paint; }
 }
+
+/* Pre-launch: a quiet "coming soon" pill instead of the App Store badge. */
+.hero6-cta .coming-soon-pill { display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:999px; background:rgba(255,255,255,.12); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.2); color:#f4f7f3; font-size:15px; font-weight:600; letter-spacing:-.01em; text-decoration:none; white-space:nowrap; }

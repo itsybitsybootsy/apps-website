@@ -129,3 +129,6 @@
   .closing-try-note { text-align:center; }
   html:not([lang="de"]) .closing h2 { white-space:normal; overflow-wrap:break-word; }
 }
+
+/* Pre-launch: replaces the App Store badge in the download section. */
+.coming-soon-note { margin:0; color:#4f6654; font-size:16px; font-weight:600; letter-spacing:-.01em; }
