@@ -26,7 +26,7 @@ assert(page.includes('assets/js/hero6.js?v=12'));
 assert(page.indexOf('assets/js/i18n.js')<page.indexOf('assets/js/mobile-story.js'));
 console.log('PASS all '+catalog.languages.length+' catalogues are complete; labels, assets and all three controls are wired');
 
-function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/?ref=test#fragen',blocked=false,pinned=null}={}){
+function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/?ref=test#fragen',blocked=false,pinned=null,userAgent='Mozilla/5.0 (Macintosh) Safari/605.1.15'}={}){
   const store=new Map(saved?[['skinmetrics.language',saved]]:[]),events=new Map();
   const currentLabels=[{textContent:''}];
   const icon={},text={nodeType:3,nodeValue:'Datenschutz '};
@@ -36,7 +36,7 @@ function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/
   const document={documentElement:{classList:{add(){}},lang:'de',dir:'ltr',getAttribute(n){return n==='data-static-locale'?(pinned||null):null;}},createElement:()=>({}),
     querySelectorAll(s){return s==='[data-language-current]'?currentLabels:s==='.store-badge img'?images:s==='.play-store-badge img'?play:[labelled,aria];},dispatchEvent(e){this.lastEvent=e;}};
   const window={SkinmetricsCatalog:catalog,location:{href:url},history:{replaceState(a,b,u){window.location.href=u;}},addEventListener:(n,f)=>events.set(n,f)};
-  const navigator={languages,language:languages[0]};
+  const navigator={languages,language:languages[0],userAgent};
   const localStorage={getItem(k){if(blocked)throw Error('blocked');return store.get(k)||null;},setItem(k,v){if(blocked)throw Error('blocked');store.set(k,v);},removeItem(k){if(blocked)throw Error('blocked');store.delete(k);}};
   vm.runInNewContext(runtime,{window,document,navigator,localStorage,URL,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}}});
   return {window,document,navigator,store,currentLabels,events,images,play,text,icon,labelled,aria,api:window.SkinmetricsI18n};
@@ -76,6 +76,17 @@ function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/
   assert.equal(t.api.getLocale(),'en');assert.equal(t.document.documentElement.lang,'en');
   t.api.select('pt-BR',true);assert.equal(t.window.location.href,'/pt-br/');assert.equal(t.store.get('skinmetrics.language'),'pt-BR');
   t.api.select('auto',true);assert.equal(t.window.location.href,'/');
+  t.api.select('de',true);assert.equal(t.window.location.href,'/','German lives at the root URL, not /de/');
   console.log('PASS pinned per-language pages ignore saved language and navigate to the chosen language URL');
+}
+{
+  const googlebot='Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
+  const bot=setup({languages:['en-US'],userAgent:googlebot,url:'https://skinmetrics.example/?lang=fr'});
+  assert.equal(bot.api.getLocale(),'de','crawlers see the German root page they index');
+  const pinnedBot=setup({languages:['en-US'],userAgent:googlebot,pinned:'fr',url:'https://skinmetrics.example/fr/'});
+  assert.equal(pinnedBot.api.getLocale(),'fr','language pages keep their own language for crawlers');
+  const person=setup({languages:['en-US'],userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1'});
+  assert.equal(person.api.getLocale(),'en','people still get their browser language on the root page');
+  console.log('PASS crawlers render the root page in German; people keep automatic language detection');
 }
 console.log('Internationalisation checks passed.');

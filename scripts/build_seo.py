@@ -8,17 +8,28 @@ Run after scripts/build_locales.py (it reads assets/js/locales.js):
   This script only refreshes the block between the seo markers in its <head>.
 - /<lang>/index.html are fully translated copies of index.html so search engines
   see real text and can index every language under its own URL.
+- German lives at the root URL only. /de/ is a redirect stub to / so Google does not
+  see two identical German pages competing for the same queries.
 Requires beautifulsoup4 (build-time only; the published site needs no build step).
 """
 from pathlib import Path
 import datetime
 import json
 import re
+import subprocess
 from bs4 import BeautifulSoup, NavigableString
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://skinmetrics.app'
 OG_IMAGE = SITE + '/assets/img/og.jpg'
+LOGO = SITE + '/assets/img/app-icon.png'
+ROOT_LOCALE = 'de'  # language of the hand-edited index.html served at /
+BRAND_ALIASES = ['Skin Metrics', 'SkinMetrics']  # how people actually type the brand
+SCREENSHOTS = [SITE + '/assets/img/product/' + name for name in
+               ('today-iphone17.webp', 'routine-iphone17.webp', 'progress-iphone17.webp')]
+# Indexable pages besides the landing pages (sitemap only; no hreflang cluster).
+LEGAL_PAGES = ['legal/datenschutz.html', 'legal/privacy-en.html', 'legal/agb.html',
+               'legal/terms-en.html', 'legal/impressum.html']
 START, END = '<!-- seo:start -->', '<!-- seo:end -->'
 OG_LOCALE = {
     'de': 'de_DE', 'en': 'en_US', 'fr': 'fr_FR', 'es': 'es_ES', 'it': 'it_IT',
@@ -33,7 +44,21 @@ def load_catalog():
 
 
 def page_url(code):
-    return SITE + '/' + code.lower() + '/'
+    return SITE + '/' if code == ROOT_LOCALE else SITE + '/' + code.lower() + '/'
+
+
+def lastmod(*paths):
+    """Date of the last commit touching any of the paths, so lastmod stays truthful."""
+    today = datetime.date.today().isoformat()
+    try:
+        def git(*args):
+            return subprocess.run(['git', *args, '--', *paths], cwd=ROOT, capture_output=True,
+                                  text=True, check=True).stdout.strip()
+        if git('status', '--porcelain'):  # edited but not committed yet: it ships today
+            return today
+        return git('log', '-1', '--format=%cs') or today
+    except (OSError, subprocess.CalledProcessError):
+        return today
 
 
 def esc(value):
@@ -53,12 +78,16 @@ def seo_block(code, strings, canonical, codes):
     title, description = strings['meta.title'], strings['meta.description']
     graph = [
         {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Q Systems', 'url': SITE + '/',
-         'email': 'hello@q-systems.app'},
-        {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Skinmetrics', 'url': SITE + '/',
-         'publisher': {'@id': SITE + '/#org'}},
+         'logo': LOGO, 'email': 'hello@q-systems.app'},
+        {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Skinmetrics',
+         'alternateName': BRAND_ALIASES, 'url': SITE + '/', 'publisher': {'@id': SITE + '/#org'}},
+        {'@type': 'WebPage', '@id': canonical + '#page', 'url': canonical, 'name': title,
+         'description': description, 'inLanguage': code, 'isPartOf': {'@id': SITE + '/#site'},
+         'about': {'@id': SITE + '/#app'}, 'primaryImageOfPage': OG_IMAGE},
         {'@type': 'MobileApplication', '@id': SITE + '/#app', 'name': 'Skinmetrics',
-         'operatingSystem': 'iOS', 'applicationCategory': 'HealthApplication',
-         'description': description, 'image': OG_IMAGE, 'url': canonical, 'inLanguage': code,
+         'alternateName': BRAND_ALIASES, 'operatingSystem': 'iOS',
+         'applicationCategory': 'HealthApplication', 'description': description,
+         'image': OG_IMAGE, 'screenshot': SCREENSHOTS, 'url': canonical, 'inLanguage': code,
          'publisher': {'@id': SITE + '/#org'}},
     ]
     pairs = faq_pairs(strings)
@@ -68,7 +97,8 @@ def seo_block(code, strings, canonical, codes):
             for q, a in pairs]})
     ld = json.dumps({'@context': 'https://schema.org', '@graph': graph},
                     ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    lines = [START, f'<link rel="canonical" href="{canonical}" />']
+    lines = [START, '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />',
+             f'<link rel="canonical" href="{canonical}" />']
     for other in codes:
         lines.append(f'<link rel="alternate" hreflang="{other}" href="{page_url(other)}" />')
     lines.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}/" />')
@@ -82,6 +112,8 @@ def seo_block(code, strings, canonical, codes):
         '<meta property="og:image:width" content="1200" />',
         '<meta property="og:image:height" content="630" />',
         f'<meta property="og:locale" content="{OG_LOCALE.get(code, "en_US")}" />',
+        *(f'<meta property="og:locale:alternate" content="{OG_LOCALE[o]}" />'
+          for o in codes if o != code and o in OG_LOCALE),
         '<meta name="twitter:card" content="summary_large_image" />',
         f'<meta name="twitter:title" content="{esc(title)}" />',
         f'<meta name="twitter:description" content="{esc(description)}" />',
@@ -131,13 +163,16 @@ def main():
     source = (ROOT / 'index.html').read_text()
     source = re.sub(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', '', source, flags=re.S)
 
-    # Root page: German source text, language auto-detected in the browser -> x-default.
-    de = catalog['locales']['de']
-    block = seo_block('de', de, SITE + '/', codes)
+    # Root page: German source text, language auto-detected in the browser for people
+    # (crawlers always get German, see assets/js/i18n.js) -> hreflang de + x-default.
+    block = seo_block(ROOT_LOCALE, catalog['locales'][ROOT_LOCALE], SITE + '/', codes)
     root = source.replace('</head>', block + '\n</head>', 1)
     (ROOT / 'index.html').write_text(root)
 
     for code in codes:
+        if code == ROOT_LOCALE:
+            write_root_redirect(ROOT / code.lower())
+            continue
         soup = BeautifulSoup(source, 'html.parser')
         strings, language = catalog['locales'][code], languages[code]
         html = soup.html
@@ -151,20 +186,34 @@ def main():
         out.mkdir(exist_ok=True)
         (out / 'index.html').write_text('<!DOCTYPE html>\n' + str(soup.html) + '\n')
 
-    today = datetime.date.today().isoformat()
     alternates = ''.join(
         f'<xhtml:link rel="alternate" hreflang="{c}" href="{page_url(c)}"/>' for c in codes
     ) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>'
-    urls = [(SITE + '/', '1.0')] + [(page_url(c), '0.8') for c in codes]
+    shared = ['index.html', 'assets/img/product', 'assets/img/hero']
     body = ''.join(
-        f'<url><loc>{loc}</loc><lastmod>{today}</lastmod><priority>{prio}</priority>{alternates}</url>\n'
-        for loc, prio in urls)
+        f'<url><loc>{page_url(c)}</loc><lastmod>{lastmod(*shared, f"assets/i18n/{c}.json")}</lastmod>'
+        f'{alternates}</url>\n' for c in codes)
+    body += ''.join(
+        f'<url><loc>{SITE}/{path}</loc><lastmod>{lastmod(path)}</lastmod></url>\n'
+        for path in LEGAL_PAGES)
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + body + '</urlset>\n')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-    print(f'{len(codes)} language pages + root, sitemap.xml, robots.txt')
+    print(f'{len(codes) - 1} language pages + root ({ROOT_LOCALE}), sitemap.xml, robots.txt')
+
+
+def write_root_redirect(out):
+    """/de/ used to be a second copy of the German root page; send it (and its links) to /."""
+    out.mkdir(exist_ok=True)
+    (out / 'index.html').write_text(
+        '<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="UTF-8" />\n'
+        '<meta http-equiv="refresh" content="0; url=/" />\n'
+        f'<link rel="canonical" href="{SITE}/" />\n'
+        '<title>Skinmetrics</title>\n'
+        "<script>location.replace('/' + location.search + location.hash);</script>\n"
+        '</head>\n<body><p><a href="/">Weiter zu Skinmetrics</a></p></body>\n</html>\n')
 
 
 if __name__ == '__main__':

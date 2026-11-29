@@ -7,6 +7,11 @@
   var languages = catalog.languages;
   var locale = 'en', choice = 'auto';
   var pinned = document.documentElement.getAttribute('data-static-locale');
+  // The root URL is the German page in search results (hreflang de + x-default). Crawlers
+  // render with an English browser locale; translating for them would make / look like a
+  // copy of /en/. People still get their own language.
+  var crawler = /googlebot|google-inspectiontool|googleother|bingbot|bingpreview|yandexbot|baiduspider|duckduckbot|applebot|petalbot|slurp|lighthouse|facebookexternalhit|crawler|spider/i;
+  if (!pinned && crawler.test((typeof navigator !== 'undefined' && navigator.userAgent) || '')) pinned = 'de';
   function resolve(value) {
     var tag = String(value || '').replace(/_/g, '-').toLowerCase();
     if (/^zh(?:-|$)/.test(tag)) {
@@ -58,7 +63,7 @@
     if (pinned && remember && choice !== pinned) {
       // Static per-language pages: switching language means going to that language's URL.
       try { if (choice === 'auto') localStorage.removeItem(storageKey); else localStorage.setItem(storageKey, choice); } catch (_) {}
-      window.location.href = choice === 'auto' ? '/' : '/' + choice.toLowerCase() + '/';
+      window.location.href = choice === 'auto' || choice === 'de' ? '/' : '/' + choice.toLowerCase() + '/';
       return;
     }
     locale = choice === 'auto' ? browserLocale() : choice;
