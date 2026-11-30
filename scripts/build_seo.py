@@ -79,7 +79,7 @@ def seo_block(code, strings, canonical, codes):
     graph = [
         {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'QSYS GmbH',
          'legalName': 'QSYS GmbH', 'alternateName': 'QSYS', 'url': SITE + '/', 'logo': LOGO,
-         'email': 'contact.qsystems@gmail.com', 'duns': '303269840',
+         'email': 'support@skinmetrics.app', 'duns': '303269840',
          'address': {'@type': 'PostalAddress', 'streetAddress': 'Gisela-Legath-Gasse 5/1',
                      'postalCode': '1220', 'addressLocality': 'Wien', 'addressCountry': 'AT'}},
         {'@type': 'WebSite', '@id': SITE + '/#site', 'name': 'Skinmetrics',
