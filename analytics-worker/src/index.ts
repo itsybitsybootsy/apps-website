@@ -5,7 +5,7 @@ import { BEACON_PATH } from "./payload";
 import { ingest, MAX_BODY } from "./ingest";
 import { renderStats } from "./stats";
 import { rotate } from "./maintenance";
-import { allowedOrigin, siteOrigin, type Env } from "./env";
+import { allowedOrigin, type Env } from "./env";
 
 export default {
   async fetch(request, env, ctx): Promise<Response> {
@@ -49,7 +49,7 @@ export default {
           headers: { "WWW-Authenticate": 'Basic realm="Skinmetrics stats"', "X-Robots-Tag": "noindex" },
         });
       }
-      const res = await renderStats(env.DB, url, siteOrigin(env));
+      const res = await renderStats(env.DB, url);
       const headers = new Headers(res.headers);
       headers.set("Cache-Control", "no-store");
       headers.set("X-Robots-Tag", "noindex");

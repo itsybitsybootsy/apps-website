@@ -1,13 +1,6 @@
 // Beacon ingestion: validate, enrich with Cloudflare request metadata, upsert
 // one row per page view. Never stores the IP address or the raw user agent.
-import {
-  SCHEMA_VERSION,
-  SCROLL_BANDS,
-  ATT_SLOTS,
-  type Beacon,
-  type Interaction,
-  type SectionStat,
-} from "./payload";
+import { SCHEMA_VERSION, type Beacon, type Interaction } from "./payload";
 import { siteOrigin, type Env } from "./env";
 import { isBot, parseUA } from "./ua";
 import { randomHex, utcDay } from "./maintenance";
@@ -43,46 +36,26 @@ export async function ingest(request: Request, text: string, env: Env): Promise<
 
   const [ref_host, ref_path] = splitRef(b.ref);
   const { lang: pageLang, home } = pageInfo(b.path);
-  // Conversion: App Store / Play click, mailto click or email copy.
-  const contact = b.ix.find((i) => i.k === "store" || i.k === "mailto" || i.k === "copy-email");
-  const count = (k: string) => b.ix.filter((i) => i.k === k).length;
-  const data = JSON.stringify({
-    sections: b.sections,
-    bands: b.bands,
-    att: b.att,
-    order: b.order,
-    ix: b.ix,
-    dev: b.dev,
-    perf: b.perf,
-    err: b.err,
-  });
+  // Conversion: a mailto click.
+  const contact = b.ix.find((i) => i.k === "mailto");
+  const data = JSON.stringify({ ix: b.ix });
 
   await env.DB.prepare(
     `INSERT INTO views (
       day, id, ts, hour_utc, hour_local, weekday, vid, parts, path, page_lang, is_home, prev_path, seq, is_404,
       ref_host, ref_path, utm_source, utm_medium, utm_campaign, utm_term, utm_content, ad_click,
-      country, region, city, continent, tz, eu, asn, as_org,
-      browser, browser_ver, os, device, lang, vw, vh, dpr, pointer,
-      t_total, t_visible, t_engaged, hidden_count, max_depth, scroll_stops, scroll_ups,
-      clicks, rage, dead, contact, contact_kind, contact_ms, errors,
-      ttfb, fcp, lcp, cls, inp, data
-    ) VALUES (${Array(59).fill("?").join(",")})
+      country, region, continent, tz, eu,
+      browser, browser_ver, os, device,
+      t_total, t_visible, clicks, contact, contact_kind, contact_ms, data
+    ) VALUES (${Array(38).fill("?").join(",")})
     ON CONFLICT (day, id) DO UPDATE SET
       parts = MAX(views.parts, excluded.parts),
       t_total = MAX(views.t_total, excluded.t_total),
       t_visible = MAX(views.t_visible, excluded.t_visible),
-      t_engaged = MAX(views.t_engaged, excluded.t_engaged),
-      hidden_count = MAX(views.hidden_count, excluded.hidden_count),
-      max_depth = MAX(views.max_depth, excluded.max_depth),
-      scroll_stops = excluded.scroll_stops, scroll_ups = excluded.scroll_ups,
-      clicks = excluded.clicks, rage = excluded.rage, dead = excluded.dead,
+      clicks = excluded.clicks,
       contact = MAX(views.contact, excluded.contact),
       contact_kind = COALESCE(views.contact_kind, excluded.contact_kind),
       contact_ms = COALESCE(views.contact_ms, excluded.contact_ms),
-      errors = excluded.errors,
-      ttfb = COALESCE(excluded.ttfb, views.ttfb), fcp = COALESCE(excluded.fcp, views.fcp),
-      lcp = COALESCE(excluded.lcp, views.lcp), cls = COALESCE(excluded.cls, views.cls),
-      inp = COALESCE(excluded.inp, views.inp),
       data = excluded.data
     WHERE excluded.parts > views.parts`,
   )
@@ -91,17 +64,11 @@ export async function ingest(request: Request, text: string, env: Env): Promise<
       local.hour, local.weekday, vid, b.n, b.path, pageLang, home, b.prev || null, b.seq, b.is404,
       ref_host, ref_path, b.utm.source ?? null, b.utm.medium ?? null, b.utm.campaign ?? null,
       b.utm.term ?? null, b.utm.content ?? null, b.ad || null,
-      str(cf.country, 2), str(cf.region, 80), str(cf.city, 80), str(cf.continent, 2), tz || null,
-      cf.isEUCountry === "1" ? 1 : 0, typeof cf.asn === "number" ? cf.asn : null,
-      str(cf.asOrganization, 120),
-      u.browser, u.ver || null, u.os, u.device, b.dev.lang || null, b.dev.vw, b.dev.vh,
-      b.dev.dpr, b.dev.ptr,
-      b.tTotal, b.tVisible, b.tEngaged, b.hidden, b.depth, b.stops, b.ups,
-      count("click") + count("store") + count("mailto") + count("copy-email") + count("outbound") + count("nav"),
-      count("rage"), count("dead"), contact ? 1 : 0, contact?.k ?? null, contact?.t ?? null,
-      b.errors,
-      b.perf.ttfb ?? null, b.perf.fcp ?? null, b.perf.lcp ?? null, b.perf.cls ?? null,
-      b.perf.inp ?? null, data,
+      str(cf.country, 2), str(cf.region, 80), str(cf.continent, 2), tz || null,
+      cf.isEUCountry === "1" ? 1 : 0,
+      u.browser, u.ver || null, u.os, u.device,
+      b.tTotal, b.tVisible, b.ix.length, contact ? 1 : 0, contact?.k ?? null, contact?.t ?? null,
+      data,
     )
     .run();
 }
@@ -132,16 +99,11 @@ async function visitorHash(db: D1Database, ip: string, ua: string, host: string)
 // ---- validation -----------------------------------------------------------
 const int = (x: unknown, max: number, min = 0) =>
   typeof x === "number" && Number.isFinite(x) ? Math.min(max, Math.max(min, Math.round(x))) : min;
-const optInt = (x: unknown, max: number) =>
-  typeof x === "number" && Number.isFinite(x) && x >= 0 ? Math.min(max, Math.round(x)) : undefined;
 const s = (x: unknown, max: number) =>
   typeof x === "string" ? x.replace(/[\u0000-\u001f]/g, "").slice(0, max) : "";
 const str = (x: unknown, max: number) => s(x, max) || null;
-const key = (x: unknown) => s(x, 40).replace(/[^\w-]/g, "");
-const oneOf = <T extends string>(x: unknown, opts: readonly T[], d: T): T =>
-  opts.includes(x as T) ? (x as T) : d;
 const HOUR = 3_600_000;
-const KINDS = ["click", "mailto", "copy-email", "copy-text", "store", "outbound", "nav", "rage", "dead", "menu"] as const;
+const KINDS = ["click", "mailto", "outbound", "nav", "menu"] as const;
 
 function sanitize(x: unknown): Beacon | null {
   if (!x || typeof x !== "object") return null;
@@ -151,39 +113,20 @@ function sanitize(x: unknown): Beacon | null {
   const path = normPath(s(r.path, 200));
   if (!/^[\w-]{8,32}$/.test(id) || !path.startsWith("/")) return null;
 
-  const sections: Record<string, SectionStat> = {};
-  if (r.sections && typeof r.sections === "object") {
-    for (const [k, v] of Object.entries(r.sections as Record<string, unknown>).slice(0, 30)) {
-      const sv = (v ?? {}) as Record<string, unknown>;
-      const kk = key(k);
-      if (kk) sections[kk] = { v: int(sv.v, 6 * HOUR), f: int(sv.f, 6 * HOUR, -1), r: sv.r === 1 ? 1 : 0 };
-    }
-  }
   const ix: Interaction[] = Array.isArray(r.ix)
     ? r.ix.slice(0, 40).flatMap((i) => {
         const o = (i ?? {}) as Record<string, unknown>;
-        const k = oneOf(o.k, KINDS, "click");
-        const ix: Interaction = { k, l: s(o.l, 80), s: key(o.s), t: int(o.t, 6 * HOUR) };
-        const x = optInt(o.x, 1000);
-        const y = optInt(o.y, 1000);
-        if (x !== undefined && y !== undefined) Object.assign(ix, { x, y });
-        return [ix];
+        // Old cached clients also send rage/dead/copy/store kinds, section and x/y: dropped.
+        if (!KINDS.includes(o.k as (typeof KINDS)[number])) return [];
+        return [{ k: o.k as string, l: s(o.l, 80), t: int(o.t, 6 * HOUR) }];
       })
     : [];
-  const bands = Array.from({ length: SCROLL_BANDS }, (_, i) =>
-    int(Array.isArray(r.bands) ? r.bands[i] : 0, 6 * HOUR),
-  );
-  const att = Array.from({ length: ATT_SLOTS }, (_, i) =>
-    int(Array.isArray(r.att) ? r.att[i] : 0, 6 * HOUR),
-  );
   const utmIn = (r.utm ?? {}) as Record<string, unknown>;
   const utm: Beacon["utm"] = {};
   for (const f of ["source", "medium", "campaign", "term", "content"] as const) {
     const v = s(utmIn[f], 100);
     if (v) utm[f] = v;
   }
-  const p = (r.perf ?? {}) as Record<string, unknown>;
-  const d = (r.dev ?? {}) as Record<string, unknown>;
   return {
     v: SCHEMA_VERSION,
     id,
@@ -198,39 +141,7 @@ function sanitize(x: unknown): Beacon | null {
     ad: s(r.ad, 20).replace(/[^\w]/g, ""),
     tTotal: int(r.tTotal, 24 * HOUR),
     tVisible: int(r.tVisible, 24 * HOUR),
-    tEngaged: int(r.tEngaged, 24 * HOUR),
-    hidden: int(r.hidden, 1000),
-    depth: int(r.depth, 100),
-    bands,
-    att,
-    stops: int(r.stops, 10_000),
-    ups: int(r.ups, 10_000),
-    sections,
-    order: Array.isArray(r.order) ? r.order.slice(0, 30).map(key).filter(Boolean) : [],
     ix,
-    perf: {
-      ttfb: optInt(p.ttfb, 120_000),
-      fcp: optInt(p.fcp, 120_000),
-      lcp: optInt(p.lcp, 120_000),
-      cls: optInt(p.cls, 100_000),
-      inp: optInt(p.inp, 120_000),
-      load: optInt(p.load, 300_000),
-    },
-    errors: int(r.errors, 1000),
-    err: s(r.err, 200),
-    dev: {
-      vw: int(d.vw, 10_000),
-      vh: int(d.vh, 10_000),
-      dpr: Math.round(Math.min(8, Math.max(0, Number(d.dpr) || 1)) * 2) / 2,
-      ptr: oneOf(d.ptr, ["coarse", "fine", "none"] as const, "none"),
-      hover: d.hover === 1 ? 1 : 0,
-      motion: oneOf(d.motion, ["reduce", "no-preference"] as const, "no-preference"),
-      scheme: oneOf(d.scheme, ["dark", "light"] as const, "light"),
-      lang: s(d.lang, 20).replace(/[^\w-]/g, ""),
-      net: s(d.net, 10).replace(/[^\w-]/g, ""),
-      save: d.save === 1 ? 1 : 0,
-      orient: oneOf(d.orient, ["portrait", "landscape"] as const, "landscape"),
-    },
   };
 }
 
