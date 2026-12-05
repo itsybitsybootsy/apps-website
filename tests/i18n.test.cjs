@@ -20,11 +20,19 @@ assert.equal((page.match(/data-language-open/g)||[]).length,3,'menu, mobile labe
 assert(!page.includes('data-language-search'),'language picker stays search-free');
 assert(page.includes('<dialog id="language-dialog"'));
 assert(!page.includes('data-language-picker'));
-assert(page.includes('assets/css/i18n.css?v=63'));
+assert(page.includes('assets/css/i18n.css?v=64'));
 assert(page.includes('assets/css/hero6.css?v=19'));
 assert(page.includes('assets/js/hero6.js?v=12'));
 assert(page.indexOf('assets/js/i18n.js')<page.indexOf('assets/js/mobile-story.js'));
 console.log('PASS all '+catalog.languages.length+' catalogues are complete; labels, assets and all three controls are wired');
+
+const languagePaths = Array.from(catalog.languages, ({code}) => [code, code === 'de' ? '/' : `/${code.toLowerCase()}/`]);
+for (const [, href] of languagePaths) {
+  const html = fs.readFileSync(path.join(root, href.slice(1), 'index.html'), 'utf8');
+  const actual = [...html.matchAll(/<a\b[^>]*\bdata-language="([^"]+)"[^>]*>/g)].map(([tag, code]) => [code, tag.match(/\bhref="([^"]+)"/)?.[1]]);
+  assert.deepEqual(actual, languagePaths, `${href} links to every canonical language URL in the initial HTML`);
+}
+console.log('PASS every language page includes crawlable links to all canonical language URLs');
 
 function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/?ref=test#fragen',blocked=false,pinned=null,userAgent='Mozilla/5.0 (Macintosh) Safari/605.1.15'}={}){
   const store=new Map(saved?[['skinmetrics.language',saved]]:[]),events=new Map();

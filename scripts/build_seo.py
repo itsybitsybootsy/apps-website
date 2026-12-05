@@ -5,7 +5,7 @@ Run after scripts/build_locales.py (it reads assets/js/locales.js):
     python3 scripts/build_locales.py && python3 scripts/build_seo.py
 
 - index.html stays the hand-edited source (German text, auto-detects language in JS).
-  This script only refreshes the block between the seo markers in its <head>.
+  This script refreshes its SEO metadata and language links between their markers.
 - /<lang>/index.html are fully translated copies of index.html so search engines
   see real text and can index every language under its own URL.
 - German lives at the root URL only. /de/ is a redirect stub to / so Google does not
@@ -31,6 +31,8 @@ SCREENSHOTS = [SITE + '/assets/img/product/' + name for name in
 LEGAL_PAGES = ['legal/datenschutz.html', 'legal/privacy-en.html', 'legal/agb.html',
                'legal/terms-en.html', 'legal/impressum.html']
 START, END = '<!-- seo:start -->', '<!-- seo:end -->'
+LANGUAGE_LINKS_START = '<!-- language-links:start -->'
+LANGUAGE_LINKS_END = '<!-- language-links:end -->'
 OG_LOCALE = {
     'de': 'de_DE', 'en': 'en_US', 'fr': 'fr_FR', 'es': 'es_ES', 'it': 'it_IT',
     'pt-BR': 'pt_BR', 'nl': 'nl_NL', 'sv': 'sv_SE', 'da': 'da_DK', 'pl': 'pl_PL',
@@ -43,8 +45,12 @@ def load_catalog():
     return json.loads(text[text.index('{'):text.rindex('}') + 1])
 
 
+def page_path(code):
+    return '/' if code == ROOT_LOCALE else '/' + code.lower() + '/'
+
+
 def page_url(code):
-    return SITE + '/' if code == ROOT_LOCALE else SITE + '/' + code.lower() + '/'
+    return SITE + page_path(code)
 
 
 def lastmod(*paths):
@@ -64,6 +70,21 @@ def lastmod(*paths):
 def esc(value):
     return (value.replace('&', '&amp;').replace('"', '&quot;')
             .replace('<', '&lt;').replace('>', '&gt;'))
+
+
+def add_language_links(source, languages):
+    links = []
+    for language in languages:
+        code = language['code']
+        name = esc(language['name'])
+        direction = language['dir']
+        links.append(f'      <a class="language-option" data-language="{code}" '
+                     f'href="{page_path(code)}" hreflang="{code}">'
+                     f'<span class="language-option-name" lang="{code}" dir="{direction}">'
+                     f'{name}</span></a>')
+    block = '\n'.join([LANGUAGE_LINKS_START, *links, '      ' + LANGUAGE_LINKS_END])
+    pattern = re.escape(LANGUAGE_LINKS_START) + r'.*?' + re.escape(LANGUAGE_LINKS_END)
+    return re.sub(pattern, lambda _: block, source, count=1, flags=re.S)
 
 
 def faq_pairs(strings):
@@ -165,6 +186,7 @@ def main():
     codes = [item['code'] for item in catalog['languages']]
     source = (ROOT / 'index.html').read_text()
     source = re.sub(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', '', source, flags=re.S)
+    source = add_language_links(source, catalog['languages'])
 
     # Root page: German source text, language auto-detected in the browser for people
     # (crawlers always get German, see assets/js/i18n.js) -> hreflang de + x-default.
