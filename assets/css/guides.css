@@ -1,0 +1,25 @@
+/* Guide pages (Ratgeber / Guides). Builds on legal.css. */
+.nav-links{display:flex;gap:22px;align-items:center}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 18px!important;padding:0!important;font-size:.875rem;color:var(--ink3)}
+.crumbs li+li::before{content:"/";margin-right:6px;color:var(--line2)}
+.crumbs a{color:var(--ink3);text-decoration:none}
+.crumbs a:hover{color:var(--sage-dd)}
+.guide-doc .legal-hero .meta{margin-top:18px;font-size:.875rem;color:var(--ink3)}
+.guide-doc .legal ol{padding-left:1.3em}
+.guide-doc .legal table{width:100%;border-collapse:collapse;margin:22px 0;font-size:.95rem}
+.guide-cta{display:flex;gap:20px;align-items:flex-start;margin:56px 0 8px;padding:26px 28px;background:var(--paper);border-radius:var(--r-xl);box-shadow:var(--sh-1)}
+.guide-cta img{flex:none;border-radius:13px}
+.guide-cta h2{margin:0 0 6px!important;font-size:1.3rem!important}
+.guide-cta p{margin:0 0 14px}
+.guide-cta-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--forest);color:#fff!important;font-weight:600;font-size:.95rem;text-decoration:none!important}
+.guide-cta-btn:hover{background:var(--forest2)}
+.guide-disclaimer{margin-top:36px;font-size:.875rem;color:var(--ink3)}
+.sources li{font-size:.95rem}
+.guide-related{padding-top:0}
+.guide-related h2{margin-top:0;text-align:left;max-width:960px;margin-left:auto;margin-right:auto}
+.guide-related .privc .card h3,.guide-hub .card h2{font-family:var(--serif);font-size:1.25rem;line-height:1.25;margin:0 0 10px}
+.guide-hub .card h2{font-size:1.4rem}
+@media (max-width:640px){
+  .nav-links{gap:14px;font-size:.9rem}
+  .guide-cta{flex-direction:column;padding:22px}
+}

@@ -1,0 +1,74 @@
+<!--
+{"pair": "ai-skin-analysis", "title": "AI Skin Analysis Apps: What They Can and Can’t Do", "description": "AI skin analysis: what a skin analysis app can see, why scores swing with lighting, which privacy questions to ask, and when to see a dermatologist.", "h1": "AI skin analysis: what a skin analysis app can and cannot tell you", "lede": "An AI skin analyzer scores what is visible in a photo, so it can't diagnose anything or see below the surface.", "published": "2026-12-05", "sources": [{"label": "American Academy of Dermatology: How to spot melanoma, the ABCDEs", "url": "https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes"}, {"label": "NHS: Melanoma skin cancer, symptoms", "url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/symptoms/"}, {"label": "NHS: Moles", "url": "https://www.nhs.uk/conditions/moles/"}, {"label": "BMJ 2020 (PMC): Algorithm based smartphone apps to assess risk of skin cancer in adults, systematic review", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7190019/"}]}
+-->
+<p>AI skin analysis estimates how your skin looks in a photo: redness, texture, unevenness, shine. It is not a medical exam, and it can't diagnose a skin condition.</p>
+<p>Here is how these apps work, what accuracy you can reasonably expect, which privacy questions to ask, and when a dermatologist is the right call instead.</p>
+
+<h2 id="how-it-works">How photo-based skin analysis works</h2>
+<p>You take a photo of your face. A vision model, an AI trained to recognize things in images, looks for visible features: reddish areas, shiny patches, shadows in pores, differences in skin tone. It turns that into an estimate, usually a score.</p>
+<p>The model only sees pixels. It doesn't measure moisture, oil production or inflammation. It guesses those from how your skin looks. Often the guess is roughly right. Sometimes it isn't.</p>
+
+<h2 id="what-ai-can-assess">What AI can reasonably assess</h2>
+<ul>
+<li><strong>Redness:</strong> areas clearly redder than the rest of your face, like cheeks or around the nose.</li>
+<li><strong>Texture:</strong> rough spots, visible pores, small bumps.</li>
+<li><strong>Evenness:</strong> color differences, darker patches, an uneven tone.</li>
+<li><strong>Shine:</strong> whether your forehead and nose reflect a lot of light or look matte.</li>
+</ul>
+<p>You can see all of this in a mirror. The AI just rates it the same way every time. That consistency is the real value.</p>
+
+<h2 id="what-ai-cannot-do">What AI cannot do</h2>
+<ul>
+<li><strong>Diagnose disease.</strong> Whether redness is rosacea, eczema or plain irritation is something a doctor decides after an exam and a conversation.</li>
+<li><strong>See under the skin.</strong> A photo can't tell you how hydrated your skin is or how deep a breakout goes.</li>
+<li><strong>Fix bad lighting.</strong> Yellow lamps, backlight and hard shadows change what the model sees.</li>
+<li><strong>Cope with filters.</strong> A beauty filter smooths your skin before the AI looks at it. The result then says nothing about your actual skin.</li>
+</ul>
+<div class="note"><p>Skin cancer detection is a separate question. A 2020 systematic review in the BMJ found that smartphone apps for this purpose cannot be relied on to catch all melanomas, and the studies were small and weak. For moles, see a doctor, not an app.</p></div>
+
+<h2 id="lighting-and-trends">Why scores vary and trends matter more</h2>
+<p>Take a photo by the window in the morning and another in your bathroom at night. The score can change even though your skin didn't. Leftover makeup, a freshly washed face, camera distance and angle all play a part.</p>
+<p>So one score tells you little. A trend across many photos taken the same way tells you much more:</p>
+<ol>
+<li>Same time of day, ideally before your routine.</li>
+<li>Same spot, daylight by a window, no direct sun.</li>
+<li>Same distance, face straight on, hair pulled back.</li>
+<li>No filter, no makeup.</li>
+<li>Once a week is enough. Daily photos mostly show noise.</li>
+</ol>
+<p>Our guide to <a href="/en/guides/skin-progress-photos/">tracking skin progress with photos</a> covers how to make photos comparable. If you wonder when changes can show up at all, read <a href="/en/guides/how-long-skincare-takes-to-work/">how long skincare takes to work</a>. Think weeks, not days.</p>
+
+<h2 id="privacy-questions">Privacy questions to ask any skin analysis app</h2>
+<p>Face photos are personal data. Before you use an app, find out:</p>
+<ul>
+<li><strong>Where do the photos go?</strong> Do they stay on your phone or get sent to a server? If a server, whose, and in which country?</li>
+<li><strong>Do I need an account?</strong> An account usually means your data sits with the company long term.</li>
+<li><strong>Can I export everything?</strong> You should be able to take your photos and results with you, without paying.</li>
+<li><strong>Can I delete everything?</strong> Actually delete, not just deactivate the account.</li>
+<li><strong>Are there ad trackers?</strong> And is your data sold?</li>
+</ul>
+
+<h2 id="see-a-dermatologist">When to see a dermatologist instead</h2>
+<p>An app can't replace an exam. See a doctor if you notice any of these:</p>
+<ul>
+<li><strong>A changing mole.</strong> The American Academy of Dermatology uses the ABCDE rule. A: asymmetry, one half doesn't match the other. B: border that is irregular or poorly defined. C: color, several shades of tan, brown or black, or patches of red, white or blue. D: diameter, usually over 6 millimeters (about a pencil eraser). E: evolving, the spot changes in size, shape or color.</li>
+<li><strong>A mole that itches, bleeds, hurts or crusts.</strong> The NHS lists these as reasons to see a GP.</li>
+<li><strong>A new or unusual mark</strong> that hasn't gone away after a few weeks.</li>
+<li><strong>A rash that stays</strong>, spreads or itches badly.</li>
+<li><strong>A dark streak under a nail</strong> without an injury.</li>
+</ul>
+<p>Prescription ingredients like tretinoin are also a question for a doctor. If you have stubborn acne or strong redness, ask before experimenting.</p>
+
+<h2 id="how-skinmetrics-does-it">How Skinmetrics does it</h2>
+<p>Skinmetrics is an iPhone app by QSYS GmbH in Vienna, coming soon to the App Store. Android is planned for later. You take a photo. With your consent, a smaller copy of it and relevant profile info (skin type, goals and concerns, age group, routine products, and allergies and pregnancy or breastfeeding only if you provide them) go through a QSYS relay service to hosted AI models in the USA. Answers about chronic skin conditions are not sent.</p>
+<p>You get a skin score plus five values: clarity, texture, hydration, redness and evenness, along with a radar chart. The score is the AI's estimate. It can be wrong and it is not a medical measurement. Skinmetrics is not a medical device and does not diagnose.</p>
+<p>On privacy: there is no account. Your history and routine are stored encrypted on your iPhone, with no iCloud sync. You can export everything for free (a ZIP with JSON, a readable summary and photos as JPEG) and delete it anytime. No ad trackers, and your data is not sold.</p>
+<p>The point is the trend: compare check-ins and see how things move week to week. To build the routine around it, see <a href="/en/guides/skincare-routine-order/">the right order for your skincare routine</a>.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>How accurate is an AI skin analysis?</h3>
+<p>It depends on the app, the light and the photo. For visible things like redness or texture you get a rough guide. For medical questions it isn't suited. Trust trends over several weeks more than a single score.</p>
+<h3>Can a skin analysis app detect skin cancer?</h3>
+<p>Don't rely on it. The 2020 BMJ review found that such apps can't be relied on to detect all melanomas, and the evidence is weak. Have changing moles checked by a dermatologist.</p>
+<h3>Do I need an account for a skin analysis app?</h3>
+<p>Not necessarily. Some apps require one, others don't. Ask where your photos are stored and whether you can export and delete them.</p>
