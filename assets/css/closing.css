@@ -97,16 +97,6 @@
   .faq-list summary span,.faq-more-mark,.xp-panel { transition:none; }
 }
 
-.feedback-head { text-align:center; }
-.feedback .review { text-align:left; }
-.feedback .stars { color:#f5a623; }
-.feedback .rev-marquee:focus-within .rev-track { animation-play-state:paused; -webkit-animation-play-state:paused; }
-@media (prefers-reduced-motion:reduce) {
-  .feedback .rev-marquee { overflow-x:auto; }
-  .feedback .rev-track { animation:none!important; transform:none; }
-  .feedback .rev-set[aria-hidden="true"] { display:none; }
-}
-
 /* Compact download band: one heading, one store button, one quiet invitation. */
 .closing { padding:54px 32px; }
 .closing-content { display:grid; grid-template-columns:56px minmax(0,1fr) auto; align-items:center; gap:24px; width:min(980px,100%); margin-inline:auto; text-align:start; }

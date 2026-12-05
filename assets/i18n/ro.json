@@ -14,7 +14,6 @@
     "Aplicația",
     "Prezentare",
     "Funcții",
-    "Recenzii",
     "Bine de știut",
     "Datele tale",
     "Întrebări și răspunsuri",
@@ -89,18 +88,6 @@
     "Fără reclame",
     "Fără trackere publicitare. Nu îți vindem datele.",
     "Citește politica completă de confidențialitate"
-  ],
-  "reviews": [
-    "Ce spun oamenii.",
-    "Recenzii de exemplu; animația face pauză la focalizare",
-    "5 din 5 stele",
-    "4 din 5 stele",
-    "„Acum îmi verific pielea în fiecare seară. Scorul pielii e ca un joc mic și mă face să revin.”",
-    "„Când am urmărit pata aia, am văzut că urma de coș se estompa încet. Fără aplicație n-aș fi observat-o așa de clar.”",
-    "„E foarte atent gândită. Analiza durează totuși uneori cu câteva secunde mai mult decât mă așteptam.”",
-    "„În sfârșit, o aplicație care spune direct ce se întâmplă cu pozele mele. Fără cont, fără reclame. Exact ce voiam.”",
-    "„Rutinele de dimineață și de seară sunt atât de ușor de urmat. În sfârșit țin minte fiecare pas.”",
-    "„Graficul radar și scorul pielii îmi arată tendințe pe care nu le-aș fi văzut niciodată în oglindă.”"
   ],
   "faq": [
     "Ai întrebări?",

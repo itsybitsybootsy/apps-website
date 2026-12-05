@@ -14,7 +14,6 @@
     "The app",
     "Overview",
     "Features",
-    "Reviews",
     "Good to know",
     "Your data",
     "Questions & answers",
@@ -89,18 +88,6 @@
     "No ads",
     "No advertising trackers. We don't sell your data.",
     "Read the full privacy policy"
-  ],
-  "reviews": [
-    "What people are saying.",
-    "Sample reviews; animation pauses on focus",
-    "5 out of 5 stars",
-    "4 out of 5 stars",
-    "“I check my skin every evening now. The skin score makes it feel like a little game and keeps me coming back.”",
-    "“Tracking that spot helped me see my blemish mark was slowly fading. I wouldn't have noticed it so clearly without the app.”",
-    "“Really thoughtfully designed. The analysis sometimes takes a few seconds longer than I'd expect, though.”",
-    "“Finally, an app that's upfront about what happens to my photos. No account, no ads. Just what I wanted.”",
-    "“The morning and evening routines are so easy to follow. I finally remember every step.”",
-    "“The radar chart and skin score show me trends I'd never have spotted in the mirror.”"
   ],
   "faq": [
     "Any questions?",

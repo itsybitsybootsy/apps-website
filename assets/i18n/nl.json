@@ -14,7 +14,6 @@
     "De app",
     "Overzicht",
     "Functies",
-    "Reviews",
     "Goed om te weten",
     "Je gegevens",
     "Vragen en antwoorden",
@@ -89,18 +88,6 @@
     "Geen advertenties",
     "Geen advertentietrackers. We verkopen je gegevens niet.",
     "Lees het volledige privacybeleid"
-  ],
-  "reviews": [
-    "Wat mensen zeggen.",
-    "Voorbeeldreviews; de animatie pauzeert bij focus",
-    "5 van 5 sterren",
-    "4 van 5 sterren",
-    "„Ik check mijn huid nu elke avond. De huidscore voelt als een klein spelletje, en daardoor kom ik steeds terug.”",
-    "„Dat plekje bijhouden hielp me om te zien dat mijn vlek langzaam vervaagde. Zonder de app was het me niet zo duidelijk opgevallen.”",
-    "„Er is echt goed over nagedacht. De analyse duurt alleen soms een paar seconden langer dan ik zou verwachten.”",
-    "„Eindelijk een app die eerlijk vertelt wat er met mijn foto’s gebeurt. Geen account, geen advertenties. Precies wat ik wilde.”",
-    "„De ochtend- en avondroutines zijn zo makkelijk te volgen. Ik onthoud eindelijk elke stap.”",
-    "„De radargrafiek en de huidscore laten me trends zien die ik in de spiegel nooit had opgemerkt.”"
   ],
   "faq": [
     "Nog vragen?",

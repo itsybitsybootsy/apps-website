@@ -14,7 +14,6 @@
     "Appen",
     "Översikt",
     "Funktioner",
-    "Recensioner",
     "Bra att veta",
     "Dina uppgifter",
     "Frågor och svar",
@@ -89,18 +88,6 @@
     "Ingen reklam",
     "Inga annonsspårare. Vi säljer inte dina uppgifter.",
     "Läs hela integritetspolicyn"
-  ],
-  "reviews": [
-    "Vad folk säger.",
-    "Exempelrecensioner; animeringen pausar vid fokus",
-    "5 av 5 stjärnor",
-    "4 av 5 stjärnor",
-    "”Jag kollar min hud varje kväll nu. Hudpoängen gör att det känns som ett litet spel och får mig att komma tillbaka.”",
-    "”Att följa den där fläcken hjälpte mig se att märket efter finnen sakta bleknade. Utan appen hade jag inte märkt det lika tydligt.”",
-    "”Verkligen genomtänkt formgiven. Fast analysen tar ibland några sekunder längre än jag väntar mig.”",
-    "”Äntligen en app som är öppen med vad som händer med mina bilder. Inget konto, ingen reklam. Precis det jag ville ha.”",
-    "”Morgon- och kvällsrutinerna är så lätta att följa. Äntligen kommer jag ihåg varje steg.”",
-    "”Radardiagrammet och hudpoängen visar mig trender jag aldrig hade fått syn på i spegeln.”"
   ],
   "faq": [
     "Några frågor?",

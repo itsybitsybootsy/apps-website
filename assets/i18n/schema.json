@@ -14,7 +14,6 @@
     "app",
     "overview",
     "features",
-    "reviews",
     "goodToKnow",
     "data",
     "faq",
@@ -89,18 +88,6 @@
     "adsTitle",
     "adsBody",
     "full"
-  ],
-  "reviews": [
-    "title",
-    "label",
-    "fiveStars",
-    "fourStars",
-    "one",
-    "two",
-    "three",
-    "four",
-    "five",
-    "six"
   ],
   "faq": [
     "title",
