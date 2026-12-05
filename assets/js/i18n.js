@@ -73,6 +73,9 @@
     apply(document);
     document.querySelectorAll('[data-language-current]').forEach(function (label) { label.textContent = language.name; });
     document.querySelectorAll('[data-language-short]').forEach(function (label) { label.textContent = localeShort(choice); });
+    document.querySelectorAll('[data-guides-link]').forEach(function (link) {
+      link.href = locale === 'de' ? '/ratgeber/' : '/en/guides/';
+    });
     document.querySelectorAll('.store-badge img').forEach(function (image) {
       image.src = language.apple || '/assets/img/badges/app-store-en.svg';
     });

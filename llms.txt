@@ -1,0 +1,20 @@
+# Skinmetrics
+
+> Skinmetrics is an iPhone app by QSYS GmbH (Vienna, Austria) for AI skin analysis and skincare routines. You take a photo and get a skin score with five values (clarity, texture, hydration, redness, evenness), keep a morning and evening routine, and compare check-ins over time. No account; history is stored encrypted on the iPhone. Not a medical device. Coming soon to the App Store.
+
+## Product
+- [Skinmetrics (German)](https://skinmetrics.app/): product page
+- [Skinmetrics (English)](https://skinmetrics.app/en/): product page
+
+## Guides
+- [Find your skin type](https://skinmetrics.app/en/guides/find-your-skin-type/)
+- [Skincare routine order](https://skinmetrics.app/en/guides/skincare-routine-order/)
+- [Skin progress photos](https://skinmetrics.app/en/guides/skin-progress-photos/)
+- [How long skincare takes to work](https://skinmetrics.app/en/guides/how-long-skincare-takes-to-work/)
+- [What AI skin analysis apps can and can't do](https://skinmetrics.app/en/guides/ai-skin-analysis-app/)
+- [Ratgeber (Deutsch)](https://skinmetrics.app/ratgeber/)
+
+## Legal
+- [Privacy policy](https://skinmetrics.app/legal/privacy-en.html)
+- [Terms](https://skinmetrics.app/legal/terms-en.html)
+- [Impressum](https://skinmetrics.app/legal/impressum.html)

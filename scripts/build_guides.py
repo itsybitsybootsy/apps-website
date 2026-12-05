@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""Build the guide pages (Ratgeber / Guides) from the fragments in scripts/guides/.
+
+    python3 scripts/build_guides.py && python3 scripts/build_seo.py
+
+Each fragment is scripts/guides/<lang>/<slug>.html: a JSON header in an HTML comment,
+then the article body (h2/h3/p/ul/ol/table/.note). The header fields:
+
+    pair         shared id that links the German and English version (hreflang)
+    title        <title>, max ~60 characters, main keyword first
+    description  meta description, 140-160 characters
+    h1           visible headline
+    lede         one or two sentences under the headline
+    published    YYYY-MM-DD
+    updated      YYYY-MM-DD (optional, defaults to published)
+    sources      [{"label": "...", "url": "https://..."}] (optional)
+
+Output: /ratgeber/<slug>/index.html (de) and /en/guides/<slug>/index.html (en), plus a hub
+page per language. build_seo.py picks every generated page up for the sitemap.
+"""
+from pathlib import Path
+import html
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / 'scripts' / 'guides'
+SITE = 'https://skinmetrics.app'
+OG_IMAGE = SITE + '/assets/img/og.jpg'
+CSS = '/assets/css/legal.css?v=2'
+GUIDE_CSS = '/assets/css/guides.css?v=1'
+
+LANG = {
+    'de': {
+        'base': '/ratgeber/', 'hub_title': 'Ratgeber: Hautanalyse, Hauttyp und Pflegeroutine | Skinmetrics',
+        'hub_h1': 'Ratgeber',
+        'hub_desc': 'Hauttyp bestimmen, Pflegeroutine in der richtigen Reihenfolge, Fortschritt mit Fotos '
+                    'dokumentieren: kurze Anleitungen vom Team hinter Skinmetrics.',
+        'hub_lede': 'Kurze Anleitungen zu Hauttyp, Pflegeroutine und Fortschrittsfotos.',
+        'home': 'Startseite', 'skip': 'Zum Inhalt springen', 'app': 'Zur App',
+        'updated': 'Aktualisiert am', 'by': 'Von der Skinmetrics-Redaktion, QSYS GmbH',
+        'sources': 'Quellen', 'related': 'Weiterlesen', 'read': 'Lesen',
+        'disclaimer': 'Dieser Artikel ist allgemeine Information und ersetzt keine ärztliche Beratung. '
+                      'Bei anhaltenden oder starken Hautproblemen geh zu einer Hautärztin oder einem Hautarzt.',
+        'cta_h': 'Skinmetrics', 'cta_p': 'Ein Foto, ein Hautscore mit fünf Werten und deine Routine für '
+                 'morgens und abends. So siehst du, was deine Pflege bringt. Bald im App Store.',
+        'cta_a': 'App ansehen', 'cta_href': '/',
+        'legal': [('Datenschutz', '/legal/datenschutz.html'), ('Nutzungsbedingungen', '/legal/agb.html'),
+                  ('Impressum', '/legal/impressum.html')],
+        'legal_h': 'Rechtliches', 'contact_h': 'Kontakt', 'mail': 'Mail an uns',
+        'foot_p': 'Eine App der QSYS GmbH aus Wien.', 'other_lang': 'English',
+        'months': ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August',
+                   'September', 'Oktober', 'November', 'Dezember'],
+    },
+    'en': {
+        'base': '/en/guides/', 'hub_title': 'Guides: skin analysis, skin type and skincare routine | Skinmetrics',
+        'hub_h1': 'Guides',
+        'hub_desc': 'Find your skin type, put your skincare routine in the right order and track progress '
+                    'with photos: short guides from the team behind Skinmetrics.',
+        'hub_lede': 'Short guides on skin type, skincare routines and progress photos.',
+        'home': 'Home', 'skip': 'Skip to content', 'app': 'The app',
+        'updated': 'Updated', 'by': 'By the Skinmetrics team, QSYS GmbH',
+        'sources': 'Sources', 'related': 'Keep reading', 'read': 'Read',
+        'disclaimer': 'This article is general information, not medical advice. If a skin problem is severe '
+                      'or does not go away, see a dermatologist.',
+        'cta_h': 'Skinmetrics', 'cta_p': 'One photo, a skin score with five values and your morning and '
+                 'evening routine, so you can see what your skincare is doing. Coming soon to the App Store.',
+        'cta_a': 'See the app', 'cta_href': '/en/',
+        'legal': [('Privacy', '/legal/privacy-en.html'), ('Terms', '/legal/terms-en.html'),
+                  ('Imprint', '/legal/impressum.html')],
+        'legal_h': 'Legal', 'contact_h': 'Contact', 'mail': 'Email us',
+        'foot_p': 'An app by QSYS GmbH, Vienna.', 'other_lang': 'Deutsch',
+        'months': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+                   'September', 'October', 'November', 'December'],
+    },
+}
+
+
+def parse(path):
+    text = path.read_text()
+    m = re.match(r'\s*<!--(.*?)-->\s*', text, re.S)
+    if not m:
+        raise SystemExit(f'{path}: missing JSON header comment')
+    meta = json.loads(m.group(1))
+    for field in ('pair', 'title', 'description', 'h1', 'lede', 'published'):
+        if not meta.get(field):
+            raise SystemExit(f'{path}: header field "{field}" is missing')
+    meta.setdefault('updated', meta['published'])
+    meta['body'] = text[m.end():].strip()
+    meta['lang'] = path.parent.name
+    meta['slug'] = path.stem
+    meta['path'] = LANG[meta['lang']]['base'] + meta['slug'] + '/'
+    return meta
+
+
+def nice_date(iso, lang):
+    y, m, d = (int(x) for x in iso.split('-'))
+    return f'{d}. {LANG[lang]["months"][m - 1]} {y}' if lang == 'de' else f'{LANG[lang]["months"][m - 1]} {d}, {y}'
+
+
+def esc(value):
+    return html.escape(value, quote=True)
+
+
+def ld_json(data):
+    return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+
+
+def head(lang, title, description, path, alternates, ld):
+    lines = [
+        '<!DOCTYPE html>', f'<html lang="{lang}">', '<head>', '<meta charset="UTF-8" />',
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+        f'<title>{esc(title)}</title>',
+        f'<meta name="description" content="{esc(description)}" />',
+        '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />',
+        f'<link rel="canonical" href="{SITE}{path}" />',
+    ]
+    for code, alt in alternates:
+        lines.append(f'<link rel="alternate" hreflang="{code}" href="{SITE}{alt}" />')
+    if alternates:
+        default = dict(alternates).get('en', alternates[0][1])
+        lines.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{default}" />')
+    lines += [
+        '<meta property="og:type" content="article" />' if '/ratgeber/' != path and '/en/guides/' != path
+        else '<meta property="og:type" content="website" />',
+        '<meta property="og:site_name" content="Skinmetrics" />',
+        f'<meta property="og:title" content="{esc(title)}" />',
+        f'<meta property="og:description" content="{esc(description)}" />',
+        f'<meta property="og:url" content="{SITE}{path}" />',
+        f'<meta property="og:image" content="{OG_IMAGE}" />',
+        '<meta property="og:image:width" content="1200" />',
+        '<meta property="og:image:height" content="630" />',
+        f'<meta property="og:locale" content="{"de_DE" if lang == "de" else "en_US"}" />',
+        '<meta name="twitter:card" content="summary_large_image" />',
+        f'<link rel="stylesheet" href="{CSS}" />',
+        f'<link rel="stylesheet" href="{GUIDE_CSS}" />',
+        '<link rel="icon" href="/assets/img/favicon.png" type="image/png" />',
+        '<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />',
+        f'<script type="application/ld+json">{ld_json(ld)}</script>',
+        '<script src="/assets/js/analytics.js?v=2" defer></script>',
+        '</head>',
+    ]
+    return '\n'.join(lines)
+
+
+def header(lang, other_href):
+    t = LANG[lang]
+    other = (f'<a href="{other_href}" lang="{"en" if lang == "de" else "de"}">{t["other_lang"]}</a>'
+             if other_href else '')
+    return f'''<body class="legal-doc guide-doc">
+<a class="skip" href="#main">{t["skip"]}</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="{t["cta_href"]}" aria-label="Skinmetrics">
+      <img class="brand-mark" src="/assets/img/app-icon.png" width="32" height="32" alt="">
+      Skinmetrics
+    </a>
+    <nav class="nav-links" aria-label="{t["hub_h1"]}">
+      <a href="{t["base"]}">{t["hub_h1"]}</a>
+      {other}
+      <a href="{t["cta_href"]}">{t["app"]}</a>
+    </nav>
+  </div>
+</header>'''
+
+
+def footer(lang):
+    t = LANG[lang]
+    legal = ''.join(f'<li><a href="{href}">{label}</a></li>' for label, href in t['legal'])
+    return f'''<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="{t["cta_href"]}">
+          <img class="brand-mark" src="/assets/img/app-icon.png" width="32" height="32" alt="">
+          Skinmetrics
+        </a>
+        <p>{t["foot_p"]}</p>
+      </div>
+      <div>
+        <h3>{t["legal_h"]}</h3>
+        <ul>{legal}</ul>
+      </div>
+      <div>
+        <h3>{t["contact_h"]}</h3>
+        <ul><li><a href="mailto:support@skinmetrics.app">{t["mail"]}</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 QSYS GmbH</span></div>
+  </div>
+</footer>
+</body>
+</html>
+'''
+
+
+def breadcrumb_ld(lang, items):
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': name, 'item': SITE + href}
+        for i, (name, href) in enumerate(items)]}
+
+
+def breadcrumb_html(items):
+    parts = []
+    for i, (name, href) in enumerate(items):
+        if i == len(items) - 1:
+            parts.append(f'<li aria-current="page">{esc(name)}</li>')
+        else:
+            parts.append(f'<li><a href="{href}">{esc(name)}</a></li>')
+    return '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + ''.join(parts) + '</ol></nav>'
+
+
+def article_page(a, siblings, pairs):
+    lang, t = a['lang'], LANG[a['lang']]
+    alternates = [(x['lang'], x['path']) for x in pairs.get(a['pair'], [])]
+    other = next((x['path'] for x in pairs.get(a['pair'], []) if x['lang'] != lang), None)
+    crumbs = [(t['home'], t['cta_href']), (t['hub_h1'], t['base']), (a['h1'], a['path'])]
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Article', '@id': SITE + a['path'] + '#article', 'headline': a['h1'],
+         'description': a['description'], 'inLanguage': lang, 'image': OG_IMAGE,
+         'datePublished': a['published'], 'dateModified': a['updated'],
+         'mainEntityOfPage': SITE + a['path'],
+         'author': {'@type': 'Organization', 'name': 'Skinmetrics', 'url': SITE + '/'},
+         'publisher': {'@id': SITE + '/#org'}, 'about': {'@id': SITE + '/#app'}},
+        breadcrumb_ld(lang, crumbs)]}
+    related = [s for s in siblings if s['slug'] != a['slug']][:3]
+    related_html = ''.join(
+        f'<a class="card" href="{s["path"]}"><h3>{esc(s["h1"])}</h3><p>{esc(s["lede"])}</p>'
+        f'<p><span class="link">{t["read"]}</span></p></a>' for s in related)
+    sources = ''
+    if a.get('sources'):
+        sources = (f'<h2 id="quellen">{t["sources"]}</h2><ul class="sources">' + ''.join(
+            f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["label"])}</a></li>'
+            for s in a['sources']) + '</ul>')
+    return '\n'.join([
+        head(lang, a['title'], a['description'], a['path'], alternates, ld),
+        header(lang, other),
+        f'''<main id="main">
+  <article>
+  <section class="legal-hero">
+    <div class="legal">
+      {breadcrumb_html(crumbs)}
+      <h1 class="display">{esc(a["h1"])}</h1>
+      <p class="sub">{esc(a["lede"])}</p>
+      <p class="meta">{t["updated"]} <time datetime="{a["updated"]}">{nice_date(a["updated"], lang)}</time> · {t["by"]}</p>
+    </div>
+  </section>
+  <section class="legal-body">
+    <div class="legal">
+{a["body"]}
+      <aside class="guide-cta">
+        <img src="/assets/img/app-icon.png" width="56" height="56" alt="">
+        <div><h2>{t["cta_h"]}</h2><p>{t["cta_p"]}</p><a class="guide-cta-btn" href="{t["cta_href"]}">{t["cta_a"]}</a></div>
+      </aside>
+      {sources}
+      <p class="guide-disclaimer">{t["disclaimer"]}</p>
+    </div>
+  </section>
+  </article>
+  <section class="legal-body guide-related">
+    <div class="legal wide">
+      <h2>{t["related"]}</h2>
+      <div class="privc">{related_html}</div>
+    </div>
+  </section>
+</main>''',
+        footer(lang)])
+
+
+def hub_page(lang, articles, has_other):
+    t = LANG[lang]
+    other_lang = 'en' if lang == 'de' else 'de'
+    alternates = [(lang, t['base'])] + ([(other_lang, LANG[other_lang]['base'])] if has_other else [])
+    crumbs = [(t['home'], t['cta_href']), (t['hub_h1'], t['base'])]
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage', '@id': SITE + t['base'] + '#page', 'url': SITE + t['base'],
+         'name': t['hub_title'], 'description': t['hub_desc'], 'inLanguage': lang,
+         'isPartOf': {'@id': SITE + '/#site'},
+         'hasPart': [{'@type': 'Article', 'headline': a['h1'], 'url': SITE + a['path']} for a in articles]},
+        breadcrumb_ld(lang, crumbs)]}
+    cards = ''.join(
+        f'<a class="card" href="{a["path"]}"><h2>{esc(a["h1"])}</h2><p>{esc(a["lede"])}</p>'
+        f'<p><span class="link">{t["read"]}</span></p></a>' for a in articles)
+    return '\n'.join([
+        head(lang, t['hub_title'], t['hub_desc'], t['base'], alternates, ld),
+        header(lang, LANG[other_lang]['base'] if has_other else None),
+        f'''<main id="main">
+  <section class="legal-hero">
+    <div class="legal wide">
+      {breadcrumb_html(crumbs)}
+      <h1 class="display">{t["hub_h1"]}</h1>
+      <p class="sub">{t["hub_lede"]}</p>
+    </div>
+  </section>
+  <section class="legal-body">
+    <div class="legal wide">
+      <div class="privc guide-hub">{cards}</div>
+    </div>
+  </section>
+</main>''',
+        footer(lang)])
+
+
+def main():
+    articles = [parse(p) for p in sorted(SRC.glob('*/*.html'))]
+    order = json.loads((SRC / 'order.json').read_text()) if (SRC / 'order.json').exists() else []
+    rank = {pair: i for i, pair in enumerate(order)}
+    articles.sort(key=lambda a: (rank.get(a['pair'], 99), a['slug']))
+    pairs = {}
+    for a in articles:
+        pairs.setdefault(a['pair'], []).append(a)
+    by_lang = {}
+    for a in articles:
+        by_lang.setdefault(a['lang'], []).append(a)
+    for lang, items in by_lang.items():
+        for a in items:
+            out = ROOT / a['path'].strip('/') / 'index.html'
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(article_page(a, items, pairs))
+        hub = ROOT / LANG[lang]['base'].strip('/') / 'index.html'
+        hub.parent.mkdir(parents=True, exist_ok=True)
+        hub.write_text(hub_page(lang, items, len(by_lang) > 1))
+    print(f'{len(articles)} guide pages in {len(by_lang)} languages')
+
+
+if __name__ == '__main__':
+    main()
