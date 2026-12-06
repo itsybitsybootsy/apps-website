@@ -328,7 +328,7 @@ def footer(lang):
       </div>
       <div>
         <h3>{t["contact_h"]}</h3>
-        <ul><li><a href="mailto:support@skinmetrics.app">{t["mail"]}</a></li></ul>
+        <ul><li><a href="mailto:support@skinmetrics.app">{t["mail"]}</a></li><li><a href="/support">Support</a></li></ul>
       </div>
     </div>
     <div class="foot-bottom"><span>© 2026 QSYS GmbH</span></div>
