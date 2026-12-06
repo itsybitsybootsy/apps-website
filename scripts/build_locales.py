@@ -2,7 +2,7 @@
 """Bundle the authored catalogues; the published site needs no build or server API."""
 from pathlib import Path
 import json
-from build_guides import SRC as GUIDE_SOURCE, parse
+from build_guides import LANG as GUIDE_LOCALES, SRC as GUIDE_SOURCE, parse
 from skin_check import COPY as SKIN_CHECK_COPY
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'assets/i18n'
@@ -42,6 +42,11 @@ for code,name,apple,play in registry:
    flattened[section+'.'+key]=value
  language={'code':code,'name':name,'dir':'rtl' if code in ('ar','he') else 'ltr'}
  if code in skin_checks:language['skinCheck']=skin_checks[code]
+ guide_locale=GUIDE_LOCALES.get(code)
+ if guide_locale and guide_locale['base']!=guide_locale['cta_href']:
+  language['guideHref']=guide_locale['base']
+ elif code in skin_checks:
+  language['guideHref']=skin_checks[code]['href']
  badge=ROOT/'assets/img/badges'/('app-store-'+code+'.svg')
  if badge.exists():language['apple']='/assets/img/badges/'+badge.name
  badge=ROOT/'assets/img/badges'/('google-play-'+code+'.png')

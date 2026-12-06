@@ -18,7 +18,7 @@ import json
 import re
 import subprocess
 from bs4 import BeautifulSoup, NavigableString
-from build_guides import PHOTO_COMPARE, SRC as GUIDE_SOURCE, parse
+from build_guides import LANG as GUIDE_LOCALES, PHOTO_COMPARE, SRC as GUIDE_SOURCE, parse
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://skinmetrics.app'
@@ -31,9 +31,8 @@ SCREENSHOTS = [SITE + '/assets/img/product/' + name for name in
 # Indexable pages besides the landing pages (sitemap only; no hreflang cluster).
 LEGAL_PAGES = ['legal/datenschutz.html', 'legal/privacy-en.html', 'legal/agb.html',
                'legal/terms-en.html', 'legal/impressum.html']
-# German and English have guide indexes. Swedish and Polish start with one local guide.
-GUIDES = {'de': '/ratgeber/', 'en': '/en/guides/', 'sv': '/sv/hudtypstest/', 'pl': '/pl/test-typu-cery/'}
-GUIDE_DIRS = {path.strip('/') for path in GUIDES.values()}
+# Only scan hub folders. Guides directly under a localized homepage are added from source below.
+GUIDE_DIRS = {locale['base'].strip('/') for locale in GUIDE_LOCALES.values() if locale['base'] != locale['cta_href']}
 GUIDE_DIRS.update(tool['path'].strip('/') for tool in PHOTO_COMPARE.values())
 # Repo folders GitHub Pages also serves but that are not part of the site.
 PRIVATE_DIRS = ['/scripts/', '/tests/', '/tools/', '/analytics-worker/']
@@ -173,11 +172,12 @@ def translate(soup, strings, language):
     for el in soup.select('[data-guides-link]'):
         code = language['code']
         check = language.get('skinCheck') if el.has_attr('data-skin-check-link') else None
-        el['href'] = check['href'] if check else GUIDES.get(code, GUIDES['en'])
-        el['hreflang'] = code if code in GUIDES else 'en'
+        guide_href = language.get('guideHref')
+        el['href'] = check['href'] if check else guide_href or GUIDE_LOCALES['en']['base']
+        el['hreflang'] = code if guide_href else 'en'
         if check:
             el.string = check['label']
-        elif code not in GUIDES:
+        elif not guide_href:
             el.append(BeautifulSoup(' <span lang="en">(English)</span>', 'html.parser'))
     for el in soup.select('[data-language-current]'):
         el.string = language['name']

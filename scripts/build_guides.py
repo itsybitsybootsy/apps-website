@@ -111,6 +111,22 @@ LANG = {
         'months': ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca',
                    'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'],
     },
+    'da': {
+        'name': 'Dansk', 'og': 'da_DK', 'breadcrumb': 'Brødkrummesti',
+        'base': '/da/', 'cta_href': '/da/', 'hub_h1': 'Guider',
+        'home': 'Forside', 'skip': 'Gå til indhold', 'app': 'Appen',
+        'updated': 'Opdateret', 'by': 'Af Skinmetrics-redaktionen, QSYS GmbH',
+        'sources': 'Kilder', 'related': 'Læs videre', 'read': 'Læs', 'contents': 'På denne side',
+        'disclaimer': 'Guiden giver generel information. Kontakt din læge, hvis hudgenerne fortsætter, forværres eller bekymrer dig.',
+        'cta_h': 'Skinmetrics', 'cta_p': 'En iPhone-app til at følge hudens udseende over tid og holde styr på din hudplejerutine. Kommer snart i App Store.',
+        'cta_a': 'Læs om appen',
+        'legal': [('Privatlivspolitik (engelsk)', '/legal/privacy-en.html'), ('Brugsvilkår (engelsk)', '/legal/terms-en.html'),
+                  ('Virksomhedsoplysninger (tysk)', '/legal/impressum.html')],
+        'legal_h': 'Juridisk', 'contact_h': 'Kontakt', 'mail': 'Skriv til os',
+        'foot_p': 'En app fra QSYS GmbH i Wien.',
+        'months': ['januar', 'februar', 'marts', 'april', 'maj', 'juni',
+                   'juli', 'august', 'september', 'oktober', 'november', 'december'],
+    },
 }
 
 PHOTO_COMPARE = {
@@ -203,7 +219,7 @@ def nice_date(iso, lang):
     month = LANG[lang]['months'][m - 1]
     if lang == 'en':
         return f'{month} {d}, {y}'
-    day = f'{d}.' if lang == 'de' else str(d)
+    day = f'{d}.' if lang in ('de', 'da') else str(d)
     return f'{day} {month} {y}'
 
 

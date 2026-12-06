@@ -75,6 +75,24 @@ COPY = {
             'unclear': 'Brakuje informacji, aby określić wzorzec. Porównaj te same dwie partie jeszcze raz w równym świetle w zwykły dzień.',
         },
     },
+    'da': {
+        'title': 'Hurtig hudtypetest',
+        'intro': 'Tænk på, hvordan huden normalt ser ud og føles. Testen bygger på det, du selv lægger mærke til. Dine svar bliver i browseren.',
+        'zone': 'Pande, næse og hage',
+        'cheeks': 'Kinder',
+        'choose': 'Vælg det, der passer bedst',
+        'options': ('Huden skinner ofte', 'Huden strammer eller skaller', 'Huden føles behagelig og skinner kun lidt', 'Svært at afgøre'),
+        'submit': 'Se resultat',
+        'reset': 'Ryd svar',
+        'results': {
+            'oily': 'Det ligner fedtet hud. Begge områder skinner ofte. Tjek igen, inden du bruger et produkt, der giver huden glans.',
+            'combination': 'Det ligner kombineret hud. Det ene område skinner, mens det andet strammer eller skaller. Hold øje med områderne hver for sig, hvis du vil følge forandringer.',
+            'uneven': 'Kun ét område skinner. Det kan passe med kombineret hud. Prøv igen en anden dag, og læg mærke til, om det andet område også føles tørt.',
+            'dry': 'Det, du beskriver, kan passe med tør hud. Gentag testen på en almindelig dag. Hvis huden strammer lige efter vask, kan det også skyldes renseproduktet.',
+            'balanced': 'Det, du beskriver, passer med en hud i balance. Ingen af områderne strammer eller skinner tydeligt. Gentag testen, hvis mønstret ændrer sig.',
+            'unclear': 'Der er for få oplysninger til at se et mønster. Sammenlign de to områder på en almindelig dag i jævnt lys.',
+        },
+    },
 }
 
 

@@ -27,7 +27,7 @@ assert(page.indexOf('assets/js/i18n.js')<page.indexOf('assets/js/mobile-story.js
 console.log('PASS all '+catalog.languages.length+' catalogues are complete; labels, assets and all three controls are wired');
 
 const languagePaths = Array.from(catalog.languages, ({code}) => [code, code === 'de' ? '/' : `/${code.toLowerCase()}/`]);
-const guidePaths = {de:'/ratgeber/', en:'/en/guides/', sv:'/sv/hudtypstest/', pl:'/pl/test-typu-cery/'};
+const guidePaths = {de:'/ratgeber/', en:'/en/guides/', sv:'/sv/hudtypstest/', pl:'/pl/test-typu-cery/', da:'/da/hudtypetest/'};
 const skinCheckPaths = {...guidePaths, de:'/ratgeber/hauttyp-bestimmen/', en:'/en/guides/find-your-skin-type/'};
 for (const [locale, href] of languagePaths) {
   const html = fs.readFileSync(path.join(root, href.slice(1), 'index.html'), 'utf8');
@@ -66,6 +66,9 @@ function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/
   assert.equal(t.guideLinks[0].label,'Snabbt hudtypstest');
   t.api.select('pl', true);
   assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.pl, guidePaths.pl]);
+  t.api.select('da', true);
+  assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.da, guidePaths.da]);
+  assert.equal(t.guideLinks[0].label,'Hurtig hudtypetest');
   t.api.select('es', true);
   assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.en, guidePaths.en]);
   assert.equal(t.guideLinks[0].label,catalog.locales.es['nav.guides']+' (English)');
