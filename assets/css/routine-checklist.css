@@ -1,0 +1,40 @@
+.routine-checklist {
+  margin: 0 0 34px;
+  padding: clamp(14px, 4vw, 26px);
+  border: 1px solid var(--line2);
+  border-radius: var(--r-xl);
+  background: var(--paper);
+}
+.routine-checklist h2 { margin: 0 0 10px; }
+.routine-order { display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; margin: 0 0 16px; }
+.routine-order dt { font-weight: 650; color: var(--ink); }
+.routine-order dd { margin: 0; }
+.guide-doc .legal .routine-week { display: table; width: 100%; margin: 0; }
+.routine-week :is(th, td):not(:first-child) { width: 26%; text-align: center; }
+.guide-doc .routine-week td { padding: 0; }
+.routine-week label { display: grid; place-items: center; min-height: 44px; cursor: pointer; }
+.routine-week input { width: 19px; height: 19px; margin: 0; accent-color: var(--forest); }
+.routine-actions:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.routine-actions button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.routine-actions [data-routine-print] { background: var(--forest); color: #fff; }
+
+@media print {
+  body > :not(main), main > :not(article), article > :not(.legal-body),
+  .legal-body > .legal > :not(.routine-checklist), .routine-intro, .routine-actions { display: none !important; }
+  .legal-body, .legal-body .legal, .routine-checklist { margin: 0; padding: 0; width: 100%; }
+  .routine-checklist { border: 0; color: #000; background: #fff; break-inside: avoid; }
+  .guide-doc .routine-week { border-collapse: collapse; }
+  .guide-doc .routine-week :is(th, td) { border: 1px solid #888; color: #000; background: #fff; }
+  .routine-week input { appearance: none; border: 1px solid #000; color: #000; }
+  .routine-week input:checked::after { content: '✓'; display: block; font-size: 15px; line-height: 17px; }
+}

@@ -23,6 +23,7 @@ import html
 import json
 import re
 import skin_check
+import routine_checklist
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'scripts' / 'guides'
@@ -214,7 +215,7 @@ def ld_json(data):
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-def head(lang, title, description, path, alternates, ld, *, photo_tool=False, with_skin_check=False):
+def head(lang, title, description, path, alternates, ld, *, photo_tool=False, with_skin_check=False, with_routine=False):
     lines = [
         '<!DOCTYPE html>', f'<html lang="{lang}">', '<head>', '<meta charset="UTF-8" />',
         '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
@@ -256,11 +257,14 @@ def head(lang, title, description, path, alternates, ld, *, photo_tool=False, wi
         lines += ['<link rel="stylesheet" href="/assets/css/photo-compare.css?v=1" />',
                   '<script src="/assets/js/photo-compare.js?v=1" defer></script>']
     else:
-        analytics_version = 3 if with_skin_check else 2
+        analytics_version = 3 if with_skin_check or with_routine else 2
         lines.append(f'<script src="/assets/js/analytics.js?v={analytics_version}" defer></script>')
     if with_skin_check:
         lines += ['<link rel="stylesheet" href="/assets/css/skin-check.css?v=1" />',
                   '<script src="/assets/js/skin-check.js?v=1" defer></script>']
+    if with_routine:
+        lines += ['<link rel="stylesheet" href="/assets/css/routine-checklist.css?v=1" />',
+                  '<script src="/assets/js/routine-checklist.js?v=1" defer></script>']
     lines.append('</head>')
     return '\n'.join(lines)
 
@@ -347,7 +351,9 @@ def article_contents(body, label):
 def article_page(a, siblings, pairs):
     lang, t = a['lang'], LANG[a['lang']]
     with_skin_check = a['pair'] == 'skin-type' and lang in skin_check.COPY
+    with_routine = a['pair'] == 'routine-order' and lang in routine_checklist.COPY
     check_markup = skin_check.markup(lang) + '\n' if with_skin_check else ''
+    routine_markup = routine_checklist.markup(lang) + '\n' if with_routine else ''
     alternates = [(x['lang'], x['path']) for x in pairs.get(a['pair'], [])]
     preferred = 'de' if lang == 'en' else 'en'
     alternatives = [alt for alt in alternates if alt[0] != lang]
@@ -380,7 +386,8 @@ def article_page(a, siblings, pairs):
             f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["label"])}</a></li>'
             for s in a['sources']) + '</ul>')
     return '\n'.join([
-        head(lang, a['title'], a['description'], a['path'], alternates, ld, with_skin_check=with_skin_check),
+        head(lang, a['title'], a['description'], a['path'], alternates, ld,
+             with_skin_check=with_skin_check, with_routine=with_routine),
         header(lang, other),
         f'''<main id="main">
   <article>
@@ -394,7 +401,7 @@ def article_page(a, siblings, pairs):
   </section>
   <section class="legal-body">
     <div class="legal">
-{check_markup}      {article_contents(a["body"] + sources, t["contents"])}
+{check_markup}{routine_markup}      {article_contents(a["body"] + sources, t["contents"])}
 {a["body"]}
       <aside class="guide-cta">
         <img src="/assets/img/app-icon.png" width="56" height="56" alt="">
