@@ -21,6 +21,24 @@ COPY = {
         'pm': 'Make-up und Sonnenschutz entfernen, reinigen, dann eincremen.',
         'reset': 'Häkchen dieser Woche löschen', 'print': 'Checkliste drucken',
     },
+    'sv': {
+        'title': 'Veckochecklista för hudvård',
+        'intro': 'Bocka av morgon- och kvällsrutinen under veckan. Dina bockar sparas i webbläsaren. På måndag börjar en ny vecka. Du kan också skriva ut checklistan.',
+        'morning': 'Morgon', 'evening': 'Kväll', 'day': 'Dag',
+        'days': ('Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lördag', 'Söndag'),
+        'am': 'Rengör huden → återfukta → använd solskydd.',
+        'pm': 'Ta bort smink och solskydd, rengör huden och återfukta.',
+        'reset': 'Rensa veckans bockar', 'print': 'Skriv ut checklistan',
+    },
+    'pl': {
+        'title': 'Tygodniowa lista pielęgnacji skóry',
+        'intro': 'Zaznaczaj poranną i wieczorną rutynę po jej zakończeniu. Zaznaczenia zostają w tej przeglądarce. W poniedziałek lista zaczyna się od nowa. Możesz ją też wydrukować.',
+        'morning': 'Rano', 'evening': 'Wieczorem', 'day': 'Dzień',
+        'days': ('Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'),
+        'am': 'Oczyść skórę → nałóż krem nawilżający → nałóż krem z filtrem.',
+        'pm': 'Zmyj makijaż i filtr, oczyść skórę, a potem nałóż krem nawilżający.',
+        'reset': 'Wyczyść zaznaczenia z tego tygodnia', 'print': 'Wydrukuj listę',
+    },
 }
 
 

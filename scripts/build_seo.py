@@ -18,7 +18,7 @@ import json
 import re
 import subprocess
 from bs4 import BeautifulSoup, NavigableString
-from build_guides import PHOTO_COMPARE
+from build_guides import PHOTO_COMPARE, SRC as GUIDE_SOURCE, parse
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://skinmetrics.app'
@@ -240,11 +240,13 @@ def main():
     body = ''.join(
         f'<url><loc>{page_url(c)}</loc><lastmod>{lastmod(*shared, f"assets/i18n/{c}.json")}</lastmod>'
         f'{alternates}</url>\n' for c in codes)
-    guide_pages = sorted({str(p.relative_to(ROOT)) for d in GUIDE_DIRS for p in (ROOT / d).glob('**/index.html')})
+    guide_pages = {str(p.relative_to(ROOT)) for d in GUIDE_DIRS for p in (ROOT / d).glob('**/index.html')}
+    article_paths = {parse(fragment)['path'].strip('/') + '/index.html' for fragment in GUIDE_SOURCE.glob('*/*.html')}
+    guide_pages.update(path for path in article_paths if (ROOT / path).is_file())
     body += ''.join(
         f'<url><loc>{SITE}/{path[:-len("index.html")]}</loc>'
         f'<lastmod>{lastmod(path)}</lastmod></url>\n'
-        for path in guide_pages)
+        for path in sorted(guide_pages))
     body += ''.join(
         f'<url><loc>{SITE}/{path}</loc><lastmod>{lastmod(path)}</lastmod></url>\n'
         for path in LEGAL_PAGES)
