@@ -1,12 +1,12 @@
 <!--
-{"pair": "ai-skin-analysis", "title": "KI-Hautanalyse: was eine App kann und was nicht", "description": "KI-Hautanalyse per Foto: was Apps an Rötung und Textur erkennen, wo sie danebenliegen, welche Datenschutzfragen wichtig sind und wann der Hautarzt dran ist.", "h1": "KI-Hautanalyse per Foto: was eine App erkennen kann und was nicht", "lede": "Eine KI-Hautanalyse bewertet sichtbare Merkmale auf einem Foto, sie stellt keine Diagnose und sieht nichts unter der Haut.", "published": "2026-12-05", "sources": [{"label": "American Academy of Dermatology: How to spot melanoma, the ABCDEs", "url": "https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes"}, {"label": "NHS: Melanoma skin cancer, symptoms", "url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/symptoms/"}, {"label": "NHS: Moles", "url": "https://www.nhs.uk/conditions/moles/"}, {"label": "BMJ 2020 (PMC): Algorithm based smartphone apps to assess risk of skin cancer in adults, systematic review", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7190019/"}]}
+{"pair": "ai-skin-analysis", "title": "KI-Hautanalyse per Foto: Den Hautscore verstehen", "description": "Was zeigt eine KI-Hautanalyse per Foto? Sieh am Beispiel, wie du den Hautscore und die Einzelwerte liest und worauf es bei Licht und Datenschutz ankommt.", "h1": "KI-Hautanalyse per Foto: was eine App erkennen kann und was nicht", "lede": "Eine KI-Hautanalyse bewertet sichtbare Merkmale auf einem Foto, sie stellt keine Diagnose und sieht nichts unter der Haut.", "published": "2026-12-05", "sources": [{"label": "American Academy of Dermatology: How to spot melanoma, the ABCDEs", "url": "https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes"}, {"label": "NHS: Melanoma skin cancer, symptoms", "url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/symptoms/"}, {"label": "NHS: Moles", "url": "https://www.nhs.uk/conditions/moles/"}, {"label": "BMJ 2020 (PMC): Algorithm based smartphone apps to assess risk of skin cancer in adults, systematic review", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7190019/"}], "updated": "2026-12-06"}
 -->
 <p>Eine KI-Hautanalyse per Foto schätzt ein, wie deine Haut auf dem Bild aussieht: Rötung, Textur, Unebenheiten, Glanz. Sie ist keine ärztliche Untersuchung und kann keine Krankheit feststellen.</p>
-<p>Damit du eine Hautanalyse-App sinnvoll nutzt, hier die Grundlagen: wie das Ganze funktioniert, wo die Grenzen liegen, worauf du beim Datenschutz achten solltest und wann du lieber zur Hautärztin oder zum Hautarzt gehst.</p>
+<p>Sieh dir an einem <a href="#wie-skinmetrics-es-macht">Beispiel aus der Skinmetrics-App</a> an, wie sich der Hautscore und die Einzelwerte lesen lassen. Vergleiche Fotos und Werte möglichst unter ähnlichen Bedingungen.</p>
 
 <h2 id="so-funktioniert-es">So funktioniert eine Hautanalyse per Foto</h2>
 <p>Du machst ein Foto von deinem Gesicht. Ein Bildmodell, also eine KI, die auf das Erkennen von Bildinhalten trainiert wurde, sucht darin nach sichtbaren Merkmalen. Es sieht rötliche Bereiche, glänzende Stellen, Schatten in Poren oder Unterschiede im Farbton. Daraus entsteht eine Einschätzung, oft als Punktzahl.</p>
-<p>Das Modell sieht nur Pixel. Es misst weder Feuchtigkeit noch Talgproduktion noch Entzündung. Es schließt aus dem Aussehen auf Eigenschaften der Haut. Meistens stimmt das grob, manchmal nicht.</p>
+<p>Das Modell stützt sich auf sichtbare Hinweise. Um Feuchtigkeit, Talgproduktion oder Entzündungen zu messen, braucht es mehr als ein Foto.</p>
 
 <h2 id="was-ki-beurteilen-kann">Was eine KI auf einem Foto beurteilen kann</h2>
 <ul>
@@ -15,7 +15,7 @@
 <li><strong>Ebenmäßigkeit:</strong> Farbunterschiede, dunklere Flecken, ungleichmäßiger Teint.</li>
 <li><strong>Glanz:</strong> ob die Haut an Stirn und Nase stark spiegelt oder eher matt wirkt.</li>
 </ul>
-<p>Das sind Dinge, die auch du im Spiegel siehst. Die KI beschreibt sie nur konsequenter und immer nach demselben Muster. Das ist ihr eigentlicher Nutzen.</p>
+<p>Nutze den Score als Hinweis darauf, welche Stellen du im Foto genauer anschauen kannst. Wenn sich das Foto oder das Licht ändert, kann das Modell zu anderen Werten kommen.</p>
 
 <h2 id="was-ki-nicht-kann">Was eine KI nicht kann</h2>
 <ul>
@@ -34,7 +34,7 @@
 <li>Gleicher Ort, Tageslicht am Fenster, kein direktes Sonnenlicht.</li>
 <li>Gleicher Abstand, Gesicht gerade, Haare aus dem Gesicht.</li>
 <li>Kein Filter, kein Make-up.</li>
-<li>Einmal pro Woche reicht. Tägliche Fotos zeigen vor allem Rauschen.</li>
+<li>Wähle einen Abstand, den du gut einhalten kannst, etwa einen Check-in pro Woche.</li>
 </ol>
 <p>Mehr dazu, wie du Fotos vergleichbar machst, steht in unserem Ratgeber zu <a href="/ratgeber/hautfortschritt-fotos/">Hautfortschritt mit Fotos</a>. Und wenn du dich fragst, ab wann sich überhaupt etwas ändern kann, hilft <a href="/ratgeber/wie-lange-wirkt-hautpflege/">Wie lange Hautpflege braucht, bis sie wirkt</a>. Meist geht es um mehrere Wochen, nicht Tage.</p>
 
@@ -60,11 +60,22 @@
 </ul>
 <p>Verschreibungspflichtige Wirkstoffe wie Tretinoin gehören ebenfalls in ärztliche Hände. Frag bei hartnäckiger Akne oder starker Rötung nach, bevor du selbst experimentierst.</p>
 
-<h2 id="wie-skinmetrics-es-macht">Wie Skinmetrics das macht</h2>
-<p>Skinmetrics ist eine iPhone-App von QSYS GmbH aus Wien und kommt bald im App Store. Android folgt später. Du machst ein Foto. Mit deiner Zustimmung gehen eine verkleinerte Kopie des Fotos und passende Profilangaben (Hauttyp, Ziele und Probleme, Altersgruppe, Pflegeprodukte, bei Angabe auch Allergien und Schwangerschaft oder Stillzeit) über einen Vermittlungsdienst der QSYS GmbH an gehostete KI-Modelle in den USA. Antworten zu chronischen Hauterkrankungen werden nicht gesendet.</p>
-<p>Das Ergebnis ist ein Hautscore plus fünf Werte: Klarheit, Textur, Feuchtigkeit, Rötung und Ebenmäßigkeit, dazu ein Radar-Diagramm. Der Score ist eine Schätzung der KI. Er kann danebenliegen und ist keine medizinische Messung. Skinmetrics ist kein Medizinprodukt und stellt keine Diagnose.</p>
-<p>Datenschutz in Kürze: Es gibt kein Konto. Verlauf und Routine liegen verschlüsselt auf dem iPhone, ohne iCloud-Sync. Du kannst kostenlos alles exportieren (ZIP mit JSON, lesbarer Zusammenfassung und Fotos als JPEG) und jederzeit löschen. Es gibt keine Werbe-Tracker und keinen Datenverkauf.</p>
-<p>Gedacht ist das für den Verlauf: Check-ins vergleichen und Trends von Woche zu Woche sehen. Wie du dazu eine Routine aufbaust, erklärt der Ratgeber <a href="/ratgeber/skincare-routine-reihenfolge/">Skincare-Routine: die richtige Reihenfolge</a>.</p>
+<h2 id="wie-skinmetrics-es-macht">So liest du den Skinmetrics-Hautscore</h2>
+<div class="analysis-example">
+  <div>
+    <p>Der <strong>Hautscore</strong> fasst den Eindruck aus einem Foto auf einer Skala bis 100 zusammen. Darunter zeigt die App fünf Einzelwerte auf einer Skala bis 10 an: Klarheit, Textur, Feuchtigkeit, Rötung und Ebenmäßigkeit.</p>
+    <p>Im Beispiel steht der Hautscore bei <strong>67 von 100</strong>, einen Punkt unter dem vorherigen Check-in. Der Einzelwert für Klarheit ist dagegen um einen Punkt gestiegen. Schau dir für die Einordnung die passenden Stellen in den Fotos an. Der Feuchtigkeitswert schätzt das sichtbare Erscheinungsbild. Den Feuchtigkeitsgehalt der Haut müsstest du separat messen.</p>
+    <p>Wenn sich ein Wert überraschend ändert, prüfe, ob Licht, Filter oder Kamerawinkel anders waren. Wiederhole die Aufnahme unter deinen üblichen Bedingungen. Mit unserem Browser-Tool kannst du <a href="/ratgeber/hautfotos-vergleichen/">zwei Hautfotos nebeneinanderlegen</a>.</p>
+  </div>
+  <figure>
+    <img src="/assets/img/product/analysis.png" width="540" height="1114" loading="lazy" decoding="async" alt="Skinmetrics-Ergebnisansicht mit einem Hautscore von 67 von 100 und Einzelwerten für Klarheit, Textur, Feuchtigkeit, Rötung und Ebenmäßigkeit.">
+    <figcaption>Beispielansicht aus der Skinmetrics-App für iPhone (Englisch).</figcaption>
+  </figure>
+</div>
+
+<h2 id="skinmetrics-fotodatenschutz">Was passiert mit dem Foto in Skinmetrics?</h2>
+<p>Skinmetrics ist eine iPhone-App von QSYS GmbH aus Wien. Wenn du einer KI-Analyse zustimmst, gehen eine verkleinerte Kopie des Fotos und ausgewählte Profilangaben über einen Vermittlungsdienst der QSYS GmbH an gehostete KI-Modelle in den USA. Welche Angaben wohin gehen, steht in der <a href="/legal/datenschutz.html#ds-skinmetrics">Skinmetrics-Datenschutzerklärung</a>.</p>
+<p>Verlauf und Routine liegen auf deinem iPhone. Die <a href="/legal/support.html#daten">Skinmetrics-Hilfe</a> erklärt, wie du deine Daten exportierst oder löschst. Wenn du ohne Foto starten möchtest, kannst du <a href="/ratgeber/hauttyp-bestimmen/">den Hauttyp-Check im Browser</a> machen.</p>
 
 <h2 id="haeufige-fragen">Häufige Fragen</h2>
 <h3>Wie genau ist eine KI-Hautanalyse?</h3>

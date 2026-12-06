@@ -30,7 +30,7 @@ SRC = ROOT / 'scripts' / 'guides'
 SITE = 'https://skinmetrics.app'
 OG_IMAGE = SITE + '/assets/img/og.jpg'
 CSS = '/assets/css/legal.css?v=2'
-GUIDE_CSS = '/assets/css/guides.css?v=2'
+GUIDE_CSS = '/assets/css/guides.css?v=3'
 
 LANG = {
     'de': {
