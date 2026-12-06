@@ -10,7 +10,7 @@ HTML, CSS und JavaScript ohne Build-Schritt, externe Schriften oder Bibliotheken
 - `assets/css/landing.css`: Handyansicht mit ursprünglichem grünem Hero und reduzierten Abschnitten (bis 640px).
 - `assets/css/closing.css`: gemeinsamer Abschluss, Footer und FAQ.
 - `assets/css/desktop-nav.css` und `assets/js/desktop-nav.js`: Desktopnavigation mit App-Icon, mittigem Menüknopf und Datenschutz-Link; natives Popover mit Escape, Außenklick und Tastatursteuerung.
-- `assets/js/landing.js`: App-Tabs mit Tastatursteuerung, Magnet-Buttons und die Bewertungsleiste auf dem Desktop.
+- `assets/js/landing.js`: App-Tabs mit Tastatursteuerung und Magnet-Buttons.
 - `assets/js/i18n.js`, `assets/js/locales.js` und `assets/css/i18n.css`: Browsersprache und gespeicherte Sprachwahl, übersetzte Produkttexte und Sprachauswahl.
 - `assets/js/language-menu.js`: eigene Sprachansicht mit nativem Dialog, Suche, Tastatursteuerung und Fokusübergabe.
 - `assets/i18n/`: ausformulierte Übersetzungen; `schema.json` beschreibt die Reihenfolge der Texte in jedem Abschnitt.
@@ -56,6 +56,8 @@ Die Rechtstexte und die Texte in den vorhandenen App-Screenshots bleiben unverä
 Die Übersetzung erfolgt lokal, ohne Übersetzungsdienst oder Sprach-API.
 Nach Änderungen an den Übersetzungen `python3 scripts/build_locales.py` ausführen.
 Das erzeugte `locales.js` wird mit ausgeliefert; beim Aufrufen ist kein Build nötig.
+Nach Änderungen an Ratgebern unter `scripts/guides/` zuerst `python3 scripts/build_guides.py`
+ausführen, danach mit `python3 scripts/build_seo.py` Sprachseiten und Sitemap aktualisieren.
 Prüfung: `node tests/i18n.test.cjs`.
 Die vier Datenschutz-Karten teilen sich ihr HTML auf Desktop und Handy; mobil stehen
 sie untereinander, auf dem Laptop in einer Reihe. Mobil bleiben sieben FAQ sichtbar.
@@ -95,9 +97,6 @@ Die zwölf aktiven CSS- und JavaScript-URLs in `index.html` tragen dieselbe Vers
 (`?v=60`). Bei Änderungen vor dem nächsten Deploy gemeinsam erhöhen, damit GitHub
 Pages keine alten Dateien aus dem Browsercache mit neuen Dateien kombiniert.
 
-Die Desktop-Bewertungsleiste zeigt nur die Überschrift. Die Karten bleiben Beispieltexte,
-keine verifizierten App-Store-Bewertungen. Sie pausiert bei Hover/Fokus,
-außerhalb des Viewports und in inaktiven Tabs. Reduzierte Bewegung zeigt statische Karten.
 Die FAQ-Texte zum Export wurden mit der lokalen iOS-App abgeglichen (Premium-Textexport).
 
 Die Desktopnavigation verwendet einen 112px hohen Blur-Verlauf (20px) und eine

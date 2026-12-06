@@ -14,7 +14,6 @@
     "Appen",
     "Overblik",
     "Funktioner",
-    "Anmeldelser",
     "Godt at vide",
     "Dine data",
     "Spørgsmål og svar",
@@ -23,7 +22,8 @@
     "Kolofon",
     "Kontakt",
     "Til iPhone",
-    "Navigation"
+    "Navigation",
+    "Guider"
   ],
   "hero": [
     "Skinmetrics",
@@ -37,7 +37,8 @@
     "Version med ham",
     "Ham",
     "Hent i App Store",
-    "Google Play, ikke tilgængelig endnu"
+    "Google Play, ikke tilgængelig endnu",
+    "AI-hudanalyse til iPhone"
   ],
   "statement": [
     "Forstå din hud.",
@@ -89,18 +90,6 @@
     "Ingen reklamer",
     "Ingen reklametrackere. Vi sælger ikke dine data.",
     "Læs hele privatlivspolitikken"
-  ],
-  "reviews": [
-    "Det siger folk.",
-    "Eksempelanmeldelser; animationen sættes på pause ved fokus",
-    "5 ud af 5 stjerner",
-    "4 ud af 5 stjerner",
-    "»Jeg tjekker min hud hver aften nu. Hudscoren gør det til et lille spil, så jeg bliver ved med at vende tilbage.«",
-    "»Da jeg fulgte pletten, kunne jeg se, at mærket efter bumsen langsomt falmede. Uden appen havde jeg ikke set det så tydeligt.«",
-    "»Virkelig gennemtænkt. Analysen tager dog nogle gange et par sekunder længere, end jeg forventer.«",
-    "»Endelig en app, der er ærlig om, hvad der sker med mine billeder. Ingen konto, ingen reklamer. Lige det, jeg ville have.«",
-    "»Morgen- og aftenrutinerne er så nemme at følge. Endelig husker jeg hvert trin.«",
-    "»Radardiagrammet og hudscoren viser mig tendenser, jeg aldrig havde fået øje på i spejlet.«"
   ],
   "faq": [
     "Har du spørgsmål?",

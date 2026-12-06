@@ -14,7 +14,6 @@
     "L’app",
     "Panoramica",
     "Funzioni",
-    "Recensioni",
     "Da sapere",
     "I tuoi dati",
     "Domande e risposte",
@@ -23,7 +22,8 @@
     "Note legali",
     "Contatti",
     "Per iPhone",
-    "Navigazione"
+    "Navigazione",
+    "Guide"
   ],
   "hero": [
     "Skinmetrics",
@@ -37,7 +37,8 @@
     "Versione con lui",
     "Lui",
     "Scarica sull’App Store",
-    "Google Play, non ancora disponibile"
+    "Google Play, non ancora disponibile",
+    "Analisi della pelle con IA per iPhone"
   ],
   "statement": [
     "Capisci la tua pelle.",
@@ -89,18 +90,6 @@
     "Niente pubblicità",
     "Niente traccianti pubblicitari. Non vendiamo i tuoi dati.",
     "Leggi l’informativa completa sulla privacy"
-  ],
-  "reviews": [
-    "Quello che dicono.",
-    "Recensioni di esempio; l’animazione va in pausa quando riceve il focus",
-    "5 stelle su 5",
-    "4 stelle su 5",
-    "«Ormai controllo la pelle ogni sera. Il punteggio sembra un piccolo gioco e mi fa tornare sull’app.»",
-    "«Seguire quel punto mi ha aiutato a vedere che il segno del brufolo stava sbiadendo piano piano. Senza l’app non l’avrei notato così chiaramente.»",
-    "«È davvero progettata con cura. Però l’analisi a volte ci mette qualche secondo in più di quanto mi aspetterei.»",
-    "«Finalmente un’app trasparente su cosa succede alle mie foto. Niente account, niente pubblicità. Proprio quello che volevo.»",
-    "«Le routine di mattina e di sera sono facilissime da seguire. Finalmente mi ricordo ogni passaggio.»",
-    "«Il grafico radar e il punteggio della pelle mi mostrano tendenze che allo specchio non avrei mai notato.»"
   ],
   "faq": [
     "Hai domande?",

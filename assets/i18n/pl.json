@@ -14,7 +14,6 @@
     "Aplikacja",
     "Przegląd",
     "Funkcje",
-    "Opinie",
     "Warto wiedzieć",
     "Twoje dane",
     "Pytania i odpowiedzi",
@@ -23,7 +22,8 @@
     "Nota prawna",
     "Kontakt",
     "Na iPhone’a",
-    "Nawigacja"
+    "Nawigacja",
+    "Poradniki"
   ],
   "hero": [
     "Skinmetrics",
@@ -37,7 +37,8 @@
     "Wersja z nim",
     "On",
     "Pobierz w App Store",
-    "Google Play, jeszcze niedostępny"
+    "Google Play, jeszcze niedostępny",
+    "Analiza skóry z AI na iPhone’a"
   ],
   "statement": [
     "Zrozum swoją skórę.",
@@ -89,18 +90,6 @@
     "Bez reklam",
     "Bez trackerów reklamowych. Nie sprzedajemy twoich danych.",
     "Przeczytaj pełną politykę prywatności"
-  ],
-  "reviews": [
-    "Co mówią inni.",
-    "Przykładowe opinie; animacja pauzuje przy fokusie",
-    "5 na 5 gwiazdek",
-    "4 na 5 gwiazdek",
-    "„Teraz co wieczór sprawdzam skórę. Wynik skóry jest jak mała gra i ciągle do tego wracam.”",
-    "„Śledzenie tego miejsca pomogło mi zobaczyć, że ślad po pryszczu powoli blednie. Bez aplikacji nie zauważyłbym tego tak wyraźnie.”",
-    "„Aplikacja jest naprawdę dobrze pomyślana, choć analiza czasem trwa o kilka sekund dłużej, niż bym się spodziewała.”",
-    "„Nareszcie aplikacja, która mówi wprost, co się dzieje z moimi zdjęciami. Bez konta, bez reklam. Właśnie tego chciałem.”",
-    "„Porannej i wieczornej rutyny naprawdę łatwo się trzymać. Wreszcie pamiętam każdy krok.”",
-    "„Wykres radarowy i wynik skóry pokazują mi trendy, których w lustrze nigdy bym nie zauważyła.”"
   ],
   "faq": [
     "Masz pytania?",

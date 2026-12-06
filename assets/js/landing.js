@@ -100,30 +100,6 @@
     });
   }
 
-  // CSS owns the constant motion; JS only measures and controls playback.
-  document.querySelectorAll('[data-reviews-marquee]').forEach(function (ribbon) {
-    var track = ribbon.querySelector('.rev-track');
-    var set = ribbon.querySelector('.rev-set');
-    var inView = false;
-    function sync() {
-      ribbon.classList.toggle('is-visible', inView && !document.hidden);
-    }
-    function measure() {
-      var width = set.getBoundingClientRect().width;
-      if (!width) return;
-      track.style.setProperty('--rev-shift', width + 'px');
-      track.style.setProperty('--rev-dur', width / 36 + 's');
-    }
-    var observer = new IntersectionObserver(function (entries) {
-      inView = entries[0].isIntersecting; sync();
-    });
-    observer.observe(ribbon);
-    var resize = new ResizeObserver(measure);
-    resize.observe(set);
-    document.addEventListener('visibilitychange', sync);
-    measure();
-  });
-
   var pointer = window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
   var teardown = null;
   function syncPointer() {

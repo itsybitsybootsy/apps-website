@@ -14,7 +14,6 @@
     "Az app",
     "Áttekintés",
     "Funkciók",
-    "Vélemények",
     "Jó tudni",
     "Adataid",
     "Kérdések és válaszok",
@@ -23,7 +22,8 @@
     "Impresszum",
     "Kapcsolat",
     "iPhone-ra",
-    "Navigáció"
+    "Navigáció",
+    "Útmutatók"
   ],
   "hero": [
     "Skinmetrics",
@@ -37,7 +37,8 @@
     "Férfi modell",
     "Férfi",
     "Letöltés az App Store-ból",
-    "Google Play, még nem elérhető"
+    "Google Play, még nem elérhető",
+    "MI-alapú bőrelemzés iPhone-ra"
   ],
   "statement": [
     "Értsd meg a bőrödet.",
@@ -89,18 +90,6 @@
     "Nincs reklám",
     "Nincsenek hirdetési nyomkövetők. Nem adjuk el az adataidat.",
     "Olvasd el a teljes adatvédelmi tájékoztatót"
-  ],
-  "reviews": [
-    "Ezt mondják róla.",
-    "Mintavélemények; fókusz esetén az animáció szünetel",
-    "5 csillag az 5-ből",
-    "4 csillag az 5-ből",
-    "„Most már minden este megnézem a bőrömet. A bőrpontszám miatt az egész egy kis játéknak érződik, és ettől mindig visszajövök.”",
-    "„Ahogy követtem azt a foltot, láttam, hogy a pattanásnyomom lassan halványul. Az app nélkül nem vettem volna észre ilyen tisztán.”",
-    "„Nagyon átgondolt a kialakítása. Az elemzés viszont néha néhány másodperccel tovább tart, mint várnám.”",
-    "„Végre egy app, ami nyíltan megmondja, mi történik a fotóimmal. Nincs fiók, nincs reklám. Pont ezt akartam.”",
-    "„A reggeli és az esti rutinok nagyon könnyen követhetők. Végre minden lépésre emlékszem.”",
-    "„A radardiagram és a bőrpontszám olyan trendeket mutat nekem, amiket a tükörben sosem vettem volna észre.”"
   ],
   "faq": [
     "Kérdésed van?",

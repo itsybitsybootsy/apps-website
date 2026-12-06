@@ -14,7 +14,6 @@
     "app",
     "overview",
     "features",
-    "reviews",
     "goodToKnow",
     "data",
     "faq",
@@ -23,7 +22,8 @@
     "imprint",
     "contact",
     "iphone",
-    "navigation"
+    "navigation",
+    "guides"
   ],
   "hero": [
     "label",
@@ -37,7 +37,8 @@
     "switchMale",
     "switchMaleTitle",
     "appStore",
-    "googlePlay"
+    "googlePlay",
+    "kicker"
   ],
   "statement": [
     "title",
@@ -89,18 +90,6 @@
     "adsTitle",
     "adsBody",
     "full"
-  ],
-  "reviews": [
-    "title",
-    "label",
-    "fiveStars",
-    "fourStars",
-    "one",
-    "two",
-    "three",
-    "four",
-    "five",
-    "six"
   ],
   "faq": [
     "title",

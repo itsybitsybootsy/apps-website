@@ -3,6 +3,9 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../assets/js/hero6.js'), 'utf8');
+const page = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+const css = fs.readFileSync(path.join(__dirname, '../assets/css/hero6.css'), 'utf8');
+const initialPortraitScript = page.match(/<script>([\s\S]*?data-hero-portrait[\s\S]*?)<\/script>/)[1];
 const flush = () => new Promise(setImmediate);
 function element() {
   const classes = new Set();
@@ -12,7 +15,7 @@ function element() {
   }, values: {}, style: {setProperty(k, v) { this[k] = v; }},
   setAttribute(k, v) { this.values[k] = v; }, getAttribute(k) { return this.values[k]; } };
 }
-async function setup(g, reduce = false, manual = false) {
+async function setup(g, reduce = false, manual = false, saved = null) {
   const photo = element(), hero = element(), flash = element(), root = element(), requests = [], queue = new Map();
   let now = 0, frameId = 0, fades = 0;
   const live = {before: element(), after: element()};
@@ -41,9 +44,10 @@ async function setup(g, reduce = false, manual = false) {
   const context = { document: {getElementById: () => hero, querySelector: () => null, documentElement: root, body: element()},
     matchMedia: q => ({matches: q.includes('reduced-motion') && reduce}), IntersectionObserver: class {observe() {}},
     URLSearchParams, URL, location: {search: '?g=' + g, href: 'http://localhost/?g=' + g},
-    sessionStorage: {getItem() {}, setItem() {}}, history: {replaceState() {}}, performance: {now: () => now},
+    sessionStorage: {getItem() { return saved; }, setItem() {}}, history: {replaceState() {}}, performance: {now: () => now},
     requestAnimationFrame: f => { queue.set(++frameId, f); return frameId; }, cancelAnimationFrame: id => queue.delete(id), Image,
     fetch: () => Promise.reject(Error('No metadata in harness')) };
+  vm.runInNewContext(initialPortraitScript, context);
   vm.runInNewContext(source, context); await flush();
   return {photo, hero, root, queue, requests, get before() {return live.before;}, get after() {return live.after;}, get fades() {return fades;},
     tick(t) { now = t; assert(queue.size, 'animation scheduled'); const frames = [...queue.values()]; queue.clear(); frames.forEach(f => f(t)); },
@@ -60,6 +64,17 @@ async function setup(g, reduce = false, manual = false) {
   };
 }
 (async () => {
+  const firstPaint = await setup('', false, true);
+  assert.equal(firstPaint.root.values['data-hero-portrait'], undefined);
+  assert(firstPaint.before.src.includes('/f/'));
+  const hideRules = css.match(/^[^{}\n]*hero6-photo:not\(\[data-ready\]\)[^{}\n]*\{\s*opacity:\s*0;\s*\}/gm);
+  assert.deepEqual(hideRules, ['html[data-hero-portrait="m"] .hero6-photo:not([data-ready]) { opacity:0; }']);
+  const savedChoice = await setup('', false, true, 'm');
+  assert.equal(savedChoice.root.values['data-hero-portrait'], 'm');
+  const explicitChoice = await setup('f', false, true, 'm');
+  assert.equal(explicitChoice.root.values['data-hero-portrait'], undefined);
+  console.log('PASS the default portrait paints immediately and an explicit choice overrides the saved portrait');
+
   for (const g of ['f', 'm']) {
     const x = await setup(g); x.tick(5099);
     assert(x.photo.classes.has('live')); assert(!x.photo.classes.has('done'));

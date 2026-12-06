@@ -14,7 +14,6 @@
     "Die App",
     "Übersicht",
     "Funktionen",
-    "Bewertungen",
     "Gut zu wissen",
     "Deine Daten",
     "Fragen & Antworten",
@@ -23,7 +22,8 @@
     "Impressum",
     "Kontakt",
     "Für iPhone",
-    "Navigation"
+    "Navigation",
+    "Ratgeber"
   ],
   "hero": [
     "Skinmetrics",
@@ -37,7 +37,8 @@
     "Version mit ihm",
     "Er",
     "Laden im App Store",
-    "Google Play, noch nicht verfügbar"
+    "Google Play, noch nicht verfügbar",
+    "KI-Hautanalyse fürs iPhone"
   ],
   "statement": [
     "Verstehe deine Haut.",
@@ -89,18 +90,6 @@
     "Keine Werbung",
     "Keine Werbe-Tracker. Wir verkaufen deine Daten nicht.",
     "Vollständige Datenschutzerklärung lesen"
-  ],
-  "reviews": [
-    "Was andere sagen.",
-    "Beispielbewertungen; die Animation pausiert bei Fokus",
-    "5 von 5 Sternen",
-    "4 von 5 Sternen",
-    "„Ich schaue mir meine Haut jetzt jeden Abend an. Mit dem Hautscore fühlt sich das an wie ein kleines Spiel, und ich komme immer wieder zurück.“",
-    "„Dass ich diese Stelle verfolgt habe, hat mir gezeigt, dass das Mal langsam verblasste. Ohne die App wäre mir das nicht so deutlich aufgefallen.“",
-    "„Wirklich durchdacht gestaltet. Die Analyse dauert allerdings manchmal ein paar Sekunden länger, als ich erwarten würde.“",
-    "„Endlich eine App, die offen sagt, was mit meinen Fotos passiert. Kein Konto, keine Werbung. Genau das wollte ich.“",
-    "„Die Routinen für morgens und abends sind so leicht mitzumachen. Endlich merke ich mir jeden Schritt.“",
-    "„Das Radardiagramm und der Hautscore zeigen mir Trends, die mir im Spiegel nie aufgefallen wären.“"
   ],
   "faq": [
     "Noch Fragen?",

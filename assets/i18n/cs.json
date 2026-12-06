@@ -14,7 +14,6 @@
     "Aplikace",
     "Přehled",
     "Funkce",
-    "Recenze",
     "Hodí se vědět",
     "Tvoje data",
     "Otázky a odpovědi",
@@ -23,7 +22,8 @@
     "Údaje o provozovateli",
     "Kontakt",
     "Pro iPhone",
-    "Navigace"
+    "Navigace",
+    "Průvodce"
   ],
   "hero": [
     "Skinmetrics",
@@ -37,7 +37,8 @@
     "Verze s ním",
     "On",
     "Stáhnout v App Store",
-    "Google Play, zatím nedostupný"
+    "Google Play, zatím nedostupný",
+    "AI analýza pleti pro iPhone"
   ],
   "statement": [
     "Porozuměj své pleti.",
@@ -89,18 +90,6 @@
     "Bez reklam",
     "Žádné reklamní trackery. Tvoje data neprodáváme.",
     "Přečíst celé zásady ochrany soukromí"
-  ],
-  "reviews": [
-    "Co říkají ostatní.",
-    "Ukázkové recenze; animace se při zaměření pozastaví",
-    "5 z 5 hvězdiček",
-    "4 z 5 hvězdiček",
-    "„Pleť si teď kontroluju každý večer. To skóre je jako malá hra a táhne mě to zpátky.“",
-    "„Sledování té skvrnky mi ukázalo, že stopa po pupínku pomalu bledne. Bez aplikace bych si toho tak jasně nevšiml.“",
-    "„Je to vážně promyšlené. Analýza ale občas trvá o pár sekund déle, než čekám.“",
-    "„Konečně aplikace, která na rovinu říká, co se děje s mými fotkami. Žádný účet, žádné reklamy. Přesně to jsem chtěla.“",
-    "„Ranní a večerní rutina se snadno dodržuje. Konečně si pamatuju každý krok.“",
-    "„Radarový graf a skóre pleti mi ukazují trendy, kterých si v zrcadle nikdy nevšimnu.“"
   ],
   "faq": [
     "Máš otázky?",

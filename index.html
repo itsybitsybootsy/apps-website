@@ -1,20 +1,29 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-g="f">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#ffffff" />
-<script>document.documentElement.classList.add("hero6-js");</script>
-<title data-i18n="meta.title">Skinmetrics: Hautanalyse-App mit KI & Pflegeroutine</title>
-<meta data-i18n-content="meta.description" name="description" content="Skinmetrics analysiert deine Haut per KI-Foto, zeigt deinen Hautscore und hilft dir, Pflegeroutine und Fortschritt im Blick zu behalten. Für iPhone." />
+<script>
+  (function () {
+    document.documentElement.classList.add('h6-on');
+    var portrait = new URLSearchParams(location.search).get('g');
+    if (portrait !== 'm' && portrait !== 'f') {
+      try { portrait = sessionStorage.getItem('sm-g'); } catch (_) {}
+    }
+    if (portrait === 'm') document.documentElement.setAttribute('data-hero-portrait', 'm');
+  })();
+</script>
+<title data-i18n="meta.title">Skinmetrics: KI-Hautanalyse-App &amp; Pflegeroutine fürs iPhone</title>
+<meta data-i18n-content="meta.description" name="description" content="Hautanalyse per Foto: Die KI von Skinmetrics gibt dir einen Hautscore mit 5 Werten, ordnet deine Pflegeroutine und zeigt deinen Fortschritt. Ohne Konto." />
 <link rel="icon" href="assets/img/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-<link rel="stylesheet" href="assets/css/styles.css?v=62" media="(min-width:641px)" />
+<link rel="stylesheet" href="assets/css/styles.css?v=63" media="(min-width:641px)" />
 <link rel="stylesheet" href="assets/css/landing.css?v=63" media="(max-width:640px)" />
-<link rel="stylesheet" href="assets/css/closing.css?v=66" />
+<link rel="stylesheet" href="assets/css/closing.css?v=67" />
 <link rel="stylesheet" href="assets/css/desktop-nav.css?v=61" media="(min-width:641px)" />
 <link rel="stylesheet" href="assets/css/mobile-story.css?v=64" />
-<link rel="stylesheet" href="assets/css/hero6.css?v=19" />
+<link rel="stylesheet" href="assets/css/hero6.css?v=21" />
 <link rel="stylesheet" href="assets/css/i18n.css?v=64" />
 <link rel="stylesheet" href="assets/css/how-it-works.css?v=5" />
 <!-- seo:start -->
@@ -88,7 +97,7 @@
   <button data-i18n-aria-label="nav.closeMenu" type="button" class="desktop-menu-close" aria-label="Menü schließen" autofocus><span class="desktop-menu-group desktop-menu-group-closed" aria-hidden="true"><span class="desktop-menu-icon"></span><span data-i18n="nav.menu">Menü</span></span><span class="desktop-menu-group desktop-menu-group-open" aria-hidden="true"><span class="desktop-menu-icon"></span><span data-i18n="nav.close">Schließen</span></span></button>
   <nav data-i18n-aria-label="nav.menuLabel" class="desktop-menu-content" aria-label="Skinmetrics Menü">
     <div class="desktop-menu-columns">
-      <div class="desktop-menu-column"><p data-i18n="nav.app" class="desktop-menu-caption">Die App</p><a data-i18n="nav.overview" class="desktop-menu-primary" href="#top">Übersicht</a><a data-i18n="nav.features" class="desktop-menu-primary" href="#funktionen">Funktionen</a><a data-i18n="nav.reviews" class="desktop-menu-primary" href="#stimmen">Bewertungen</a><button class="desktop-menu-primary language-menu-link" type="button" data-language-open aria-haspopup="dialog" aria-controls="language-dialog"><span data-i18n="language.label">Sprache</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
+      <div class="desktop-menu-column"><p data-i18n="nav.app" class="desktop-menu-caption">Die App</p><a data-i18n="nav.overview" class="desktop-menu-primary" href="#top">Übersicht</a><a data-i18n="nav.features" class="desktop-menu-primary" href="#funktionen">Funktionen</a><button class="desktop-menu-primary language-menu-link" type="button" data-language-open aria-haspopup="dialog" aria-controls="language-dialog"><span data-i18n="language.label">Sprache</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
       <div class="desktop-menu-column"><p data-i18n="nav.goodToKnow" class="desktop-menu-caption">Gut zu wissen</p><a data-i18n="nav.data" class="desktop-menu-primary" href="#datenschutz">Deine Daten</a><a data-i18n="nav.faq" class="desktop-menu-secondary" href="#fragen">Fragen &amp; Antworten</a><a data-i18n="nav.privacy" class="desktop-menu-secondary" href="legal/datenschutz.html">Datenschutz</a><a data-i18n="nav.terms" class="desktop-menu-secondary" href="legal/agb.html">Nutzungsbedingungen</a><a data-i18n="nav.imprint" class="desktop-menu-secondary" href="legal/impressum.html">Impressum</a></div>
     </div>
     <div class="desktop-menu-footer"><div class="desktop-menu-contact"><p data-i18n="nav.contact" class="desktop-menu-caption">Kontakt</p><a href="mailto:support@skinmetrics.app">support@skinmetrics.app</a></div><a data-i18n="nav.iphone" href="#laden">Für iPhone <span aria-hidden="true">↗</span></a></div>
@@ -106,7 +115,7 @@
   <section class="hero6" id="hero6" data-i18n-aria-label="hero.label" aria-label="Skinmetrics">
     <i class="hero6-glow cool" aria-hidden="true"></i><i class="hero6-glow warm" aria-hidden="true"></i>
     <i class="hero6-flash" aria-hidden="true"></i>
-    <h1 class="hero6-h1"><span data-i18n="hero.headlinePrefix">Starte dein </span><span class="gl" data-i18n="hero.headlineAccent">Glow-up.</span></h1>
+    <h1 class="hero6-h1"><span class="hero6-kicker" data-i18n="hero.kicker">KI-Hautanalyse fürs iPhone</span><span data-i18n="hero.headlinePrefix">Starte dein </span><span class="gl" data-i18n="hero.headlineAccent">Glow-up.</span></h1>
     <div class="hero6-photo" aria-hidden="true" data-photo>
       <img class="before" data-img="before" src="assets/img/hero/f/before-body.webp" width="1122" height="1402" alt="" fetchpriority="high" decoding="async" />
       <img class="after" data-img="after" src="assets/img/hero/f/after.webp" width="1122" height="1402" alt="" decoding="async" />
@@ -115,8 +124,8 @@
     </div>
     <div class="hero6-foot">
       <div class="hero6-cta">
-        <!-- Launch: replace this note with the App Store badge (see README, "Vor der Veröffentlichung"). -->
-        <a href="#laden" class="coming-soon-pill" data-i18n="footer.comingSoon">Bald im App Store.</a>
+        <p class="hero6-launch-status" data-i18n="footer.comingSoon">Bald im App Store.</p>
+        <a class="hero6-guide-link" href="/ratgeber/" data-guides-link data-i18n="nav.guides">Ratgeber</a>
       </div>
     </div>
     <p class="hero6-credit" data-i18n="hero.credit">Beispielbild, KI-generiert</p>
@@ -271,10 +280,6 @@
     </div>
     </div>
   </section>
-  <section class="section desktop-version feedback" id="stimmen" aria-labelledby="reviews-title">
-    <div class="container feedback-head"><h2 data-i18n="reviews.title" class="headline" id="reviews-title">Was andere sagen.</h2></div>
-    <div data-i18n-aria-label="reviews.label" class="rev-marquee" id="reviews-ribbon" data-reviews-marquee tabindex="0" aria-label="Beispielbewertungen, Animation pausiert bei Fokus"><div class="rev-track"><div class="rev-set"><div class="review"><div data-i18n-aria-label="reviews.fiveStars" class="stars" aria-label="5 von 5 Sternen">★★★★★</div><p data-i18n="reviews.one">„Ich schaue mir meine Haut jetzt jeden Abend an. Mit dem Hautscore fühlt sich das an wie ein kleines Spiel, und ich komme immer wieder zurück.“</p><div class="who"><span class="av" aria-hidden="true">NW</span><div><div class="rn">Nina W.</div><div class="rm">Wien</div></div></div></div><div class="review"><div data-i18n-aria-label="reviews.fiveStars" class="stars" aria-label="5 von 5 Sternen">★★★★★</div><p data-i18n="reviews.two">„Dass ich diese Stelle verfolgt habe, hat mir gezeigt, dass das Mal langsam verblasste. Ohne die App wäre mir das nicht so deutlich aufgefallen.“</p><div class="who"><span class="av" aria-hidden="true">PK</span><div><div class="rn">Paul K.</div><div class="rm">Salzburg</div></div></div></div><div class="review"><div data-i18n-aria-label="reviews.fourStars" class="stars" aria-label="4 von 5 Sternen">★★★★☆</div><p data-i18n="reviews.three">„Wirklich durchdacht gestaltet. Die Analyse dauert allerdings manchmal ein paar Sekunden länger, als ich erwarten würde.“</p><div class="who"><span class="av" aria-hidden="true">MS</span><div><div class="rn">Michaela S.</div><div class="rm">Graz</div></div></div></div><div class="review"><div data-i18n-aria-label="reviews.fiveStars" class="stars" aria-label="5 von 5 Sternen">★★★★★</div><p data-i18n="reviews.four">„Endlich eine App, die offen sagt, was mit meinen Fotos passiert. Kein Konto, keine Werbung. Genau das wollte ich.“</p><div class="who"><span class="av" aria-hidden="true">FB</span><div><div class="rn">Felix B.</div><div class="rm">Linz</div></div></div></div><div class="review"><div data-i18n-aria-label="reviews.fiveStars" class="stars" aria-label="5 von 5 Sternen">★★★★★</div><p data-i18n="reviews.five">„Die Routinen für morgens und abends sind so leicht mitzumachen. Endlich merke ich mir jeden Schritt.“</p><div class="who"><span class="av" aria-hidden="true">KF</span><div><div class="rn">Katharina F.</div><div class="rm">Klagenfurt</div></div></div></div><div class="review"><div data-i18n-aria-label="reviews.fiveStars" class="stars" aria-label="5 von 5 Sternen">★★★★★</div><p data-i18n="reviews.six">„Das Radardiagramm und der Hautscore zeigen mir Trends, die mir im Spiegel nie aufgefallen wären.“</p><div class="who"><span class="av" aria-hidden="true">AK</span><div><div class="rn">Anna-Lena K.</div><div class="rm">Salzburg</div></div></div></div></div><div class="rev-set" aria-hidden="true"><div class="review"><div class="stars">★★★★★</div><p data-i18n="reviews.one">„Ich schaue mir meine Haut jetzt jeden Abend an. Mit dem Hautscore fühlt sich das an wie ein kleines Spiel, und ich komme immer wieder zurück.“</p><div class="who"><span class="av" aria-hidden="true">NW</span><div><div class="rn">Nina W.</div><div class="rm">Wien</div></div></div></div><div class="review"><div class="stars">★★★★★</div><p data-i18n="reviews.two">„Dass ich diese Stelle verfolgt habe, hat mir gezeigt, dass das Mal langsam verblasste. Ohne die App wäre mir das nicht so deutlich aufgefallen.“</p><div class="who"><span class="av" aria-hidden="true">PK</span><div><div class="rn">Paul K.</div><div class="rm">Salzburg</div></div></div></div><div class="review"><div class="stars">★★★★☆</div><p data-i18n="reviews.three">„Wirklich durchdacht gestaltet. Die Analyse dauert allerdings manchmal ein paar Sekunden länger, als ich erwarten würde.“</p><div class="who"><span class="av" aria-hidden="true">MS</span><div><div class="rn">Michaela S.</div><div class="rm">Graz</div></div></div></div><div class="review"><div class="stars">★★★★★</div><p data-i18n="reviews.four">„Endlich eine App, die offen sagt, was mit meinen Fotos passiert. Kein Konto, keine Werbung. Genau das wollte ich.“</p><div class="who"><span class="av" aria-hidden="true">FB</span><div><div class="rn">Felix B.</div><div class="rm">Linz</div></div></div></div><div class="review"><div class="stars">★★★★★</div><p data-i18n="reviews.five">„Die Routinen für morgens und abends sind so leicht mitzumachen. Endlich merke ich mir jeden Schritt.“</p><div class="who"><span class="av" aria-hidden="true">KF</span><div><div class="rn">Katharina F.</div><div class="rm">Klagenfurt</div></div></div></div><div class="review"><div class="stars">★★★★★</div><p data-i18n="reviews.six">„Das Radardiagramm und der Hautscore zeigen mir Trends, die mir im Spiegel nie aufgefallen wären.“</p><div class="who"><span class="av" aria-hidden="true">AK</span><div><div class="rn">Anna-Lena K.</div><div class="rm">Salzburg</div></div></div></div></div></div></div>
-  </section>
   <section class="section questions" id="fragen" aria-labelledby="faq-title">
     <div class="container faq-layout">
       <h2 data-i18n="faq.title" class="headline" id="faq-title">Noch Fragen?</h2>
@@ -309,7 +314,7 @@
 <footer class="closing-footer">
   <div class="closing-footer-inner">
     <div class="closing-footer-top"><a class="closing-brand" href="#top"><img src="assets/img/app-icon.png" alt="" width="30" height="30" />Skinmetrics</a>
-      <div class="closing-links"><nav data-i18n-aria-label="footer.product" aria-label="Produkt"><h3 data-i18n="nav.app">Die App</h3><a data-i18n="nav.features" href="#funktionen">Funktionen</a><a data-i18n="nav.iphone" href="#laden">Für iPhone</a></nav><nav data-i18n-aria-label="nav.contact" aria-label="Kontakt"><h3 data-i18n="nav.contact">Kontakt</h3><a data-i18n="footer.writeUs" href="mailto:support@skinmetrics.app">Schreib uns</a></nav><nav data-i18n-aria-label="footer.legal" aria-label="Rechtliches"><h3 data-i18n="footer.legal">Rechtliches</h3><a data-i18n="nav.privacy" href="legal/datenschutz.html">Datenschutz</a><a data-i18n="nav.terms" href="legal/agb.html">Nutzungsbedingungen</a><a data-i18n="nav.imprint" href="legal/impressum.html">Impressum</a></nav></div>
+      <div class="closing-links"><nav data-i18n-aria-label="footer.product" aria-label="Produkt"><h3 data-i18n="nav.app">Die App</h3><a data-i18n="nav.features" href="#funktionen">Funktionen</a><a data-i18n="nav.iphone" href="#laden">Für iPhone</a><a data-i18n="nav.guides" data-guides-link href="/ratgeber/">Ratgeber</a></nav><nav data-i18n-aria-label="nav.contact" aria-label="Kontakt"><h3 data-i18n="nav.contact">Kontakt</h3><a data-i18n="footer.writeUs" href="mailto:support@skinmetrics.app">Schreib uns</a></nav><nav data-i18n-aria-label="footer.legal" aria-label="Rechtliches"><h3 data-i18n="footer.legal">Rechtliches</h3><a data-i18n="nav.privacy" href="legal/datenschutz.html">Datenschutz</a><a data-i18n="nav.terms" href="legal/agb.html">Nutzungsbedingungen</a><a data-i18n="nav.imprint" href="legal/impressum.html">Impressum</a></nav></div>
     </div>
     <div class="closing-wordmark" aria-hidden="true">Skinmetrics</div>
     <div class="closing-footer-bottom"><span>© 2026 QSYS GmbH, Wien</span><button class="language-trigger footer-language-trigger" type="button" data-language-open aria-haspopup="dialog" aria-controls="language-dialog" data-i18n-aria-label="language.label" aria-label="Sprache"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"/></svg><span data-language-current>Deutsch</span></button><a data-i18n="footer.backTop" href="#top">Zurück nach oben ↑</a></div>
@@ -347,13 +352,13 @@
     </div>
   </div>
 </dialog>
-<script src="assets/js/locales.js?v=70"></script>
-<script src="assets/js/i18n.js?v=64"></script>
+<script src="assets/js/locales.js?v=71"></script>
+<script src="assets/js/i18n.js?v=65"></script>
 <script src="assets/js/language-menu.js?v=63"></script>
 <script src="assets/js/desktop-nav.js?v=61"></script>
-<script src="assets/js/landing.js?v=61"></script>
+<script src="assets/js/landing.js?v=62"></script>
 <script src="assets/js/mobile-story.js?v=66"></script>
-<script src="assets/js/hero6.js?v=12" defer></script>
+<script src="assets/js/hero6.js?v=13" defer></script>
 <script src="assets/js/analytics.js?v=1" defer></script>
 <script src="assets/js/heatmap-bridge.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "854a4d1ae3cc4b05836044b8bea45467"}'></script><!-- End Cloudflare Web Analytics -->
