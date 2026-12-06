@@ -46,8 +46,8 @@
   function prepare(next) {
     if (assets[next]) return assets[next];
     var base = '/assets/img/hero/' + next + '/';
-    var before = loadImage(base + (next === 'f' ? 'before-body.webp' : 'before.webp'), 'before');
-    var after = loadImage(base + 'after.webp', 'after');
+    var before = loadImage(base + (next === 'f' ? 'before-body.webp?v=2' : 'before.webp?v=2'), 'before');
+    var after = loadImage(base + 'after.webp?v=2', 'after');
     var mask = loadImage(base + 'mask.webp').catch(function () { return null; });
     assets[next] = Promise.all([before, after, mask]).catch(function (error) {
       delete assets[next]; // A later click can retry a failed request.

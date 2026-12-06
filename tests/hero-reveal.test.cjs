@@ -24,7 +24,7 @@ async function setup(g, reduce = false, manual = false, saved = null) {
     else if (live.after === this) live.after = node;
     else throw Error('Attempt to replace a detached image');
   }
-  live.before.src = 'assets/img/hero/f/before-body.webp'; live.after.src = 'assets/img/hero/f/after.webp';
+  for (const role of ['before', 'after']) live[role].src = page.match(new RegExp(`data-img="${role}" src="([^"]+)"`))[1];
   live.before.replaceWith = live.after.replaceWith = replaceWith;
   photo.querySelector = s => s.includes('before') ? live.before : live.after;
   photo.animate = () => { fades++; return {cancel() {}}; };
@@ -67,6 +67,8 @@ async function setup(g, reduce = false, manual = false, saved = null) {
   const firstPaint = await setup('', false, true);
   assert.equal(firstPaint.root.values['data-hero-portrait'], undefined);
   assert(firstPaint.before.src.includes('/f/'));
+  assert.deepEqual(firstPaint.requests.filter(img => img.className).map(img => img.src),
+    ['/' + firstPaint.before.src, '/' + firstPaint.after.src], 'static markup and animated reveal reuse the same requests');
   const hideRules = css.match(/^[^{}\n]*hero6-photo:not\(\[data-ready\]\)[^{}\n]*\{\s*opacity:\s*0;\s*\}/gm);
   assert.deepEqual(hideRules, ['html[data-hero-portrait="m"] .hero6-photo:not([data-ready]) { opacity:0; }']);
   const savedChoice = await setup('', false, true, 'm');
