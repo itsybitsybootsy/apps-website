@@ -18,6 +18,7 @@ import json
 import re
 import subprocess
 from bs4 import BeautifulSoup, NavigableString
+from build_guides import PHOTO_COMPARE
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://skinmetrics.app'
@@ -32,7 +33,8 @@ LEGAL_PAGES = ['legal/datenschutz.html', 'legal/privacy-en.html', 'legal/agb.htm
                'legal/terms-en.html', 'legal/impressum.html']
 # German and English have guide indexes. Swedish and Polish start with one local guide.
 GUIDES = {'de': '/ratgeber/', 'en': '/en/guides/', 'sv': '/sv/hudtypstest/', 'pl': '/pl/test-typu-cery/'}
-GUIDE_DIRS = [path.strip('/') for path in GUIDES.values()]
+GUIDE_DIRS = {path.strip('/') for path in GUIDES.values()}
+GUIDE_DIRS.update(tool['path'].strip('/') for tool in PHOTO_COMPARE.values())
 # Repo folders GitHub Pages also serves but that are not part of the site.
 PRIVATE_DIRS = ['/scripts/', '/tests/', '/tools/', '/analytics-worker/']
 START, END = '<!-- seo:start -->', '<!-- seo:end -->'
@@ -231,7 +233,7 @@ def main():
     body = ''.join(
         f'<url><loc>{page_url(c)}</loc><lastmod>{lastmod(*shared, f"assets/i18n/{c}.json")}</lastmod>'
         f'{alternates}</url>\n' for c in codes)
-    guide_pages = sorted(str(p.relative_to(ROOT)) for d in GUIDE_DIRS for p in (ROOT / d).glob('**/index.html'))
+    guide_pages = sorted({str(p.relative_to(ROOT)) for d in GUIDE_DIRS for p in (ROOT / d).glob('**/index.html')})
     body += ''.join(
         f'<url><loc>{SITE}/{path[:-len("index.html")]}</loc>'
         f'<lastmod>{lastmod(path, "scripts/guides")}</lastmod></url>\n'

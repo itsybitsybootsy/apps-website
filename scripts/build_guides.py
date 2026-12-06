@@ -145,6 +145,38 @@ PHOTO_COMPARE = {
         'article': '/en/guides/skin-progress-photos/',
         'no_script': 'Enable JavaScript to compare photos directly in your browser.',
     },
+    'sv': {
+        'path': '/sv/jamfor-hudfoton/',
+        'title': 'Jämför hudfoton före och efter',
+        'description': 'Jämför två hudfoton sida vid sida eller lägg dem ovanpå varandra. Bilderna stannar i webbläsaren. Du behöver varken ladda upp dem eller skapa ett konto.',
+        'labels': ('Tidigare foto', 'Nyare foto'),
+        'empty': 'Inget foto har valts',
+        'overlay': 'Lägg bilderna ovanpå varandra',
+        'blend': 'Det nyare fotots opacitet',
+        'reset': 'Ta bort fotona',
+        'error': 'Bilden gick inte att öppna. Prova en bild i JPEG-, PNG- eller WebP-format.',
+        'tip_title': 'Så tar du bilder som är lätta att jämföra',
+        'tip': 'Använd samma kamera och ljus vid båda tillfällena. Håll kameran på samma avstånd och i samma vinkel. Annat ljus kan få hudens färg och struktur att se annorlunda ut. Verktyget hjälper dig att jämföra bilder och ger ingen medicinsk bedömning.',
+        'read': 'Gör hudtypstestet utan foto',
+        'article': '/sv/hudtypstest/',
+        'no_script': 'Aktivera JavaScript för att jämföra fotona direkt i webbläsaren.',
+    },
+    'pl': {
+        'path': '/pl/porownaj-zdjecia-skory/',
+        'title': 'Porównaj zdjęcia skóry przed i po',
+        'description': 'Zestaw dwa zdjęcia skóry obok siebie lub nałóż je na siebie. Zdjęcia zostają w przeglądarce. Nie musisz ich przesyłać ani zakładać konta.',
+        'labels': ('Wcześniejsze zdjęcie', 'Nowsze zdjęcie'),
+        'empty': 'Nie wybrano zdjęcia',
+        'overlay': 'Nałóż zdjęcia na siebie',
+        'blend': 'Krycie nowszego zdjęcia',
+        'reset': 'Usuń zdjęcia',
+        'error': 'Nie udało się otworzyć tego zdjęcia. Spróbuj użyć pliku JPEG, PNG lub WebP.',
+        'tip_title': 'Jak zrobić zdjęcia, które łatwo porównać?',
+        'tip': 'Zrób zdjęcia tym samym aparatem, przy takim samym oświetleniu, z tej samej odległości i pod tym samym kątem. Zmiana światła może wpłynąć na wygląd koloru i tekstury skóry. Narzędzie służy do wizualnego porównania zdjęć i nie zastępuje konsultacji lekarskiej.',
+        'read': 'Zrób test typu cery bez zdjęcia',
+        'article': '/pl/test-typu-cery/',
+        'no_script': 'Włącz JavaScript, aby porównać zdjęcia bezpośrednio w przeglądarce.',
+    },
 }
 
 
@@ -419,8 +451,11 @@ def photo_compare_page(lang):
     t, tool = LANG[lang], PHOTO_COMPARE[lang]
     path = tool['path']
     alternates = [(code, copy['path']) for code, copy in PHOTO_COMPARE.items()]
-    other = next(alt for alt in alternates if alt[0] != lang)
-    crumbs = [(t['home'], t['cta_href']), (t['hub_h1'], t['base']), (tool['title'], path)]
+    other_lang = 'de' if lang == 'en' else 'en'
+    crumbs = [(t['home'], t['cta_href'])]
+    if t['base'] != t['cta_href']:
+        crumbs.append((t['hub_h1'], t['base']))
+    crumbs.append((tool['title'], path))
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebApplication', 'name': tool['title'], 'url': SITE + path,
          'description': tool['description'], 'inLanguage': lang, 'isAccessibleForFree': True,
@@ -434,7 +469,7 @@ def photo_compare_page(lang):
         </div>''' for i, label in enumerate(tool['labels'], 1))
     return '\n'.join([
         head(lang, tool['title'] + ' | Skinmetrics', tool['description'], path, alternates, ld, photo_tool=True),
-        header(lang, other),
+        header(lang, (other_lang, PHOTO_COMPARE[other_lang]['path'])),
         f'''<main id="main">
   <section class="legal-hero">
     <div class="legal">
@@ -487,10 +522,10 @@ def main():
         hub.parent.mkdir(parents=True, exist_ok=True)
         other_lang = 'en' if lang == 'de' else 'de'
         hub.write_text(hub_page(lang, items, other_lang in by_lang))
-        if lang in PHOTO_COMPARE:
-            photo_tool = ROOT / PHOTO_COMPARE[lang]['path'].strip('/') / 'index.html'
-            photo_tool.parent.mkdir(parents=True, exist_ok=True)
-            photo_tool.write_text(photo_compare_page(lang))
+    for lang, tool in PHOTO_COMPARE.items():
+        photo_tool = ROOT / tool['path'].strip('/') / 'index.html'
+        photo_tool.parent.mkdir(parents=True, exist_ok=True)
+        photo_tool.write_text(photo_compare_page(lang))
     print(f'{len(articles)} articles across {len(by_lang)} languages and {len(PHOTO_COMPARE)} photo comparison tools')
 
 
