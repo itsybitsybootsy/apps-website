@@ -6,6 +6,7 @@ legal/**/*-quellen.txt
 
 .DS_Store
 .cursor/
+__pycache__/
 
 # Analytics Worker (built and deployed by wrangler, not part of the Pages site)
 analytics-worker/node_modules/

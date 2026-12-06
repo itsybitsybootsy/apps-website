@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jaki mam typ cery? Domowy test cery | Skinmetrics</title>
-<meta name="description" content="Zrób prosty test typu cery bez zdjęcia. Porównaj błyszczenie strefy T i uczucie ściągnięcia na policzkach, aby rozpoznać cerę suchą, tłustą lub mieszaną." />
+<title>Test typu cery online: jaki mam typ cery? | Skinmetrics</title>
+<meta name="description" content="Zrób test typu cery online bez zdjęcia. Porównaj błyszczenie strefy T i ściągnięcie policzków, aby rozpoznać cechy cery suchej, tłustej lub mieszanej." />
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
 <link rel="canonical" href="https://skinmetrics.app/pl/test-typu-cery/" />
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'" />
 <link rel="alternate" hreflang="en" href="https://skinmetrics.app/en/guides/find-your-skin-type/" />
 <link rel="alternate" hreflang="de" href="https://skinmetrics.app/ratgeber/hauttyp-bestimmen/" />
 <link rel="alternate" hreflang="sv" href="https://skinmetrics.app/sv/hudtypstest/" />
@@ -14,8 +15,8 @@
 <link rel="alternate" hreflang="x-default" href="https://skinmetrics.app/en/guides/find-your-skin-type/" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Skinmetrics" />
-<meta property="og:title" content="Jaki mam typ cery? Domowy test cery | Skinmetrics" />
-<meta property="og:description" content="Zrób prosty test typu cery bez zdjęcia. Porównaj błyszczenie strefy T i uczucie ściągnięcia na policzkach, aby rozpoznać cerę suchą, tłustą lub mieszaną." />
+<meta property="og:title" content="Test typu cery online: jaki mam typ cery? | Skinmetrics" />
+<meta property="og:description" content="Zrób test typu cery online bez zdjęcia. Porównaj błyszczenie strefy T i ściągnięcie policzków, aby rozpoznać cechy cery suchej, tłustej lub mieszanej." />
 <meta property="og:url" content="https://skinmetrics.app/pl/test-typu-cery/" />
 <meta property="og:image" content="https://skinmetrics.app/assets/img/og.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -26,8 +27,10 @@
 <link rel="stylesheet" href="/assets/css/guides.css?v=2" />
 <link rel="icon" href="/assets/img/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://skinmetrics.app/pl/test-typu-cery/#article","headline":"Jaki mam typ cery? Zrób prosty test w domu","description":"Zrób prosty test typu cery bez zdjęcia. Porównaj błyszczenie strefy T i uczucie ściągnięcia na policzkach, aby rozpoznać cerę suchą, tłustą lub mieszaną.","inLanguage":"pl","image":"https://skinmetrics.app/assets/img/og.jpg","datePublished":"2026-12-06","dateModified":"2026-12-06","mainEntityOfPage":"https://skinmetrics.app/pl/test-typu-cery/","author":{"@type":"Organization","name":"Skinmetrics","url":"https://skinmetrics.app/"},"publisher":{"@id":"https://skinmetrics.app/#org"},"about":{"@id":"https://skinmetrics.app/#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://skinmetrics.app/pl/"},{"@type":"ListItem","position":2,"name":"Jaki mam typ cery? Zrób prosty test w domu","item":"https://skinmetrics.app/pl/test-typu-cery/"}]}]}</script>
-<script src="/assets/js/analytics.js?v=2" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://skinmetrics.app/pl/test-typu-cery/#article","headline":"Jaki mam typ cery? Zrób prosty test w domu","description":"Zrób test typu cery online bez zdjęcia. Porównaj błyszczenie strefy T i ściągnięcie policzków, aby rozpoznać cechy cery suchej, tłustej lub mieszanej.","inLanguage":"pl","image":"https://skinmetrics.app/assets/img/og.jpg","datePublished":"2026-12-06","dateModified":"2026-12-06","mainEntityOfPage":"https://skinmetrics.app/pl/test-typu-cery/","author":{"@type":"Organization","name":"Skinmetrics","url":"https://skinmetrics.app/"},"publisher":{"@id":"https://skinmetrics.app/#org"},"about":{"@id":"https://skinmetrics.app/#app"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://skinmetrics.app/pl/"},{"@type":"ListItem","position":2,"name":"Jaki mam typ cery? Zrób prosty test w domu","item":"https://skinmetrics.app/pl/test-typu-cery/"}]}]}</script>
+<script src="/assets/js/analytics.js?v=3" defer></script>
+<link rel="stylesheet" href="/assets/css/skin-check.css?v=1" />
+<script src="/assets/js/skin-check.js?v=1" defer></script>
 </head>
 <body class="legal-doc guide-doc">
 <a class="skip" href="#main">Przejdź do treści</a>
@@ -55,6 +58,19 @@
   </section>
   <section class="legal-body">
     <div class="legal">
+<section class="skin-check" data-analytics-private aria-labelledby="skin-check-title" hidden>
+  <h2 id="skin-check-title">Szybki test typu cery</h2>
+  <p>Pomyśl, jak zwykle wygląda i zachowuje się Twoja cera. Test opiera się na Twoich obserwacjach. Odpowiedzi zostają w tej przeglądarce.</p>
+  <form>
+    <div class="skin-check-fields"><label for="skin-zone">Czoło, nos i broda<select id="skin-zone" required><option value="">Wybierz obserwację</option><option value="shiny">Często się błyszczy</option><option value="tight">Jest ściągnięta lub się łuszczy</option><option value="comfortable">Jest komfortowa i lekko się błyszczy</option><option value="unknown">Trudno powiedzieć</option></select></label><label for="skin-cheeks">Policzki<select id="skin-cheeks" required><option value="">Wybierz obserwację</option><option value="shiny">Często się błyszczy</option><option value="tight">Jest ściągnięta lub się łuszczy</option><option value="comfortable">Jest komfortowa i lekko się błyszczy</option><option value="unknown">Trudno powiedzieć</option></select></label></div>
+    <div class="skin-check-actions">
+      <button type="submit">Zobacz wynik</button>
+      <button type="reset">Wyczyść odpowiedzi</button>
+    </div>
+  </form>
+  <div class="skin-check-result" role="status" aria-atomic="true"></div>
+  <span data-pattern="oily" hidden>To może być cera tłusta. W obu partiach często widać połysk. Przyjrzyj się skórze jeszcze raz przed nałożeniem produktu o błyszczącym wykończeniu.</span><span data-pattern="combination" hidden>To przypomina cerę mieszaną. Jedna partia się błyszczy, a druga jest ściągnięta lub się łuszczy. Porównuj te partie osobno.</span><span data-pattern="uneven" hidden>Połysk pojawia się tylko w jednej partii. To może być wzorzec cery mieszanej. Innego dnia sprawdź, czy druga partia jest również sucha.</span><span data-pattern="dry" hidden>Te obserwacje mogą wskazywać na suchość skóry. Powtórz test w zwykły dzień. Uczucie ściągnięcia tuż po myciu może też wynikać z produktu myjącego.</span><span data-pattern="balanced" hidden>Te obserwacje pasują do cery zrównoważonej. Żadna partia nie jest ściągnięta ani wyraźnie błyszcząca. Powtórz test, jeśli zauważysz zmianę.</span><span data-pattern="unclear" hidden>Brakuje informacji, aby określić wzorzec. Porównaj te same dwie partie jeszcze raz w równym świetle w zwykły dzień.</span>
+</section>
       <details class="guide-contents"><summary>Na tej stronie</summary><ul><li><a href="#test-w-domu">Jak zrobić test typu cery w domu?</a></li><li><a href="#wynik">Jak odczytać wynik?</a></li><li><a href="#cera-wrazliwa">Czy cera wrażliwa to osobny wynik?</a></li><li><a href="#powtorzenie">Kiedy powtórzyć test?</a></li><li><a href="#analiza-online">Co może pokazać analiza skóry online?</a></li><li><a href="#quellen">Źródła</a></li></ul></details>
 <p>Jeśli szukasz prostej analizy skóry bez zdjęcia, zwróć uwagę na dwie rzeczy: <strong>gdzie skóra się błyszczy</strong> i <strong>gdzie czujesz ściągnięcie</strong>. Błyszczące czoło i nos przy suchych policzkach to częsty obraz cery mieszanej. Zanim zmienisz kosmetyki, sprawdź, czy podobnie jest innego dnia.</p>
 

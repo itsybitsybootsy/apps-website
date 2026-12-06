@@ -292,7 +292,7 @@
 
   P.click = function (e) {
     var target = e.target instanceof Element ? e.target : null;
-    if (!target) return;
+    if (!target || target.closest('[data-analytics-private]')) return;
     // Rage: 3 clicks within 700 ms and 30 px.
     var now = performance.now();
     this.clickTrail = this.clickTrail.filter(function (c) { return now - c.t < 700; });
@@ -327,6 +327,11 @@
 
   P.copy = function () {
     var sel = getSelection();
+    if (sel && sel.rangeCount) {
+      var selectedRange = sel.getRangeAt(0);
+      var privateAreas = document.querySelectorAll('[data-analytics-private]');
+      if (Array.prototype.some.call(privateAreas, function (area) { return selectedRange.intersectsNode(area); })) return;
+    }
     var text = sel ? sel.toString() : '';
     if (!text) return;
     var node = sel.anchorNode;
