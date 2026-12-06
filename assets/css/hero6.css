@@ -30,7 +30,9 @@ html[data-g="f"] .hero6-photo { --subject-scale:.86; --subject-shift:-2.1%; }
 /* the switcher: two round portraits, no words. The ringed one is the version you are looking at. */
 .hero6-switch { position:absolute; z-index:5; left:50%; bottom:46px; transform:translateX(-50%); display:inline-flex; gap:6px; padding:4px; border-radius:99px; border:1px solid rgba(255,255,255,.24); background:rgba(10,12,11,.6); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
 .hero6-switch button { position:relative; width:38px; height:38px; padding:0; border:0; border-radius:50%; background:#1a1d1b; cursor:pointer; overflow:hidden; opacity:.55; transition:opacity .25s, box-shadow .25s; }
-.hero6-switch button i { position:absolute; inset:0; border-radius:50%; background-repeat:no-repeat; background-color:#1a1d1b; }
+.hero6-switch button i { position:absolute; inset:0; border-radius:50%; background:#1a1d1b center/cover no-repeat; }
+.hero6-switch button[data-g="f"] i { background-image:url("/assets/img/hero/f/avatar.webp"); }
+.hero6-switch button[data-g="m"] i { background-image:url("/assets/img/hero/m/avatar.webp"); }
 .hero6-switch button:hover { opacity:1; }
 .hero6-switch button[aria-pressed="true"] { opacity:1; cursor:default; box-shadow:0 0 0 2px #0b0d0c, 0 0 0 3.5px #f2f6f2; }
 .hero6-switch button:focus-visible { outline:2px solid #fff; outline-offset:2px; }

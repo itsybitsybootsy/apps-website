@@ -18,25 +18,6 @@
   var displayed = null, run = 0, raf = null, fade = null;
   var assets = Object.create(null);
 
-  /* The switcher shows each version's own portrait. meta.json holds the face position (share of the image). */
-  var DEFAULT_META = { cx: .5, cy: .38, s: .5 };
-  function avatar(gv) {
-    var i = hero.querySelector('[data-g="' + gv + '"] i'), base = '/assets/img/hero/' + gv + '/';
-    var probe = new Image();
-    var use = function (dir) {
-      fetch(dir + 'meta.json').then(function (r) { return r.ok ? r.json() : DEFAULT_META; }).catch(function () { return DEFAULT_META; }).then(function (m) {
-        var r = 1402 / 1122, s = m.s, px = (m.cx - .5 * s) / (1 - s) * 100, py = (m.cy * r - .5 * s) / (r - s) * 100;
-        i.style.backgroundImage = 'url(' + dir + 'after.webp)';
-        i.style.backgroundSize = (100 / s).toFixed(1) + '% auto';
-        i.style.backgroundPosition = px.toFixed(1) + '% ' + py.toFixed(1) + '%';
-      });
-    };
-    probe.onload = function () { use(base); };
-    probe.onerror = function () { use('/assets/img/hero/f/'); };
-    probe.src = base + 'after.webp';
-  }
-  avatar('f'); avatar('m');
-
   var k01 = function (v) { return Math.min(1, Math.max(0, v)); };
   var ease = function (k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
   var easeOut = function (k) { return 1 - Math.pow(1 - k, 3); };
@@ -125,8 +106,6 @@
         if (t < TOTAL) raf = requestAnimationFrame(step);
         else { raf = null; photo.classList.add('done'); frame({ p: 0, k: 1, sc: 1 }); }
       })(t0);
-      // Warm the other portrait only after the selected version is visible.
-      prepare(next === 'f' ? 'm' : 'f').catch(function () {});
     }).catch(function () {
       if (id !== run) return;
       hero.setAttribute('aria-busy', 'false');
@@ -144,6 +123,12 @@
   }
 
   btns.forEach(function (b) {
+    function warmPortrait() {
+      var next = b.dataset.g;
+      if (next !== g) prepare(next).catch(function () {});
+    }
+    b.addEventListener('pointerenter', warmPortrait);
+    b.addEventListener('focus', warmPortrait);
     b.addEventListener('click', function (event) {
       var next = b.dataset.g; if (next === g) return;
       var u = new URL(location.href); u.searchParams.set('g', next); history.replaceState(null, '', u);

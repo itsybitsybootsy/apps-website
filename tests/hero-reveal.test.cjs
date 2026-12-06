@@ -45,12 +45,12 @@ async function setup(g, reduce = false, manual = false, saved = null) {
     matchMedia: q => ({matches: q.includes('reduced-motion') && reduce}), IntersectionObserver: class {observe() {}},
     URLSearchParams, URL, location: {search: '?g=' + g, href: 'http://localhost/?g=' + g},
     sessionStorage: {getItem() { return saved; }, setItem() {}}, history: {replaceState() {}}, performance: {now: () => now},
-    requestAnimationFrame: f => { queue.set(++frameId, f); return frameId; }, cancelAnimationFrame: id => queue.delete(id), Image,
-    fetch: () => Promise.reject(Error('No metadata in harness')) };
+    requestAnimationFrame: f => { queue.set(++frameId, f); return frameId; }, cancelAnimationFrame: id => queue.delete(id), Image };
   vm.runInNewContext(initialPortraitScript, context);
   vm.runInNewContext(source, context); await flush();
   return {photo, hero, root, queue, requests, get before() {return live.before;}, get after() {return live.after;}, get fades() {return fades;},
     tick(t) { now = t; assert(queue.size, 'animation scheduled'); const frames = [...queue.values()]; queue.clear(); frames.forEach(f => f(t)); },
+    focus(g) { buttons.find(b => b.dataset.g === g).handlers.focus(); },
     switch(g, keyboard = false) { buttons.find(b => b.dataset.g === g).handlers.click({detail: keyboard ? 0 : 1}); },
     async finish(g, {fail = false, maskFail = false, delayDecode = false} = {}) {
       const batch = requests.filter(img => img.src.includes('/' + g + '/') && (img.className || img.src.endsWith('mask.webp')) && !img.settled);
@@ -95,7 +95,13 @@ async function setup(g, reduce = false, manual = false, saved = null) {
 
   const pending = await setup('f', false, true); await pending.finish('f'); pending.tick(6000);
   const oldBefore = pending.before, oldProgress = pending.photo.style['--p'];
+  const alternateRequests = () => pending.requests.filter(img => img.src.includes('/m/'));
+  assert.equal(alternateRequests().length, 0, 'the full-size alternate portrait stays on demand');
+  pending.focus('m');
+  assert.equal(alternateRequests().length, 3, 'focus warms the other portrait');
+  assert.equal(pending.before, oldBefore, 'warming must keep the existing portrait visible');
   pending.switch('m');
+  assert.equal(alternateRequests().length, 3, 'activation reuses the warmed requests');
   assert.equal(pending.before, oldBefore); assert.equal(pending.root.values['data-g'], 'f');
   assert.equal(pending.photo.style['--p'], oldProgress, 'do not reveal the old before-image while waiting');
   await pending.finish('m'); assert(pending.before.src.includes('/m/')); assert(pending.after.src.includes('/m/'));
