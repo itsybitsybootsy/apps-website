@@ -28,7 +28,7 @@ SRC = ROOT / 'scripts' / 'guides'
 SITE = 'https://skinmetrics.app'
 OG_IMAGE = SITE + '/assets/img/og.jpg'
 CSS = '/assets/css/legal.css?v=2'
-GUIDE_CSS = '/assets/css/guides.css?v=1'
+GUIDE_CSS = '/assets/css/guides.css?v=2'
 
 LANG = {
     'de': {
@@ -39,7 +39,7 @@ LANG = {
         'hub_lede': 'Kurze Anleitungen zu Hauttyp, Pflegeroutine und Fortschrittsfotos.',
         'home': 'Startseite', 'skip': 'Zum Inhalt springen', 'app': 'Zur App',
         'updated': 'Aktualisiert am', 'by': 'Von der Skinmetrics-Redaktion, QSYS GmbH',
-        'sources': 'Quellen', 'related': 'Weiterlesen', 'read': 'Lesen',
+        'sources': 'Quellen', 'related': 'Weiterlesen', 'read': 'Lesen', 'contents': 'Auf dieser Seite',
         'disclaimer': 'Dieser Artikel ist allgemeine Information und ersetzt keine ärztliche Beratung. '
                       'Bei anhaltenden oder starken Hautproblemen geh zu einer Hautärztin oder einem Hautarzt.',
         'cta_h': 'Skinmetrics', 'cta_p': 'Ein Foto, ein Hautscore mit fünf Werten und deine Routine für '
@@ -60,7 +60,7 @@ LANG = {
         'hub_lede': 'Short guides on skin type, skincare routines and progress photos.',
         'home': 'Home', 'skip': 'Skip to content', 'app': 'The app',
         'updated': 'Updated', 'by': 'By the Skinmetrics team, QSYS GmbH',
-        'sources': 'Sources', 'related': 'Keep reading', 'read': 'Read',
+        'sources': 'Sources', 'related': 'Keep reading', 'read': 'Read', 'contents': 'On this page',
         'disclaimer': 'This article is general information, not medical advice. If a skin problem is severe '
                       'or does not go away, see a dermatologist.',
         'cta_h': 'Skinmetrics', 'cta_p': 'One photo, a skin score with five values and your morning and '
@@ -158,7 +158,7 @@ def header(lang, other_href):
     <nav class="nav-links" aria-label="{t["hub_h1"]}">
       <a href="{t["base"]}">{t["hub_h1"]}</a>
       {other}
-      <a href="{t["cta_href"]}">{t["app"]}</a>
+      <a class="guide-nav-app" href="{t["cta_href"]}">{t["app"]}</a>
     </nav>
   </div>
 </header>'''
@@ -210,6 +210,15 @@ def breadcrumb_html(items):
     return '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + ''.join(parts) + '</ol></nav>'
 
 
+def article_contents(body, label):
+    headings = re.findall(r'<h2 id="([a-z0-9-]+)">([^<]+)</h2>', body)
+    if not headings:
+        return ''
+    links = ''.join(f'<li><a href="#{anchor}">{esc(html.unescape(title))}</a></li>'
+                    for anchor, title in headings)
+    return f'<details class="guide-contents"><summary>{esc(label)}</summary><ul>{links}</ul></details>'
+
+
 def article_page(a, siblings, pairs):
     lang, t = a['lang'], LANG[a['lang']]
     alternates = [(x['lang'], x['path']) for x in pairs.get(a['pair'], [])]
@@ -247,6 +256,7 @@ def article_page(a, siblings, pairs):
   </section>
   <section class="legal-body">
     <div class="legal">
+      {article_contents(a["body"] + sources, t["contents"])}
 {a["body"]}
       <aside class="guide-cta">
         <img src="/assets/img/app-icon.png" width="56" height="56" alt="">
