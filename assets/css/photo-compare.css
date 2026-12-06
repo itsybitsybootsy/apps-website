@@ -12,9 +12,20 @@
 .compare-options { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; margin-top:16px; }
 .compare-options label { display:inline-flex; align-items:center; gap:8px; min-height:44px; }
 .compare-options [hidden] { display:none; }
-.compare-options button { min-height:44px; padding:0 12px; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; font:inherit; cursor:pointer; }
+.photo-compare button { min-height:44px; padding:0 12px; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; font:inherit; cursor:pointer; }
 .compare-grid.is-overlay .compare-slot { grid-row:1; grid-column:1 / -1; align-self:start; }
 .compare-grid.is-overlay .compare-slot:nth-child(2) { z-index:1; }
-.compare-grid.is-overlay .compare-slot label,.compare-grid.is-overlay .compare-slot input { visibility:hidden; }
+.compare-grid.is-overlay .compare-slot label,.compare-grid.is-overlay .compare-slot input { display:none; }
 .compare-grid.is-overlay .compare-preview { width:min(100%,360px); justify-self:center; }
 .compare-grid.is-overlay .compare-slot:nth-child(2) .compare-preview { opacity:var(--blend,.5); background:transparent; border-color:transparent; }
+.compare-grid.is-overlay .compare-slot:nth-child(2) img { transform:translate(var(--offset-x,0%),var(--offset-y,0%)) scale(var(--photo-scale,1)); }
+.photo-compare:has(.compare-align[open]:not([hidden])) .compare-grid.is-overlay {
+  position:sticky; top:var(--nav-h); z-index:2; padding-block:8px; background:var(--bg);
+}
+.photo-compare:has(.compare-align[open]:not([hidden])) .compare-preview { width:min(100%,360px,30svh); }
+.compare-align { max-width:32rem; margin-top:12px; padding:0 12px; border:1px solid var(--line2); border-radius:10px; }
+.compare-align summary { min-height:44px; padding:10px 0; cursor:pointer; font-weight:600; }
+.compare-align p { margin:0 0 12px; font-size:.9375rem; }
+.compare-align label { display:block; font-size:.9375rem; }
+.compare-align input { display:block; width:100%; min-height:36px; margin:0; accent-color:var(--forest); }
+.compare-align button { margin:4px 0 12px; }

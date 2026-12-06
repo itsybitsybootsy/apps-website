@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Hautfotos vergleichen – Vorher und Nachher | Skinmetrics</title>
-<meta name="description" content="Vergleiche zwei Hautfotos nebeneinander oder übereinander. Die Bilder bleiben in deinem Browser. Kein Upload und kein Konto." />
+<meta name="description" content="Vergleiche zwei Hautfotos nebeneinander oder übereinander. Richte das neuere Foto aus, um Details zu vergleichen. Beide Fotos bleiben im Browser." />
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
 <link rel="canonical" href="https://skinmetrics.app/ratgeber/hautfotos-vergleichen/" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Skinmetrics" />
 <meta property="og:title" content="Hautfotos vergleichen – Vorher und Nachher | Skinmetrics" />
-<meta property="og:description" content="Vergleiche zwei Hautfotos nebeneinander oder übereinander. Die Bilder bleiben in deinem Browser. Kein Upload und kein Konto." />
+<meta property="og:description" content="Vergleiche zwei Hautfotos nebeneinander oder übereinander. Richte das neuere Foto aus, um Details zu vergleichen. Beide Fotos bleiben im Browser." />
 <meta property="og:url" content="https://skinmetrics.app/ratgeber/hautfotos-vergleichen/" />
 <meta property="og:image" content="https://skinmetrics.app/assets/img/og.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -27,9 +27,9 @@
 <link rel="stylesheet" href="/assets/css/guides.css?v=3" />
 <link rel="icon" href="/assets/img/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Hautfotos vergleichen – Vorher und Nachher","url":"https://skinmetrics.app/ratgeber/hautfotos-vergleichen/","description":"Vergleiche zwei Hautfotos nebeneinander oder übereinander. Die Bilder bleiben in deinem Browser. Kein Upload und kein Konto.","inLanguage":"de","isAccessibleForFree":true,"publisher":{"@id":"https://skinmetrics.app/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://skinmetrics.app/"},{"@type":"ListItem","position":2,"name":"Ratgeber","item":"https://skinmetrics.app/ratgeber/"},{"@type":"ListItem","position":3,"name":"Hautfotos vergleichen – Vorher und Nachher","item":"https://skinmetrics.app/ratgeber/hautfotos-vergleichen/"}]}]}</script>
-<link rel="stylesheet" href="/assets/css/photo-compare.css?v=1" />
-<script src="/assets/js/photo-compare.js?v=1" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Hautfotos vergleichen – Vorher und Nachher","url":"https://skinmetrics.app/ratgeber/hautfotos-vergleichen/","description":"Vergleiche zwei Hautfotos nebeneinander oder übereinander. Richte das neuere Foto aus, um Details zu vergleichen. Beide Fotos bleiben im Browser.","inLanguage":"de","isAccessibleForFree":true,"publisher":{"@id":"https://skinmetrics.app/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://skinmetrics.app/"},{"@type":"ListItem","position":2,"name":"Ratgeber","item":"https://skinmetrics.app/ratgeber/"},{"@type":"ListItem","position":3,"name":"Hautfotos vergleichen – Vorher und Nachher","item":"https://skinmetrics.app/ratgeber/hautfotos-vergleichen/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/photo-compare.css?v=2" />
+<script src="/assets/js/photo-compare.js?v=2" defer></script>
 </head>
 <body class="legal-doc guide-doc">
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -51,7 +51,7 @@
     <div class="legal">
       <nav class="crumbs" aria-label="Brotkrumennavigation"><ol><li><a href="/">Startseite</a></li><li><a href="/ratgeber/">Ratgeber</a></li><li aria-current="page">Hautfotos vergleichen – Vorher und Nachher</li></ol></nav>
       <h1 class="display">Hautfotos vergleichen – Vorher und Nachher</h1>
-      <p class="sub">Vergleiche zwei Hautfotos nebeneinander oder übereinander. Die Bilder bleiben in deinem Browser. Kein Upload und kein Konto.</p>
+      <p class="sub">Vergleiche zwei Hautfotos nebeneinander oder übereinander. Richte das neuere Foto aus, um Details zu vergleichen. Beide Fotos bleiben im Browser.</p>
     </div>
   </section>
   <section class="legal-body">
@@ -77,6 +77,17 @@
           <label hidden>Deckkraft des neueren Fotos <input id="photo-blend" type="range" min="0" max="100" value="50" /></label>
           <button type="reset">Fotos entfernen</button>
         </div>
+        <details class="compare-align" hidden>
+          <summary>Neueres Foto ausrichten</summary>
+          <p>Verringere die Deckkraft. Verschiebe und skaliere das neuere Foto, bis ein Merkmal wie die Nasenspitze in beiden Bildern an derselben Stelle liegt.</p>
+          <label for="photo-offset-x">Waagerecht verschieben</label>
+          <input id="photo-offset-x" type="range" min="-35" max="35" value="0" />
+          <label for="photo-offset-y">Senkrecht verschieben</label>
+          <input id="photo-offset-y" type="range" min="-35" max="35" value="0" />
+          <label for="photo-size">Größe des neueren Fotos</label>
+          <input id="photo-size" type="range" min="60" max="180" value="100" />
+          <button type="button" data-reset-alignment>Ausrichtung zurücksetzen</button>
+        </details>
       </form>
       <h2>So werden die Aufnahmen vergleichbar</h2>
       <p>Nimm beide Fotos mit derselben Kamera, bei gleichem Licht und aus demselben Abstand und Winkel auf. Eine andere Beleuchtung kann Hautfarbe und Struktur verändern. Der Vergleich hilft dir beim Beobachten und ersetzt keine medizinische Untersuchung.</p>

@@ -133,11 +133,15 @@ PHOTO_COMPARE = {
     'de': {
         'path': '/ratgeber/hautfotos-vergleichen/',
         'title': 'Hautfotos vergleichen – Vorher und Nachher',
-        'description': 'Vergleiche zwei Hautfotos nebeneinander oder übereinander. Die Bilder bleiben in deinem Browser. Kein Upload und kein Konto.',
+        'description': 'Vergleiche zwei Hautfotos nebeneinander oder übereinander. Richte das neuere Foto aus, um Details zu vergleichen. Beide Fotos bleiben im Browser.',
         'labels': ('Früheres Foto', 'Neueres Foto'),
         'empty': 'Noch kein Foto ausgewählt',
         'overlay': 'Fotos übereinanderlegen',
         'blend': 'Deckkraft des neueren Fotos',
+        'align': 'Neueres Foto ausrichten',
+        'align_help': 'Verringere die Deckkraft. Verschiebe und skaliere das neuere Foto, bis ein Merkmal wie die Nasenspitze in beiden Bildern an derselben Stelle liegt.',
+        'position': ('Waagerecht verschieben', 'Senkrecht verschieben', 'Größe des neueren Fotos'),
+        'reset_alignment': 'Ausrichtung zurücksetzen',
         'reset': 'Fotos entfernen',
         'error': 'Dieses Bild lässt sich hier nicht öffnen. Verwende ein JPEG-, PNG- oder WebP-Bild.',
         'tip_title': 'So werden die Aufnahmen vergleichbar',
@@ -149,11 +153,15 @@ PHOTO_COMPARE = {
     'en': {
         'path': '/en/guides/compare-skin-photos/',
         'title': 'Compare Skin Progress Photos Side by Side',
-        'description': 'Compare two skin progress photos side by side or overlay them. Your photos stay in your browser. No uploads or account needed.',
+        'description': 'Compare two skin progress photos side by side or overlay them. Move or resize the later photo to line up details. Both photos stay in your browser.',
         'labels': ('Earlier photo', 'Later photo'),
         'empty': 'No photo selected',
         'overlay': 'Overlay photos',
         'blend': 'Later photo opacity',
+        'align': 'Align the later photo',
+        'align_help': 'Lower the opacity, then move and resize the later photo until a landmark such as the tip of your nose lines up in both photos.',
+        'position': ('Move left or right', 'Move up or down', 'Later photo size'),
+        'reset_alignment': 'Reset alignment',
         'reset': 'Remove photos',
         'error': 'This image could not be opened here. Try a JPEG, PNG, or WebP image.',
         'tip_title': 'Take photos you can compare',
@@ -165,11 +173,15 @@ PHOTO_COMPARE = {
     'sv': {
         'path': '/sv/jamfor-hudfoton/',
         'title': 'Jämför hudfoton före och efter',
-        'description': 'Jämför två hudfoton sida vid sida eller lägg dem ovanpå varandra. Bilderna stannar i webbläsaren. Du behöver varken ladda upp dem eller skapa ett konto.',
+        'description': 'Jämför två hudfoton sida vid sida eller ovanpå varandra. Flytta och ändra storleken på det nyare fotot. Bilderna stannar i webbläsaren.',
         'labels': ('Tidigare foto', 'Nyare foto'),
         'empty': 'Inget foto har valts',
         'overlay': 'Lägg bilderna ovanpå varandra',
         'blend': 'Det nyare fotots opacitet',
+        'align': 'Passa in det nyare fotot',
+        'align_help': 'Sänk opaciteten. Flytta bilden och ändra storleken tills exempelvis nästippen hamnar på samma plats i båda fotona.',
+        'position': ('Flytta åt vänster eller höger', 'Flytta uppåt eller nedåt', 'Det nyare fotots storlek'),
+        'reset_alignment': 'Återställ passningen',
         'reset': 'Ta bort fotona',
         'error': 'Bilden gick inte att öppna. Prova en bild i JPEG-, PNG- eller WebP-format.',
         'tip_title': 'Så tar du bilder som är lätta att jämföra',
@@ -181,11 +193,15 @@ PHOTO_COMPARE = {
     'pl': {
         'path': '/pl/porownaj-zdjecia-skory/',
         'title': 'Porównaj zdjęcia skóry przed i po',
-        'description': 'Zestaw dwa zdjęcia skóry obok siebie lub nałóż je na siebie. Zdjęcia zostają w przeglądarce. Nie musisz ich przesyłać ani zakładać konta.',
+        'description': 'Porównaj zdjęcia skóry obok siebie lub nałóż je na siebie. Przesuń i przeskaluj nowsze zdjęcie. Oba ujęcia pozostają w przeglądarce.',
         'labels': ('Wcześniejsze zdjęcie', 'Nowsze zdjęcie'),
         'empty': 'Nie wybrano zdjęcia',
         'overlay': 'Nałóż zdjęcia na siebie',
         'blend': 'Krycie nowszego zdjęcia',
+        'align': 'Dopasuj nowsze zdjęcie',
+        'align_help': 'Zmniejsz krycie. Przesuń i przeskaluj nowsze zdjęcie, aż wybrany punkt, na przykład czubek nosa, znajdzie się w tym samym miejscu na obu ujęciach.',
+        'position': ('Przesuń w lewo lub w prawo', 'Przesuń w górę lub w dół', 'Rozmiar nowszego zdjęcia'),
+        'reset_alignment': 'Przywróć ustawienia kadru',
         'reset': 'Usuń zdjęcia',
         'error': 'Nie udało się otworzyć tego zdjęcia. Spróbuj użyć pliku JPEG, PNG lub WebP.',
         'tip_title': 'Jak zrobić zdjęcia, które łatwo porównać?',
@@ -270,8 +286,8 @@ def head(lang, title, description, path, alternates, ld, *, photo_tool=False, wi
         f'<script type="application/ld+json">{ld_json(ld)}</script>',
     ]
     if photo_tool:
-        lines += ['<link rel="stylesheet" href="/assets/css/photo-compare.css?v=1" />',
-                  '<script src="/assets/js/photo-compare.js?v=1" defer></script>']
+        lines += ['<link rel="stylesheet" href="/assets/css/photo-compare.css?v=2" />',
+                  '<script src="/assets/js/photo-compare.js?v=2" defer></script>']
     else:
         lines += ['<script src="/assets/js/analytics.js?v=4" defer></script>',
                   '<script src="/assets/js/heatmap-bridge.js?v=2" defer></script>']
@@ -513,6 +529,17 @@ def photo_compare_page(lang):
           <label hidden>{esc(tool["blend"])} <input id="photo-blend" type="range" min="0" max="100" value="50" /></label>
           <button type="reset">{esc(tool["reset"])}</button>
         </div>
+        <details class="compare-align" hidden>
+          <summary>{esc(tool["align"])}</summary>
+          <p>{esc(tool["align_help"])}</p>
+          <label for="photo-offset-x">{esc(tool["position"][0])}</label>
+          <input id="photo-offset-x" type="range" min="-35" max="35" value="0" />
+          <label for="photo-offset-y">{esc(tool["position"][1])}</label>
+          <input id="photo-offset-y" type="range" min="-35" max="35" value="0" />
+          <label for="photo-size">{esc(tool["position"][2])}</label>
+          <input id="photo-size" type="range" min="60" max="180" value="100" />
+          <button type="button" data-reset-alignment>{esc(tool["reset_alignment"])}</button>
+        </details>
       </form>
       <h2>{esc(tool["tip_title"])}</h2>
       <p>{esc(tool["tip"])}</p>
