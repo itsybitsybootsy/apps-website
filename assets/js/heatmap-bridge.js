@@ -18,7 +18,7 @@
   'use strict';
   // Origin(s) allowed to drive the overlay. Change with the Worker's address.
   var PARENT_ORIGINS = ['https://skinmetrics-site.contact-qsystems.workers.dev'];
-  var SECTION_SELECTOR = 'main > section, body > footer'; // keep in sync with analytics.js
+  var SECTION_SELECTOR = 'main > section, main > article > section, body > footer'; // keep in sync with analytics.js
 
   if (window.top === window.self) return;
   if (!/[?&]hm=1(?:&|$)/.test(location.search)) return;

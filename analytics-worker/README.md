@@ -51,7 +51,7 @@ Browser (`analytics.js`; wire format in `src/payload.ts`):
 
 - page path (`/index.html` folded into `/`), same-site referrer path (becomes `prev`; `seq` is 1 for entry views, 2 otherwise), external referrer host + path, UTM tags, which ad-click parameter was present (never its value)
 - total, visible and engaged time, tab switches
-- per top-level section (`main > section`, `body > footer`; keys are the ids `hero6`, `so-funktionierts`, `funktionen`, `datenschutz`, `stimmen`, `fragen`, `laden`, and `footer`): visible time, time to first reach, "read" (at least 50 % visible for 2 s). Sections that are not rendered on the visitor's layout (the desktop-only `stimmen` on mobile) are left out.
+- per main section (`main > section`, `main > article > section`, `body > footer`): visible time, time to first reach, and whether at least half the section or half the viewport was visible for 2 s. Sections hidden in the visitor’s layout are left out. Photo comparison pages run neither the tracker nor the heatmap preview.
 - max scroll depth, dwell per 10 % band, time on screen per 2 % slice (heatmap), scroll stops and scroll-backs
 - clicks with label, section and position inside the section. Kinds: `store` (App Store / Google Play link), `mailto`, `copy-email`, `copy-text` (length only), `outbound`, `nav`, `menu`, `rage`, `dead`, `click`. Clicks on the fixed navigation are recorded with section `nav` and no position; clicks in the language dialog with `language`.
 - TTFB, FCP, LCP, CLS, INP, load time, JS errors, coarse device context

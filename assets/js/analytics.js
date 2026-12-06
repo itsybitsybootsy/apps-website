@@ -26,8 +26,8 @@
   var MAX_SENDS = 6;
   var MAX_IX = 40;
   var AD_PARAMS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'li_fat_id', 'ttclid', 'twclid'];
-  // Top-level sections of the landing page and the legal pages; the footer is keyed "footer".
-  var SECTION_SELECTOR = 'main > section, body > footer';
+  // Match landing and guide sections in the dashboard's page preview.
+  var SECTION_SELECTOR = 'main > section, main > article > section, body > footer';
   var NAV_SELECTOR = 'nav.desktop-controls, .desktop-menu-popover, header.site-header';
 
   // ---- privacy gates ------------------------------------------------------
