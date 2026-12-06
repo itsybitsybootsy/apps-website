@@ -75,6 +75,41 @@ LANG = {
     },
 }
 
+PHOTO_COMPARE = {
+    'de': {
+        'path': '/ratgeber/hautfotos-vergleichen/',
+        'title': 'Hautfotos vergleichen – Vorher und Nachher',
+        'description': 'Vergleiche zwei Hautfotos nebeneinander oder übereinander. Die Bilder bleiben in deinem Browser. Kein Upload und kein Konto.',
+        'labels': ('Früheres Foto', 'Neueres Foto'),
+        'empty': 'Noch kein Foto ausgewählt',
+        'overlay': 'Fotos übereinanderlegen',
+        'blend': 'Deckkraft des neueren Fotos',
+        'reset': 'Fotos entfernen',
+        'error': 'Dieses Bild lässt sich hier nicht öffnen. Verwende ein JPEG-, PNG- oder WebP-Bild.',
+        'tip_title': 'So werden die Aufnahmen vergleichbar',
+        'tip': 'Nimm beide Fotos mit derselben Kamera, bei gleichem Licht und aus demselben Abstand und Winkel auf. Eine andere Beleuchtung kann Hautfarbe und Struktur verändern. Der Vergleich hilft dir beim Beobachten und ersetzt keine medizinische Untersuchung.',
+        'read': 'Zur Checkliste für Hautfortschrittsfotos',
+        'article': '/ratgeber/hautfortschritt-fotos/',
+        'no_script': 'Aktiviere JavaScript, um die Fotos direkt im Browser zu vergleichen.',
+    },
+    'en': {
+        'path': '/en/guides/compare-skin-photos/',
+        'title': 'Compare Skin Progress Photos Side by Side',
+        'description': 'Compare two skin progress photos side by side or overlay them. Your photos stay in your browser. No uploads or account needed.',
+        'labels': ('Earlier photo', 'Later photo'),
+        'empty': 'No photo selected',
+        'overlay': 'Overlay photos',
+        'blend': 'Later photo opacity',
+        'reset': 'Remove photos',
+        'error': 'This image could not be opened here. Try a JPEG, PNG, or WebP image.',
+        'tip_title': 'Take photos you can compare',
+        'tip': 'Use the same camera, lighting, distance, and angle for both photos. A change in lighting can make skin color or texture look different. This tool is for visual comparison and does not provide a medical assessment.',
+        'read': 'Read the skin progress photo checklist',
+        'article': '/en/guides/skin-progress-photos/',
+        'no_script': 'Enable JavaScript to compare photos directly in your browser.',
+    },
+}
+
 
 def parse(path):
     text = path.read_text()
@@ -106,7 +141,7 @@ def ld_json(data):
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-def head(lang, title, description, path, alternates, ld):
+def head(lang, title, description, path, alternates, ld, *, photo_tool=False):
     lines = [
         '<!DOCTYPE html>', f'<html lang="{lang}">', '<head>', '<meta charset="UTF-8" />',
         '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
@@ -115,13 +150,17 @@ def head(lang, title, description, path, alternates, ld):
         '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />',
         f'<link rel="canonical" href="{SITE}{path}" />',
     ]
+    if photo_tool:
+        lines.append('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
+                     'script-src \'self\'; style-src \'self\'; img-src \'self\' blob:; '
+                     'font-src \'self\'; connect-src \'none\'; form-action \'none\'; base-uri \'none\'" />')
     for code, alt in alternates:
         lines.append(f'<link rel="alternate" hreflang="{code}" href="{SITE}{alt}" />')
     if alternates:
         default = dict(alternates).get('en', alternates[0][1])
         lines.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{default}" />')
     lines += [
-        '<meta property="og:type" content="article" />' if '/ratgeber/' != path and '/en/guides/' != path
+        '<meta property="og:type" content="article" />' if path != LANG[lang]['base'] and not photo_tool
         else '<meta property="og:type" content="website" />',
         '<meta property="og:site_name" content="Skinmetrics" />',
         f'<meta property="og:title" content="{esc(title)}" />',
@@ -137,9 +176,13 @@ def head(lang, title, description, path, alternates, ld):
         '<link rel="icon" href="/assets/img/favicon.png" type="image/png" />',
         '<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />',
         f'<script type="application/ld+json">{ld_json(ld)}</script>',
-        '<script src="/assets/js/analytics.js?v=2" defer></script>',
-        '</head>',
     ]
+    if photo_tool:
+        lines += ['<link rel="stylesheet" href="/assets/css/photo-compare.css?v=1" />',
+                  '<script src="/assets/js/photo-compare.js?v=1" defer></script>']
+    else:
+        lines.append('<script src="/assets/js/analytics.js?v=2" defer></script>')
+    lines.append('</head>')
     return '\n'.join(lines)
 
 
@@ -288,7 +331,11 @@ def hub_page(lang, articles, has_other):
          'isPartOf': {'@id': SITE + '/#site'},
          'hasPart': [{'@type': 'Article', 'headline': a['h1'], 'url': SITE + a['path']} for a in articles]},
         breadcrumb_ld(lang, crumbs)]}
-    cards = ''.join(
+    tool = PHOTO_COMPARE[lang]
+    cards = (
+        f'<a class="card" href="{tool["path"]}"><h2>{esc(tool["title"])}</h2>'
+        f'<p>{esc(tool["description"])}</p></a>'
+    ) + ''.join(
         f'<a class="card" href="{a["path"]}"><h2>{esc(a["h1"])}</h2><p>{esc(a["lede"])}</p>'
         f'<p><span class="link">{t["read"]}</span></p></a>' for a in articles)
     return '\n'.join([
@@ -305,6 +352,56 @@ def hub_page(lang, articles, has_other):
   <section class="legal-body">
     <div class="legal wide">
       <div class="privc guide-hub">{cards}</div>
+    </div>
+  </section>
+</main>''',
+        footer(lang)])
+
+
+def photo_compare_page(lang):
+    t, tool = LANG[lang], PHOTO_COMPARE[lang]
+    path = tool['path']
+    alternates = [(code, copy['path']) for code, copy in PHOTO_COMPARE.items()]
+    other_path = next(alt for code, alt in alternates if code != lang)
+    crumbs = [(t['home'], t['cta_href']), (t['hub_h1'], t['base']), (tool['title'], path)]
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebApplication', 'name': tool['title'], 'url': SITE + path,
+         'description': tool['description'], 'inLanguage': lang, 'isAccessibleForFree': True,
+         'publisher': {'@id': SITE + '/#org'}},
+        breadcrumb_ld(lang, crumbs)]}
+    slots = '\n'.join(f'''        <div class="compare-slot">
+          <label for="photo-{i}">{esc(label)}</label>
+          <input id="photo-{i}" type="file" accept="image/*" />
+          <div class="compare-preview" data-alt="{esc(label)}"><p>{esc(tool["empty"])}</p></div>
+          <p class="compare-error" role="status"></p>
+        </div>''' for i, label in enumerate(tool['labels'], 1))
+    return '\n'.join([
+        head(lang, tool['title'] + ' | Skinmetrics', tool['description'], path, alternates, ld, photo_tool=True),
+        header(lang, other_path),
+        f'''<main id="main">
+  <section class="legal-hero">
+    <div class="legal">
+      {breadcrumb_html(crumbs)}
+      <h1 class="display">{esc(tool["title"])}</h1>
+      <p class="sub">{esc(tool["description"])}</p>
+    </div>
+  </section>
+  <section class="legal-body">
+    <div class="legal">
+      <form class="photo-compare" data-error="{esc(tool["error"])}">
+        <noscript><p>{esc(tool["no_script"])}</p></noscript>
+        <div class="compare-grid">
+{slots}
+        </div>
+        <div class="compare-options">
+          <label><input id="photo-overlay" type="checkbox" disabled /> {esc(tool["overlay"])}</label>
+          <label hidden>{esc(tool["blend"])} <input id="photo-blend" type="range" min="0" max="100" value="50" /></label>
+          <button type="reset">{esc(tool["reset"])}</button>
+        </div>
+      </form>
+      <h2>{esc(tool["tip_title"])}</h2>
+      <p>{esc(tool["tip"])}</p>
+      <p><a href="{tool["article"]}">{esc(tool["read"])}</a></p>
     </div>
   </section>
 </main>''',
@@ -330,7 +427,10 @@ def main():
         hub = ROOT / LANG[lang]['base'].strip('/') / 'index.html'
         hub.parent.mkdir(parents=True, exist_ok=True)
         hub.write_text(hub_page(lang, items, len(by_lang) > 1))
-    print(f'{len(articles)} guide pages in {len(by_lang)} languages')
+        photo_tool = ROOT / PHOTO_COMPARE[lang]['path'].strip('/') / 'index.html'
+        photo_tool.parent.mkdir(parents=True, exist_ok=True)
+        photo_tool.write_text(photo_compare_page(lang))
+    print(f'{len(articles)} articles and a photo comparison tool in {len(by_lang)} languages')
 
 
 if __name__ == '__main__':
