@@ -22,7 +22,8 @@
     "imprint",
     "contact",
     "iphone",
-    "navigation"
+    "navigation",
+    "guides"
   ],
   "hero": [
     "label",
@@ -36,7 +37,8 @@
     "switchMale",
     "switchMaleTitle",
     "appStore",
-    "googlePlay"
+    "googlePlay",
+    "kicker"
   ],
   "statement": [
     "title",

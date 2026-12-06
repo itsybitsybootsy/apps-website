@@ -116,3 +116,7 @@ html[data-g="f"] .hero6-photo { --subject-scale:.86; --subject-shift:-2.1%; }
 
 /* Pre-launch: a quiet "coming soon" pill instead of the App Store badge. */
 .hero6-cta .coming-soon-pill { display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:999px; background:rgba(255,255,255,.12); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.2); color:#f4f7f3; font-size:15px; font-weight:600; letter-spacing:-.01em; text-decoration:none; white-space:nowrap; }
+
+/* Small descriptive line under the headline: part of the h1 so the page heading says what the app is. */
+.hero6-kicker { position:absolute; left:0; right:0; top:100%; margin-top:14px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:clamp(15px,1.25vw,18px); font-weight:500; line-height:1.3; letter-spacing:0; color:rgba(242,246,242,.72); text-shadow:0 0 12px #070908; white-space:nowrap; }
+@media (max-width:640px) { .hero6-kicker { margin-top:12px; padding:0 20px; font-size:15px; white-space:normal; } }

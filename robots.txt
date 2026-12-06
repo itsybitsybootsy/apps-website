@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /scripts/
+Disallow: /tests/
+Disallow: /tools/
+Disallow: /analytics-worker/
 
 Sitemap: https://skinmetrics.app/sitemap.xml
