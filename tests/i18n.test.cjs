@@ -37,6 +37,11 @@ for (const [locale, href] of languagePaths) {
   const guide = guidePaths[locale] || guidePaths.en;
   assert.deepEqual(guides, [skinCheckPaths[locale] || guide, guide], `${href} links to its available test and guide in the initial HTML`);
   if (!guidePaths[locale]) assert(html.includes('<span lang="en">(English)</span>'), `${href} identifies the English fallback`);
+  const tools = catalog.languages.find(language => language.code === locale).browserTools;
+  const toolSection = html.match(/<section\b[^>]*id="browser-tools"[\s\S]*?<\/section>/)?.[0];
+  assert.equal(Boolean(toolSection), Boolean(tools), `${href} shows the tools available in its language`);
+  if (tools) assert.deepEqual([...toolSection.matchAll(/<a href="([^"]+)"/g)].map(([,path])=>path),
+    Array.from(tools.links, link => link.href));
 }
 console.log('PASS every language page includes crawlable language links and its available guide');
 
@@ -52,13 +57,16 @@ function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/
   const labelled={childNodes:[text],children:[icon],getAttribute(n){return n==='data-i18n'?'nav.privacy':null;},setAttribute(){}};
   const aria={attrs:{'data-i18n-aria-label':'nav.closeMenu'},childNodes:[],children:[],getAttribute(n){return this.attrs[n]||null;},setAttribute(n,v){this.attrs[n]=v;}};
   const images=[{},{}],play=[{}];
+  const toolHeading={},toolLinks=[{},{},{}];
+  const toolsSection={querySelector(){return toolHeading;},querySelectorAll(){return toolLinks;}};
   const document={documentElement:{classList:{add(){}},lang:'de',dir:'ltr',getAttribute(n){return n==='data-static-locale'?(pinned||null):null;}},createElement:()=>({}),
+    getElementById(id){return id==='browser-tools'?toolsSection:null;},
     querySelectorAll(s){return s==='[data-language-current]'?currentLabels:s==='[data-guides-link]'?guideLinks:s==='.store-badge img'?images:s==='.play-store-badge img'?play:[labelled,aria];},dispatchEvent(e){this.lastEvent=e;}};
   const window={SkinmetricsCatalog:catalog,location:{href:url},history:{replaceState(a,b,u){window.location.href=u;}},addEventListener:(n,f)=>events.set(n,f)};
   const navigator={languages,language:languages[0],userAgent};
   const localStorage={getItem(k){if(blocked)throw Error('blocked');return store.get(k)||null;},setItem(k,v){if(blocked)throw Error('blocked');store.set(k,v);},removeItem(k){if(blocked)throw Error('blocked');store.delete(k);}};
   vm.runInNewContext(runtime,{window,document,navigator,localStorage,URL,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}}});
-  return {window,document,navigator,store,currentLabels,guideLinks,events,images,play,text,icon,labelled,aria,api:window.SkinmetricsI18n};
+  return {window,document,navigator,store,currentLabels,guideLinks,events,images,play,text,icon,labelled,aria,toolsSection,toolHeading,toolLinks,api:window.SkinmetricsI18n};
 }
 {
   const t=setup({languages:['sv-SE']});
@@ -66,9 +74,13 @@ function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/
   assert.equal(t.guideLinks[0].label,'Snabbt hudtypstest');
   t.api.select('pl', true);
   assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.pl, guidePaths.pl]);
+  assert.equal(t.toolsSection.hidden,false);
+  assert.equal(t.toolHeading.textContent,'Bezpłatne narzędzia do pielęgnacji');
+  assert(t.toolLinks.every(link=>link.href.startsWith('/pl/')));
   t.api.select('da', true);
   assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.da, guidePaths.da]);
   assert.equal(t.guideLinks[0].label,'Hurtig hudtypetest');
+  assert.equal(t.toolsSection.hidden,true);
   t.api.select('es', true);
   assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.en, guidePaths.en]);
   assert.equal(t.guideLinks[0].label,catalog.locales.es['nav.guides']+' (English)');

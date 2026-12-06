@@ -87,6 +87,18 @@
         link.append(fallbackLabel);
       }
     });
+    var toolsSection = document.getElementById('browser-tools');
+    if (toolsSection) {
+      var tools = language.browserTools;
+      toolsSection.hidden = !tools;
+      if (tools) {
+        toolsSection.querySelector('h2').textContent = tools.heading;
+        toolsSection.querySelectorAll('a').forEach(function (link, index) {
+          link.href = tools.links[index].href;
+          link.textContent = tools.links[index].label;
+        });
+      }
+    }
     document.querySelectorAll('.store-badge img').forEach(function (image) {
       image.src = language.apple || '/assets/img/badges/app-store-en.svg';
     });

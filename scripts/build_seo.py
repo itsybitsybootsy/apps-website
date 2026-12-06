@@ -39,6 +39,7 @@ PRIVATE_DIRS = ['/scripts/', '/tests/', '/tools/', '/analytics-worker/']
 START, END = '<!-- seo:start -->', '<!-- seo:end -->'
 LANGUAGE_LINKS_START = '<!-- language-links:start -->'
 LANGUAGE_LINKS_END = '<!-- language-links:end -->'
+TOOLS_START, TOOLS_END = '<!-- browser-tools:start -->', '<!-- browser-tools:end -->'
 OG_LOCALE = {
     'de': 'de_DE', 'en': 'en_US', 'fr': 'fr_FR', 'es': 'es_ES', 'it': 'it_IT',
     'pt-BR': 'pt_BR', 'nl': 'nl_NL', 'sv': 'sv_SE', 'da': 'da_DK', 'pl': 'pl_PL',
@@ -91,6 +92,24 @@ def add_language_links(source, languages):
     block = '\n'.join([LANGUAGE_LINKS_START, *links, '      ' + LANGUAGE_LINKS_END])
     pattern = re.escape(LANGUAGE_LINKS_START) + r'.*?' + re.escape(LANGUAGE_LINKS_END)
     return re.sub(pattern, lambda _: block, source, count=1, flags=re.S)
+
+
+def add_browser_tools(source, language):
+    tools = language.get('browserTools')
+    block = ''
+    if tools:
+        links = '\n'.join(f'        <li><a href="{esc(tool["href"])}">{esc(tool["label"])}</a></li>'
+                          for tool in tools['links'])
+        block = f'''\n  <section class="browser-tools" id="browser-tools" aria-labelledby="browser-tools-title">
+    <div class="skin-steps-inner">
+      <h2 id="browser-tools-title">{esc(tools['heading'])}</h2>
+      <ul>
+{links}
+      </ul>
+    </div>
+  </section>\n  '''
+    pattern = re.escape(TOOLS_START) + r'.*?' + re.escape(TOOLS_END)
+    return re.sub(pattern, lambda _: TOOLS_START + block + TOOLS_END, source, count=1, flags=re.S)
 
 
 def faq_pairs(strings):
@@ -208,7 +227,7 @@ def main():
     # (crawlers always get German, see assets/js/i18n.js) -> hreflang de + x-default.
     strings = catalog['locales'][ROOT_LOCALE]
     block = seo_block(ROOT_LOCALE, strings, SITE + '/', codes)
-    root = source.replace('</head>', block + '\n</head>', 1)
+    root = add_browser_tools(source, languages[ROOT_LOCALE]).replace('</head>', block + '\n</head>', 1)
     # Keep the static German <title>/description identical to what i18n.js shows at runtime.
     root = re.sub(r'(<title data-i18n="meta.title">).*?(</title>)',
                   lambda m: m.group(1) + esc(strings['meta.title']) + m.group(2), root, count=1)
@@ -220,8 +239,8 @@ def main():
         if code == ROOT_LOCALE:
             write_root_redirect(ROOT / code.lower())
             continue
-        soup = BeautifulSoup(source, 'html.parser')
         strings, language = catalog['locales'][code], languages[code]
+        soup = BeautifulSoup(add_browser_tools(source, language), 'html.parser')
         html = soup.html
         html['lang'] = code
         html['dir'] = language['dir']
