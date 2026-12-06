@@ -124,7 +124,7 @@ html[data-g="f"] .hero6-photo { --subject-scale:.86; --subject-shift:-2.1%; }
 .hero6-app-link,.hero6-guide-link { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; border:1px solid transparent; border-radius:999px; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; text-align:center; }
 .hero6-app-link { background:#e9f2e9; color:#162721; }
 .hero6-app-link:hover { background:#fff; }
-.hero6-guide-link { background:#181d19; color:#f2f6f2; border-color:#6f7a72; }
+.hero6-guide-link { column-gap:.35em; background:#181d19; color:#f2f6f2; border-color:#6f7a72; }
 .hero6-guide-link:hover { background:#27302a; }
 .hero6-app-link:focus-visible,
 .hero6-guide-link:focus-visible { outline:2px solid #fff; outline-offset:3px; }

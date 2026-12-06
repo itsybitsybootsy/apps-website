@@ -2,6 +2,8 @@
 """Bundle the authored catalogues; the published site needs no build or server API."""
 from pathlib import Path
 import json
+from build_guides import SRC as GUIDE_SOURCE, parse
+from skin_check import COPY as SKIN_CHECK_COPY
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'assets/i18n'
 schema = json.loads((SOURCE / 'schema.json').read_text())
@@ -20,6 +22,12 @@ registry = [
  ('zh-Hans','简体中文','zh-cn','zh-cn'),('zh-Hant','繁體中文','zh-tw','zh-tw'),
  ('id','Bahasa Indonesia','id-id','id')]
 catalog={'languages':[], 'locales':{}}
+skin_checks = {}
+for fragment in GUIDE_SOURCE.glob('*/*.html'):
+ article = parse(fragment)
+ code = article['lang']
+ if article['pair'] == 'skin-type' and code in SKIN_CHECK_COPY:
+  skin_checks[code] = {'href': article['path'], 'label': SKIN_CHECK_COPY[code]['title']}
 for code,name,apple,play in registry:
  path=SOURCE / (code+'.json')
  if not path.exists():continue
@@ -33,6 +41,7 @@ for code,name,apple,play in registry:
    if not isinstance(value,str) or not value.strip():raise ValueError(f'{code}.{section}.{key}: empty translation')
    flattened[section+'.'+key]=value
  language={'code':code,'name':name,'dir':'rtl' if code in ('ar','he') else 'ltr'}
+ if code in skin_checks:language['skinCheck']=skin_checks[code]
  badge=ROOT/'assets/img/badges'/('app-store-'+code+'.svg')
  if badge.exists():language['apple']='/assets/img/badges/'+badge.name
  badge=ROOT/'assets/img/badges'/('google-play-'+code+'.png')

@@ -75,7 +75,17 @@
     document.querySelectorAll('[data-language-current]').forEach(function (label) { label.textContent = language.name; });
     document.querySelectorAll('[data-language-short]').forEach(function (label) { label.textContent = localeShort(choice); });
     document.querySelectorAll('[data-guides-link]').forEach(function (link) {
-      link.href = guidePaths[locale] || guidePaths.en;
+      var check = link.hasAttribute('data-skin-check-link') && language.skinCheck;
+      var guide = guidePaths[locale];
+      link.href = check ? check.href : guide || guidePaths.en;
+      link.hreflang = guide ? locale : 'en';
+      link.textContent = check ? check.label : t('nav.guides');
+      if (!guide) {
+        var fallbackLabel = document.createElement('span');
+        fallbackLabel.lang = 'en';
+        fallbackLabel.textContent = ' (English)';
+        link.append(fallbackLabel);
+      }
     });
     document.querySelectorAll('.store-badge img').forEach(function (image) {
       image.src = language.apple || '/assets/img/badges/app-store-en.svg';

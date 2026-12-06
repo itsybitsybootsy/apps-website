@@ -171,7 +171,14 @@ def translate(soup, strings, language):
             if key:
                 el[attr] = t(key)
     for el in soup.select('[data-guides-link]'):
-        el['href'] = GUIDES.get(language['code'], GUIDES['en'])
+        code = language['code']
+        check = language.get('skinCheck') if el.has_attr('data-skin-check-link') else None
+        el['href'] = check['href'] if check else GUIDES.get(code, GUIDES['en'])
+        el['hreflang'] = code if code in GUIDES else 'en'
+        if check:
+            el.string = check['label']
+        elif code not in GUIDES:
+            el.append(BeautifulSoup(' <span lang="en">(English)</span>', 'html.parser'))
     for el in soup.select('[data-language-current]'):
         el.string = language['name']
     for el in soup.select('.store-badge img'):
@@ -236,7 +243,7 @@ def main():
     guide_pages = sorted({str(p.relative_to(ROOT)) for d in GUIDE_DIRS for p in (ROOT / d).glob('**/index.html')})
     body += ''.join(
         f'<url><loc>{SITE}/{path[:-len("index.html")]}</loc>'
-        f'<lastmod>{lastmod(path, "scripts/guides")}</lastmod></url>\n'
+        f'<lastmod>{lastmod(path)}</lastmod></url>\n'
         for path in guide_pages)
     body += ''.join(
         f'<url><loc>{SITE}/{path}</loc><lastmod>{lastmod(path)}</lastmod></url>\n'
