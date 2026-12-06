@@ -30,7 +30,7 @@ SCREENSHOTS = [SITE + '/assets/img/product/' + name for name in
                ('today-iphone17.webp', 'routine-iphone17.webp', 'progress-iphone17.webp')]
 # Indexable pages besides the landing pages (sitemap only; no hreflang cluster).
 LEGAL_PAGES = ['legal/datenschutz.html', 'legal/privacy-en.html', 'legal/agb.html',
-               'legal/terms-en.html', 'legal/impressum.html']
+               'legal/terms-en.html', 'legal/impressum.html', 'legal/support.html']
 # Only scan hub folders. Guides directly under a localized homepage are added from source below.
 GUIDE_DIRS = {locale['base'].strip('/') for locale in GUIDE_LOCALES.values() if locale['base'] != locale['cta_href']}
 GUIDE_DIRS.update(tool['path'].strip('/') for tool in PHOTO_COMPARE.values())
