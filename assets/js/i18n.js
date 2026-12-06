@@ -5,6 +5,7 @@
   if (!catalog || !catalog.locales.en) return;
   var storageKey = 'skinmetrics.language';
   var languages = catalog.languages;
+  var guidePaths = {de:'/ratgeber/', en:'/en/guides/', sv:'/sv/hudtypstest/', pl:'/pl/test-typu-cery/'};
   var locale = 'en', choice = 'auto';
   var pinned = document.documentElement.getAttribute('data-static-locale');
   // The root URL is the German page in search results (hreflang de + x-default). Crawlers
@@ -74,7 +75,7 @@
     document.querySelectorAll('[data-language-current]').forEach(function (label) { label.textContent = language.name; });
     document.querySelectorAll('[data-language-short]').forEach(function (label) { label.textContent = localeShort(choice); });
     document.querySelectorAll('[data-guides-link]').forEach(function (link) {
-      link.href = locale === 'de' ? '/ratgeber/' : '/en/guides/';
+      link.href = guidePaths[locale] || guidePaths.en;
     });
     document.querySelectorAll('.store-badge img').forEach(function (image) {
       image.src = language.apple || '/assets/img/badges/app-store-en.svg';

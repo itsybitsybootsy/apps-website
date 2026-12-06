@@ -32,6 +32,7 @@ GUIDE_CSS = '/assets/css/guides.css?v=2'
 
 LANG = {
     'de': {
+        'name': 'Deutsch', 'og': 'de_DE', 'breadcrumb': 'Brotkrumennavigation',
         'base': '/ratgeber/', 'hub_title': 'Ratgeber: Hautanalyse, Hauttyp und Pflegeroutine | Skinmetrics',
         'hub_h1': 'Ratgeber',
         'hub_desc': 'Hauttyp bestimmen, Pflegeroutine in der richtigen Reihenfolge, Fortschritt mit Fotos '
@@ -48,11 +49,12 @@ LANG = {
         'legal': [('Datenschutz', '/legal/datenschutz.html'), ('Nutzungsbedingungen', '/legal/agb.html'),
                   ('Impressum', '/legal/impressum.html')],
         'legal_h': 'Rechtliches', 'contact_h': 'Kontakt', 'mail': 'Mail an uns',
-        'foot_p': 'Eine App der QSYS GmbH aus Wien.', 'other_lang': 'English',
+        'foot_p': 'Eine App der QSYS GmbH aus Wien.',
         'months': ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August',
                    'September', 'Oktober', 'November', 'Dezember'],
     },
     'en': {
+        'name': 'English', 'og': 'en_US', 'breadcrumb': 'Breadcrumb',
         'base': '/en/guides/', 'hub_title': 'Guides: skin analysis, skin type and skincare routine | Skinmetrics',
         'hub_h1': 'Guides',
         'hub_desc': 'Find your skin type, put your skincare routine in the right order and track progress '
@@ -69,9 +71,43 @@ LANG = {
         'legal': [('Privacy', '/legal/privacy-en.html'), ('Terms', '/legal/terms-en.html'),
                   ('Imprint', '/legal/impressum.html')],
         'legal_h': 'Legal', 'contact_h': 'Contact', 'mail': 'Email us',
-        'foot_p': 'An app by QSYS GmbH, Vienna.', 'other_lang': 'Deutsch',
+        'foot_p': 'An app by QSYS GmbH, Vienna.',
         'months': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
                    'September', 'October', 'November', 'December'],
+    },
+    'sv': {
+        'name': 'Svenska', 'og': 'sv_SE', 'breadcrumb': 'Brödsmulor',
+        'base': '/sv/', 'cta_href': '/sv/', 'hub_h1': 'Guider',
+        'home': 'Startsida', 'skip': 'Hoppa till innehållet', 'app': 'Appen',
+        'updated': 'Uppdaterad', 'by': 'Av Skinmetrics-redaktionen, QSYS GmbH',
+        'sources': 'Källor', 'related': 'Läs vidare', 'read': 'Läs', 'contents': 'På den här sidan',
+        'disclaimer': 'Guiden ger allmän information. Om hudbesvären kvarstår eller oroar dig, kontakta vården.',
+        'cta_h': 'Skinmetrics', 'cta_p': 'En iPhone-app för att dokumentera hudens utseende med foton, '
+                 'följa dina hudpoäng och hålla ordning på din hudvårdsrutin. Kommer snart till App Store.',
+        'cta_a': 'Läs om appen',
+        'legal': [('Integritetspolicy (engelska)', '/legal/privacy-en.html'), ('Villkor (engelska)', '/legal/terms-en.html'),
+                  ('Företagsuppgifter (tyska)', '/legal/impressum.html')],
+        'legal_h': 'Juridiskt', 'contact_h': 'Kontakt', 'mail': 'Mejla oss',
+        'foot_p': 'En app från QSYS GmbH i Wien.',
+        'months': ['januari', 'februari', 'mars', 'april', 'maj', 'juni',
+                   'juli', 'augusti', 'september', 'oktober', 'november', 'december'],
+    },
+    'pl': {
+        'name': 'Polski', 'og': 'pl_PL', 'breadcrumb': 'Ścieżka nawigacji',
+        'base': '/pl/', 'cta_href': '/pl/', 'hub_h1': 'Poradniki',
+        'home': 'Strona główna', 'skip': 'Przejdź do treści', 'app': 'Aplikacja',
+        'updated': 'Aktualizacja', 'by': 'Redakcja Skinmetrics, QSYS GmbH',
+        'sources': 'Źródła', 'related': 'Czytaj dalej', 'read': 'Przeczytaj', 'contents': 'Na tej stronie',
+        'disclaimer': 'Poradnik ma charakter informacyjny. Jeśli objawy utrzymują się lub Cię niepokoją, skonsultuj się z lekarzem.',
+        'cta_h': 'Skinmetrics', 'cta_p': 'Aplikacja na iPhone’a do śledzenia wyglądu skóry na zdjęciach, '
+                 'porównywania wyników i organizowania pielęgnacji. Wkrótce w App Store.',
+        'cta_a': 'Zobacz aplikację',
+        'legal': [('Prywatność (po angielsku)', '/legal/privacy-en.html'), ('Regulamin (po angielsku)', '/legal/terms-en.html'),
+                  ('Dane firmy (po niemiecku)', '/legal/impressum.html')],
+        'legal_h': 'Informacje prawne', 'contact_h': 'Kontakt', 'mail': 'Napisz do nas',
+        'foot_p': 'Aplikacja firmy QSYS GmbH z Wiednia.',
+        'months': ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca',
+                   'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'],
     },
 }
 
@@ -130,7 +166,11 @@ def parse(path):
 
 def nice_date(iso, lang):
     y, m, d = (int(x) for x in iso.split('-'))
-    return f'{d}. {LANG[lang]["months"][m - 1]} {y}' if lang == 'de' else f'{LANG[lang]["months"][m - 1]} {d}, {y}'
+    month = LANG[lang]['months'][m - 1]
+    if lang == 'en':
+        return f'{month} {d}, {y}'
+    day = f'{d}.' if lang == 'de' else str(d)
+    return f'{day} {month} {y}'
 
 
 def esc(value):
@@ -169,7 +209,7 @@ def head(lang, title, description, path, alternates, ld, *, photo_tool=False):
         f'<meta property="og:image" content="{OG_IMAGE}" />',
         '<meta property="og:image:width" content="1200" />',
         '<meta property="og:image:height" content="630" />',
-        f'<meta property="og:locale" content="{"de_DE" if lang == "de" else "en_US"}" />',
+        f'<meta property="og:locale" content="{LANG[lang]["og"]}" />',
         '<meta name="twitter:card" content="summary_large_image" />',
         f'<link rel="stylesheet" href="{CSS}" />',
         f'<link rel="stylesheet" href="{GUIDE_CSS}" />',
@@ -186,10 +226,15 @@ def head(lang, title, description, path, alternates, ld, *, photo_tool=False):
     return '\n'.join(lines)
 
 
-def header(lang, other_href):
+def header(lang, alternative):
     t = LANG[lang]
-    other = (f'<a href="{other_href}" lang="{"en" if lang == "de" else "de"}">{t["other_lang"]}</a>'
-             if other_href else '')
+    other = ''
+    if alternative:
+        code, href = alternative
+        other = f'<a href="{href}" lang="{code}">{LANG[code]["name"]}</a>'
+    hub = f'<a href="{t["base"]}">{t["hub_h1"]}</a>' if t['base'] != t['cta_href'] else ''
+    app = f'<a class="guide-nav-app" href="{t["cta_href"]}">{t["app"]}</a>'
+    links = '\n      '.join(link for link in (hub, other, app) if link)
     return f'''<body class="legal-doc guide-doc">
 <a class="skip" href="#main">{t["skip"]}</a>
 <header class="nav">
@@ -199,9 +244,7 @@ def header(lang, other_href):
       Skinmetrics
     </a>
     <nav class="nav-links" aria-label="{t["hub_h1"]}">
-      <a href="{t["base"]}">{t["hub_h1"]}</a>
-      {other}
-      <a class="guide-nav-app" href="{t["cta_href"]}">{t["app"]}</a>
+      {links}
     </nav>
   </div>
 </header>'''
@@ -243,14 +286,14 @@ def breadcrumb_ld(lang, items):
         for i, (name, href) in enumerate(items)]}
 
 
-def breadcrumb_html(items):
+def breadcrumb_html(items, label):
     parts = []
     for i, (name, href) in enumerate(items):
         if i == len(items) - 1:
             parts.append(f'<li aria-current="page">{esc(name)}</li>')
         else:
             parts.append(f'<li><a href="{href}">{esc(name)}</a></li>')
-    return '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + ''.join(parts) + '</ol></nav>'
+    return f'<nav class="crumbs" aria-label="{esc(label)}"><ol>' + ''.join(parts) + '</ol></nav>'
 
 
 def article_contents(body, label):
@@ -265,8 +308,13 @@ def article_contents(body, label):
 def article_page(a, siblings, pairs):
     lang, t = a['lang'], LANG[a['lang']]
     alternates = [(x['lang'], x['path']) for x in pairs.get(a['pair'], [])]
-    other = next((x['path'] for x in pairs.get(a['pair'], []) if x['lang'] != lang), None)
-    crumbs = [(t['home'], t['cta_href']), (t['hub_h1'], t['base']), (a['h1'], a['path'])]
+    preferred = 'de' if lang == 'en' else 'en'
+    alternatives = [alt for alt in alternates if alt[0] != lang]
+    other = next((alt for alt in alternatives if alt[0] == preferred), alternatives[0] if alternatives else None)
+    crumbs = [(t['home'], t['cta_href'])]
+    if t['base'] != t['cta_href']:
+        crumbs.append((t['hub_h1'], t['base']))
+    crumbs.append((a['h1'], a['path']))
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Article', '@id': SITE + a['path'] + '#article', 'headline': a['h1'],
          'description': a['description'], 'inLanguage': lang, 'image': OG_IMAGE,
@@ -279,6 +327,12 @@ def article_page(a, siblings, pairs):
     related_html = ''.join(
         f'<a class="card" href="{s["path"]}"><h3>{esc(s["h1"])}</h3><p>{esc(s["lede"])}</p>'
         f'<p><span class="link">{t["read"]}</span></p></a>' for s in related)
+    related_section = f'''  <section class="legal-body guide-related">
+    <div class="legal wide">
+      <h2>{t["related"]}</h2>
+      <div class="privc">{related_html}</div>
+    </div>
+  </section>''' if related else ''
     sources = ''
     if a.get('sources'):
         sources = (f'<h2 id="quellen">{t["sources"]}</h2><ul class="sources">' + ''.join(
@@ -291,7 +345,7 @@ def article_page(a, siblings, pairs):
   <article>
   <section class="legal-hero">
     <div class="legal">
-      {breadcrumb_html(crumbs)}
+      {breadcrumb_html(crumbs, t["breadcrumb"])}
       <h1 class="display">{esc(a["h1"])}</h1>
       <p class="sub">{esc(a["lede"])}</p>
       <p class="meta">{t["updated"]} <time datetime="{a["updated"]}">{nice_date(a["updated"], lang)}</time> · {t["by"]}</p>
@@ -310,12 +364,7 @@ def article_page(a, siblings, pairs):
     </div>
   </section>
   </article>
-  <section class="legal-body guide-related">
-    <div class="legal wide">
-      <h2>{t["related"]}</h2>
-      <div class="privc">{related_html}</div>
-    </div>
-  </section>
+{related_section}
 </main>''',
         footer(lang)])
 
@@ -331,20 +380,19 @@ def hub_page(lang, articles, has_other):
          'isPartOf': {'@id': SITE + '/#site'},
          'hasPart': [{'@type': 'Article', 'headline': a['h1'], 'url': SITE + a['path']} for a in articles]},
         breadcrumb_ld(lang, crumbs)]}
-    tool = PHOTO_COMPARE[lang]
-    cards = (
-        f'<a class="card" href="{tool["path"]}"><h2>{esc(tool["title"])}</h2>'
-        f'<p>{esc(tool["description"])}</p></a>'
-    ) + ''.join(
+    cards = ''.join(
         f'<a class="card" href="{a["path"]}"><h2>{esc(a["h1"])}</h2><p>{esc(a["lede"])}</p>'
         f'<p><span class="link">{t["read"]}</span></p></a>' for a in articles)
+    if tool := PHOTO_COMPARE.get(lang):
+        cards = (f'<a class="card" href="{tool["path"]}"><h2>{esc(tool["title"])}</h2>'
+                 f'<p>{esc(tool["description"])}</p></a>' + cards)
     return '\n'.join([
         head(lang, t['hub_title'], t['hub_desc'], t['base'], alternates, ld),
-        header(lang, LANG[other_lang]['base'] if has_other else None),
+        header(lang, (other_lang, LANG[other_lang]['base']) if has_other else None),
         f'''<main id="main">
   <section class="legal-hero">
     <div class="legal wide">
-      {breadcrumb_html(crumbs)}
+      {breadcrumb_html(crumbs, t["breadcrumb"])}
       <h1 class="display">{t["hub_h1"]}</h1>
       <p class="sub">{t["hub_lede"]}</p>
     </div>
@@ -362,7 +410,7 @@ def photo_compare_page(lang):
     t, tool = LANG[lang], PHOTO_COMPARE[lang]
     path = tool['path']
     alternates = [(code, copy['path']) for code, copy in PHOTO_COMPARE.items()]
-    other_path = next(alt for code, alt in alternates if code != lang)
+    other = next(alt for alt in alternates if alt[0] != lang)
     crumbs = [(t['home'], t['cta_href']), (t['hub_h1'], t['base']), (tool['title'], path)]
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebApplication', 'name': tool['title'], 'url': SITE + path,
@@ -377,11 +425,11 @@ def photo_compare_page(lang):
         </div>''' for i, label in enumerate(tool['labels'], 1))
     return '\n'.join([
         head(lang, tool['title'] + ' | Skinmetrics', tool['description'], path, alternates, ld, photo_tool=True),
-        header(lang, other_path),
+        header(lang, other),
         f'''<main id="main">
   <section class="legal-hero">
     <div class="legal">
-      {breadcrumb_html(crumbs)}
+      {breadcrumb_html(crumbs, t["breadcrumb"])}
       <h1 class="display">{esc(tool["title"])}</h1>
       <p class="sub">{esc(tool["description"])}</p>
     </div>
@@ -424,13 +472,17 @@ def main():
             out = ROOT / a['path'].strip('/') / 'index.html'
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(article_page(a, items, pairs))
+        if LANG[lang]['base'] == LANG[lang]['cta_href']:
+            continue
         hub = ROOT / LANG[lang]['base'].strip('/') / 'index.html'
         hub.parent.mkdir(parents=True, exist_ok=True)
-        hub.write_text(hub_page(lang, items, len(by_lang) > 1))
-        photo_tool = ROOT / PHOTO_COMPARE[lang]['path'].strip('/') / 'index.html'
-        photo_tool.parent.mkdir(parents=True, exist_ok=True)
-        photo_tool.write_text(photo_compare_page(lang))
-    print(f'{len(articles)} articles and a photo comparison tool in {len(by_lang)} languages')
+        other_lang = 'en' if lang == 'de' else 'de'
+        hub.write_text(hub_page(lang, items, other_lang in by_lang))
+        if lang in PHOTO_COMPARE:
+            photo_tool = ROOT / PHOTO_COMPARE[lang]['path'].strip('/') / 'index.html'
+            photo_tool.parent.mkdir(parents=True, exist_ok=True)
+            photo_tool.write_text(photo_compare_page(lang))
+    print(f'{len(articles)} articles across {len(by_lang)} languages and {len(PHOTO_COMPARE)} photo comparison tools')
 
 
 if __name__ == '__main__':
