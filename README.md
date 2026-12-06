@@ -1,7 +1,15 @@
 # Skinmetrics
 
-Statische Produktseite für Skinmetrics, ausgeliefert über GitHub Pages.
+[Skinmetrics.app](https://skinmetrics.app/) ist die Produktseite für die iPhone-App
+zur KI-Hautanalyse, Hautpflege und Dokumentation von Hautveränderungen.
+Die Website läuft auf GitHub Pages.
 HTML, CSS und JavaScript ohne Build-Schritt, externe Schriften oder Bibliotheken.
+
+Die Website bietet kostenlose Werkzeuge, die direkt im Browser laufen:
+
+- [Hauttyp-Test ohne Foto](https://skinmetrics.app/ratgeber/hauttyp-bestimmen/) · [English](https://skinmetrics.app/en/guides/find-your-skin-type/)
+- [Hautfotos vergleichen und ausrichten](https://skinmetrics.app/ratgeber/hautfotos-vergleichen/) · [English](https://skinmetrics.app/en/guides/compare-skin-photos/)
+- [Hautpflege-Checkliste für die Woche](https://skinmetrics.app/ratgeber/skincare-routine-reihenfolge/#weekly-routine) · [English](https://skinmetrics.app/en/guides/skincare-routine-order/#weekly-routine)
 
 ## Aktive Dateien
 
