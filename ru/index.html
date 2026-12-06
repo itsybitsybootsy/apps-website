@@ -1,22 +1,31 @@
 <!DOCTYPE html>
-<html data-static-locale="ru" dir="ltr" lang="ru">
+<html data-g="f" data-static-locale="ru" dir="ltr" lang="ru">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#ffffff" name="theme-color"/>
-<script>document.documentElement.classList.add("hero6-js");</script>
+<script>
+  (function () {
+    document.documentElement.classList.add('h6-on');
+    var portrait = new URLSearchParams(location.search).get('g');
+    if (portrait !== 'm' && portrait !== 'f') {
+      try { portrait = sessionStorage.getItem('sm-g'); } catch (_) {}
+    }
+    if (portrait === 'm') document.documentElement.setAttribute('data-hero-portrait', 'm');
+  })();
+</script>
 <title data-i18n="meta.title">Skinmetrics: ИИ-анализ кожи и уход за кожей</title>
 <meta content="Анализ кожи по одному фото: ИИ Skinmetrics даёт оценку кожи по 5 показателям, упорядочивает твой уход и отслеживает прогресс. Без аккаунта. Для iPhone." data-i18n-content="meta.description" name="description"/>
 <link href="/assets/img/favicon.png" rel="icon" type="image/png"/>
 <link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/assets/css/styles.css?v=62" media="(min-width:641px)" rel="stylesheet"/>
+<link href="/assets/css/styles.css?v=63" media="(min-width:641px)" rel="stylesheet"/>
 <link href="/assets/css/landing.css?v=63" media="(max-width:640px)" rel="stylesheet"/>
-<link href="/assets/css/closing.css?v=66" rel="stylesheet"/>
+<link href="/assets/css/closing.css?v=67" rel="stylesheet"/>
 <link href="/assets/css/desktop-nav.css?v=61" media="(min-width:641px)" rel="stylesheet"/>
 <link href="/assets/css/mobile-story.css?v=64" rel="stylesheet"/>
-<link href="/assets/css/hero6.css?v=20" rel="stylesheet"/>
-<link href="/assets/css/i18n.css?v=63" rel="stylesheet"/>
-<link href="/assets/css/how-it-works.css?v=5" rel="stylesheet"/>
+<link href="/assets/css/hero6.css?v=24" rel="stylesheet"/>
+<link href="/assets/css/i18n.css?v=64" rel="stylesheet"/>
+<link href="/assets/css/how-it-works.css?v=6" rel="stylesheet"/>
 <!-- seo:start -->
 <meta content="index,follow,max-image-preview:large,max-snippet:-1" name="robots"/>
 <link href="https://skinmetrics.app/ru/" rel="canonical"/>
@@ -106,20 +115,25 @@
 <i aria-hidden="true" class="hero6-flash"></i>
 <h1 class="hero6-h1"><span class="hero6-kicker" data-i18n="hero.kicker">ИИ-анализ кожи для iPhone</span><span data-i18n="hero.headlinePrefix">Пора на </span><span class="gl" data-i18n="hero.headlineAccent">Glow-up.</span></h1>
 <div aria-hidden="true" class="hero6-photo" data-photo="">
-<img alt="" class="before" data-img="before" decoding="async" fetchpriority="high" height="1402" src="/assets/img/hero/f/before-body.webp" width="1122"/>
-<img alt="" class="after" data-img="after" decoding="async" height="1402" src="/assets/img/hero/f/after.webp" width="1122"/>
+<img alt="" class="before" data-img="before" decoding="async" fetchpriority="high" height="1402" src="/assets/img/hero/f/before-body.webp?v=2" width="1122"/>
+<img alt="" class="after" data-img="after" decoding="async" height="1402" src="/assets/img/hero/f/after.webp?v=2" width="1122"/>
 <i class="bloom"></i>
 <i class="line"></i>
 </div>
 <div class="hero6-foot">
+<div class="hero6-prelaunch">
+<p class="hero6-benefit" data-i18n="steps.scanBody">Сделай фото. ИИ для ухода за кожей даёт тебе оценку.</p>
 <div class="hero6-cta">
-<!-- Launch: replace this note with the App Store badge (see README, "Vor der Veröffentlichung"). -->
-<a class="coming-soon-pill" data-i18n="footer.comingSoon" href="#laden">Скоро в App Store.</a>
+<a class="hero6-app-link" data-i18n="steps.eyebrow" href="#so-funktionierts">КАК ЭТО РАБОТАЕТ</a>
+<a class="hero6-guide-link" data-guides-link="" data-skin-check-link="" href="/en/guides/" hreflang="en">Kurzer Hauttyp-Check <span lang="en">(English)</span></a>
+</div>
+<p class="hero6-launch-status" data-i18n="footer.comingSoon">Скоро в App Store.</p>
 </div>
 </div>
 <p class="hero6-credit" data-i18n="hero.credit">Образец: изображение сгенерировано ИИ</p>
 <div aria-label="Выбрать версию" class="hero6-switch" data-i18n-aria-label="hero.switchGroup" role="group"><button aria-label="Версия с ней" aria-pressed="true" data-g="f" data-i18n-aria-label="hero.switchFemale" data-i18n-title="hero.switchFemaleTitle" title="Она" type="button"><i></i></button><button aria-label="Версия с ним" aria-pressed="false" data-g="m" data-i18n-aria-label="hero.switchMale" data-i18n-title="hero.switchMaleTitle" title="Он" type="button"><i></i></button></div>
 </section>
+<!-- browser-tools:start --><!-- browser-tools:end -->
 <section aria-labelledby="skin-steps-title" class="skin-steps" id="so-funktionierts">
 <div class="skin-steps-inner">
 <header class="skin-steps-heading">
@@ -132,7 +146,7 @@
 <div class="skin-artboard skin-scan-scene">
 <div class="skin-scan-orbit"></div>
 <div class="skin-camera">
-<img alt="" decoding="async" height="1402" loading="lazy" src="/assets/img/hero/f/before-body.webp" width="1122"/>
+<img alt="" decoding="async" height="1402" loading="lazy" src="/assets/img/hero/f/before-body.webp?v=2" width="1122"/>
 <svg class="skin-camera-overlay" fill="none" viewbox="0 0 128 164"><path d="M21 47V33h14m58 0h14v14M21 112v14h14m58 0h14v-14"></path><path class="skin-face-guide" d="M64 43c-21 0-30 15-28 36s12 36 28 36 26-15 28-36-7-36-28-36Z"></path><path class="skin-scan-beam" d="M15 82h98"></path><circle cx="42" cy="82" r="2"></circle><circle cx="85" cy="82" r="2"></circle></svg>
 <span class="skin-camera-lens"></span>
 </div>
@@ -295,7 +309,7 @@
 <footer class="closing-footer">
 <div class="closing-footer-inner">
 <div class="closing-footer-top"><a class="closing-brand" href="#top"><img alt="" height="30" src="/assets/img/app-icon.png" width="30"/>Skinmetrics</a>
-<div class="closing-links"><nav aria-label="Продукт" data-i18n-aria-label="footer.product"><h3 data-i18n="nav.app">Приложение</h3><a data-i18n="nav.features" href="#funktionen">Функции</a><a data-i18n="nav.iphone" href="#laden">Для iPhone</a><a data-guides-link="" data-i18n="nav.guides" href="/en/guides/">Статьи</a></nav><nav aria-label="Контакты" data-i18n-aria-label="nav.contact"><h3 data-i18n="nav.contact">Контакты</h3><a data-i18n="footer.writeUs" href="mailto:support@skinmetrics.app">Напиши нам</a></nav><nav aria-label="Правовая информация" data-i18n-aria-label="footer.legal"><h3 data-i18n="footer.legal">Правовая информация</h3><a data-i18n="nav.privacy" href="/legal/datenschutz.html">Конфиденциальность</a><a data-i18n="nav.terms" href="/legal/agb.html">Условия использования</a><a data-i18n="nav.imprint" href="/legal/impressum.html">Выходные данные</a></nav></div>
+<div class="closing-links"><nav aria-label="Продукт" data-i18n-aria-label="footer.product"><h3 data-i18n="nav.app">Приложение</h3><a data-i18n="nav.features" href="#funktionen">Функции</a><a data-i18n="nav.iphone" href="#laden">Для iPhone</a><a data-guides-link="" data-i18n="nav.guides" href="/en/guides/" hreflang="en">Статьи <span lang="en">(English)</span></a></nav><nav aria-label="Контакты" data-i18n-aria-label="nav.contact"><h3 data-i18n="nav.contact">Контакты</h3><a data-i18n="footer.writeUs" href="mailto:support@skinmetrics.app">Напиши нам</a><a href="/support">Support</a></nav><nav aria-label="Правовая информация" data-i18n-aria-label="footer.legal"><h3 data-i18n="footer.legal">Правовая информация</h3><a data-i18n="nav.privacy" href="/legal/datenschutz.html">Конфиденциальность</a><a data-i18n="nav.terms" href="/legal/agb.html">Условия использования</a><a data-i18n="nav.imprint" href="/legal/impressum.html">Выходные данные</a></nav></div>
 </div>
 <div aria-hidden="true" class="closing-wordmark">Skinmetrics</div>
 <div class="closing-footer-bottom"><span>© 2026 QSYS GmbH, Wien</span><button aria-controls="language-dialog" aria-haspopup="dialog" aria-label="Язык" class="language-trigger footer-language-trigger" data-i18n-aria-label="language.label" data-language-open="" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"></path></svg><span data-language-current="">Русский</span></button><a data-i18n="footer.backTop" href="#top">Наверх ↑</a></div>
@@ -304,16 +318,43 @@
 <dialog aria-labelledby="language-title" class="language-dialog" id="language-dialog">
 <div class="language-panel">
 <div class="language-panel-header"><h2 data-i18n="language.label" id="language-title">Язык</h2><button aria-label="Закрыть выбор языка" class="language-close" data-i18n-aria-label="language.close" data-language-close="" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
-<div aria-labelledby="language-title" class="language-options" data-language-options="" role="listbox"></div>
+<div aria-labelledby="language-title" class="language-options" data-language-options="" role="group">
+<button aria-pressed="false" class="language-option language-option-auto" data-language="auto" type="button">
+<span class="language-option-text"><span class="language-option-name" data-i18n="language.auto">Автоматически</span><span class="language-option-detail" data-browser-language="" hidden=""></span></span>
+<svg aria-hidden="true" class="language-option-check" fill="none" height="19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="19"><path d="m5 12 4 4L19 6"></path></svg>
+</button>
+<!-- language-links:start -->
+<a class="language-option" data-language="de" href="/" hreflang="de"><span class="language-option-name" dir="ltr" lang="de">Deutsch</span></a>
+<a class="language-option" data-language="en" href="/en/" hreflang="en"><span class="language-option-name" dir="ltr" lang="en">English</span></a>
+<a class="language-option" data-language="fr" href="/fr/" hreflang="fr"><span class="language-option-name" dir="ltr" lang="fr">Français</span></a>
+<a class="language-option" data-language="es" href="/es/" hreflang="es"><span class="language-option-name" dir="ltr" lang="es">Español</span></a>
+<a class="language-option" data-language="it" href="/it/" hreflang="it"><span class="language-option-name" dir="ltr" lang="it">Italiano</span></a>
+<a class="language-option" data-language="pt-BR" href="/pt-br/" hreflang="pt-BR"><span class="language-option-name" dir="ltr" lang="pt-BR">Português (Brasil)</span></a>
+<a class="language-option" data-language="nl" href="/nl/" hreflang="nl"><span class="language-option-name" dir="ltr" lang="nl">Nederlands</span></a>
+<a class="language-option" data-language="sv" href="/sv/" hreflang="sv"><span class="language-option-name" dir="ltr" lang="sv">Svenska</span></a>
+<a class="language-option" data-language="da" href="/da/" hreflang="da"><span class="language-option-name" dir="ltr" lang="da">Dansk</span></a>
+<a class="language-option" data-language="pl" href="/pl/" hreflang="pl"><span class="language-option-name" dir="ltr" lang="pl">Polski</span></a>
+<a class="language-option" data-language="cs" href="/cs/" hreflang="cs"><span class="language-option-name" dir="ltr" lang="cs">Čeština</span></a>
+<a class="language-option" data-language="hu" href="/hu/" hreflang="hu"><span class="language-option-name" dir="ltr" lang="hu">Magyar</span></a>
+<a class="language-option" data-language="ro" href="/ro/" hreflang="ro"><span class="language-option-name" dir="ltr" lang="ro">Română</span></a>
+<a class="language-option" data-language="ru" href="/ru/" hreflang="ru"><span class="language-option-name" dir="ltr" lang="ru">Русский</span></a>
+<a class="language-option" data-language="uk" href="/uk/" hreflang="uk"><span class="language-option-name" dir="ltr" lang="uk">Українська</span></a>
+<a class="language-option" data-language="tr" href="/tr/" hreflang="tr"><span class="language-option-name" dir="ltr" lang="tr">Türkçe</span></a>
+<a class="language-option" data-language="ar" href="/ar/" hreflang="ar"><span class="language-option-name" dir="rtl" lang="ar">العربية</span></a>
+<a class="language-option" data-language="he" href="/he/" hreflang="he"><span class="language-option-name" dir="rtl" lang="he">עברית</span></a>
+<a class="language-option" data-language="hi" href="/hi/" hreflang="hi"><span class="language-option-name" dir="ltr" lang="hi">हिन्दी</span></a>
+<!-- language-links:end -->
+</div>
 </div>
 </dialog>
-<script src="/assets/js/locales.js?v=71"></script>
-<script src="/assets/js/i18n.js?v=65"></script>
-<script src="/assets/js/language-menu.js?v=62"></script>
+<script src="/assets/js/locales.js?v=75"></script>
+<script src="/assets/js/i18n.js?v=69"></script>
+<script src="/assets/js/language-menu.js?v=63"></script>
 <script src="/assets/js/desktop-nav.js?v=61"></script>
-<script src="/assets/js/landing.js?v=61"></script>
+<script src="/assets/js/landing.js?v=62"></script>
 <script src="/assets/js/mobile-story.js?v=66"></script>
-<script defer="" src="/assets/js/hero6.js?v=12"></script>
-<script defer="" src="/assets/js/analytics.js?v=2"></script>
+<script defer="" src="/assets/js/hero6.js?v=15"></script>
+<script defer="" src="/assets/js/analytics.js?v=9"></script>
+
 </body>
 </html>

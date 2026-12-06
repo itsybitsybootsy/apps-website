@@ -7,6 +7,14 @@
 .guide-doc .legal-hero .meta{margin-top:18px;font-size:.875rem;color:var(--ink3)}
 .guide-doc .legal ol{padding-left:1.3em}
 .guide-doc .legal table{width:100%;border-collapse:collapse;margin:22px 0;font-size:.95rem}
+.guide-contents{margin:0 0 24px;padding:0 16px;border:1px solid var(--line2);border-radius:12px;background:var(--paper)}
+.guide-contents summary{min-height:44px;padding:11px 0;cursor:pointer;font-weight:600}
+.guide-contents ul{margin:0 0 14px;padding-inline-start:20px}
+.guide-contents a{display:inline-block;padding-block:4px;text-underline-offset:.2em}
+.analysis-example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px);gap:clamp(16px,4vw,32px);align-items:start}
+.analysis-example figure{width:min(100%,210px);margin:0 auto 12px}
+.analysis-example img{width:100%;height:auto;display:block}
+.analysis-example figcaption{margin-top:8px;color:var(--ink3);font-size:.875rem;line-height:1.4}
 .guide-cta{display:flex;gap:20px;align-items:flex-start;margin:56px 0 8px;padding:26px 28px;background:var(--paper);border-radius:var(--r-xl);box-shadow:var(--sh-1)}
 .guide-cta img{flex:none;border-radius:13px}
 .guide-cta h2{margin:0 0 6px!important;font-size:1.3rem!important}
@@ -20,6 +28,13 @@
 .guide-related .privc .card h3,.guide-hub .card h2{font-family:var(--serif);font-size:1.25rem;line-height:1.25;margin:0 0 10px}
 .guide-hub .card h2{font-size:1.4rem}
 @media (max-width:640px){
-  .nav-links{gap:14px;font-size:.9rem}
+  .analysis-example{grid-template-columns:1fr}
+  .guide-doc .nav .wrap{gap:8px}
+  .guide-doc .nav-links{gap:4px}
+  .guide-doc .nav-links a{padding-inline:6px;white-space:nowrap}
+  .guide-doc .legal :is(th,td){padding:8px 6px;overflow-wrap:anywhere}
   .guide-cta{flex-direction:column;padding:22px}
+}
+@media (max-width:400px){
+  .guide-nav-app{display:none}
 }

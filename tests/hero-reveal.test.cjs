@@ -3,6 +3,9 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../assets/js/hero6.js'), 'utf8');
+const page = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+const css = fs.readFileSync(path.join(__dirname, '../assets/css/hero6.css'), 'utf8');
+const initialPortraitScript = page.match(/<script>([\s\S]*?data-hero-portrait[\s\S]*?)<\/script>/)[1];
 const flush = () => new Promise(setImmediate);
 function element() {
   const classes = new Set();
@@ -12,7 +15,7 @@ function element() {
   }, values: {}, style: {setProperty(k, v) { this[k] = v; }},
   setAttribute(k, v) { this.values[k] = v; }, getAttribute(k) { return this.values[k]; } };
 }
-async function setup(g, reduce = false, manual = false) {
+async function setup(g, reduce = false, manual = false, saved = null) {
   const photo = element(), hero = element(), flash = element(), root = element(), requests = [], queue = new Map();
   let now = 0, frameId = 0, fades = 0;
   const live = {before: element(), after: element()};
@@ -21,7 +24,7 @@ async function setup(g, reduce = false, manual = false) {
     else if (live.after === this) live.after = node;
     else throw Error('Attempt to replace a detached image');
   }
-  live.before.src = 'assets/img/hero/f/before-body.webp'; live.after.src = 'assets/img/hero/f/after.webp';
+  for (const role of ['before', 'after']) live[role].src = page.match(new RegExp(`data-img="${role}" src="([^"]+)"`))[1];
   live.before.replaceWith = live.after.replaceWith = replaceWith;
   photo.querySelector = s => s.includes('before') ? live.before : live.after;
   photo.animate = () => { fades++; return {cancel() {}}; };
@@ -41,12 +44,13 @@ async function setup(g, reduce = false, manual = false) {
   const context = { document: {getElementById: () => hero, querySelector: () => null, documentElement: root, body: element()},
     matchMedia: q => ({matches: q.includes('reduced-motion') && reduce}), IntersectionObserver: class {observe() {}},
     URLSearchParams, URL, location: {search: '?g=' + g, href: 'http://localhost/?g=' + g},
-    sessionStorage: {getItem() {}, setItem() {}}, history: {replaceState() {}}, performance: {now: () => now},
-    requestAnimationFrame: f => { queue.set(++frameId, f); return frameId; }, cancelAnimationFrame: id => queue.delete(id), Image,
-    fetch: () => Promise.reject(Error('No metadata in harness')) };
+    sessionStorage: {getItem() { return saved; }, setItem() {}}, history: {replaceState() {}}, performance: {now: () => now},
+    requestAnimationFrame: f => { queue.set(++frameId, f); return frameId; }, cancelAnimationFrame: id => queue.delete(id), Image };
+  vm.runInNewContext(initialPortraitScript, context);
   vm.runInNewContext(source, context); await flush();
   return {photo, hero, root, queue, requests, get before() {return live.before;}, get after() {return live.after;}, get fades() {return fades;},
     tick(t) { now = t; assert(queue.size, 'animation scheduled'); const frames = [...queue.values()]; queue.clear(); frames.forEach(f => f(t)); },
+    focus(g) { buttons.find(b => b.dataset.g === g).handlers.focus(); },
     switch(g, keyboard = false) { buttons.find(b => b.dataset.g === g).handlers.click({detail: keyboard ? 0 : 1}); },
     async finish(g, {fail = false, maskFail = false, delayDecode = false} = {}) {
       const batch = requests.filter(img => img.src.includes('/' + g + '/') && (img.className || img.src.endsWith('mask.webp')) && !img.settled);
@@ -60,6 +64,19 @@ async function setup(g, reduce = false, manual = false) {
   };
 }
 (async () => {
+  const firstPaint = await setup('', false, true);
+  assert.equal(firstPaint.root.values['data-hero-portrait'], undefined);
+  assert(firstPaint.before.src.includes('/f/'));
+  assert.deepEqual(firstPaint.requests.filter(img => img.className).map(img => img.src),
+    ['/' + firstPaint.before.src, '/' + firstPaint.after.src], 'static markup and animated reveal reuse the same requests');
+  const hideRules = css.match(/^[^{}\n]*hero6-photo:not\(\[data-ready\]\)[^{}\n]*\{\s*opacity:\s*0;\s*\}/gm);
+  assert.deepEqual(hideRules, ['html[data-hero-portrait="m"] .hero6-photo:not([data-ready]) { opacity:0; }']);
+  const savedChoice = await setup('', false, true, 'm');
+  assert.equal(savedChoice.root.values['data-hero-portrait'], 'm');
+  const explicitChoice = await setup('f', false, true, 'm');
+  assert.equal(explicitChoice.root.values['data-hero-portrait'], undefined);
+  console.log('PASS the default portrait paints immediately and an explicit choice overrides the saved portrait');
+
   for (const g of ['f', 'm']) {
     const x = await setup(g); x.tick(5099);
     assert(x.photo.classes.has('live')); assert(!x.photo.classes.has('done'));
@@ -80,7 +97,13 @@ async function setup(g, reduce = false, manual = false) {
 
   const pending = await setup('f', false, true); await pending.finish('f'); pending.tick(6000);
   const oldBefore = pending.before, oldProgress = pending.photo.style['--p'];
+  const alternateRequests = () => pending.requests.filter(img => img.src.includes('/m/'));
+  assert.equal(alternateRequests().length, 0, 'the full-size alternate portrait stays on demand');
+  pending.focus('m');
+  assert.equal(alternateRequests().length, 3, 'focus warms the other portrait');
+  assert.equal(pending.before, oldBefore, 'warming must keep the existing portrait visible');
   pending.switch('m');
+  assert.equal(alternateRequests().length, 3, 'activation reuses the warmed requests');
   assert.equal(pending.before, oldBefore); assert.equal(pending.root.values['data-g'], 'f');
   assert.equal(pending.photo.style['--p'], oldProgress, 'do not reveal the old before-image while waiting');
   await pending.finish('m'); assert(pending.before.src.includes('/m/')); assert(pending.after.src.includes('/m/'));

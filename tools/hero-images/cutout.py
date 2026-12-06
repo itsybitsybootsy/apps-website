@@ -1,5 +1,5 @@
-"""Cut the four hero portraits out of their background and write assets/img/hero/{f,m}/{before,after}.webp
-plus {f,m}/meta.json (face position of the AFTER image, used for the round switcher portraits).
+"""Cut the four hero portraits out of their background and write the full-size WebPs.
+Also write each mask, face position and cropped avatar for the portrait switcher.
 Usage: python cutout.py f-before.png f-after.png m-before.png m-after.png   (needs rembg, Pillow, mediapipe)"""
 import sys, os, json
 from PIL import Image
@@ -27,6 +27,14 @@ def face_meta(img):
         print('face meta failed, using defaults:', e)
         return {'cx': .5, 'cy': .38, 's': .5}
 
+def make_avatar(img, meta):
+    width, height = img.size
+    size = max(1, min(width, height, round(meta['s'] * width)))
+    left = min(width - size, max(0, round(meta['cx'] * width - size / 2)))
+    top = min(height - size, max(0, round(meta['cy'] * height - size / 2)))
+    square = img.crop((left, top, left + size, top + size))
+    return square.resize((144, 144), Image.Resampling.LANCZOS)
+
 for (g, kind), path in zip(names, sys.argv[1:5]):
     out = os.path.join(root, g, kind + '.webp')
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -40,5 +48,6 @@ for (g, kind), path in zip(names, sys.argv[1:5]):
         m = np.zeros((*a.shape, 4), np.uint8); m[..., :3] = 255; m[..., 3] = (t * 255).astype(np.uint8)
         Image.fromarray(m, 'RGBA').save(os.path.join(root, g, 'mask.webp'), quality=85, method=6)
         meta = face_meta(cut)
+        make_avatar(cut, meta).save(os.path.join(root, g, 'avatar.webp'), quality=80, method=6)
         json.dump(meta, open(os.path.join(root, g, 'meta.json'), 'w'))
         print('meta', g, meta)

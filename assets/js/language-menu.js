@@ -7,50 +7,24 @@
   var list = dialog.querySelector('[data-language-options]');
   var closeButton = dialog.querySelector('[data-language-close]');
   var reduced = window.matchMedia('(prefers-reduced-motion:reduce)');
-  var languages = api.getLanguages(), buttons = [], animations = [];
+  var automatic = list.querySelector('[data-language="auto"]');
+  var browserHint = automatic.querySelector('[data-browser-language]');
+  var links = Array.from(list.querySelectorAll('a[data-language]'));
+  var options = [automatic].concat(links);
+  var check = automatic.querySelector('.language-option-check');
+  var languages = api.getLanguages(), animations = [];
   var opener = null, closing = false, version = 0, outsidePress = false;
 
-  function render() {
+  links.forEach(function (link) { link.appendChild(check.cloneNode(true)); });
+
+  function syncSelection() {
     var browser = languages.find(function (language) { return language.code === api.getBrowserLocale(); });
-    list.replaceChildren(); buttons = [];
-    var options = [{ code:'auto', name:api.t('language.auto'), hint:browser ? browser.name : '' }].concat(
-      languages.map(function (language) { return { code:language.code, name:language.name, dir:language.dir, hint:'' }; })
-    );
-    options.forEach(function (language) {
-      var automatic = language.code === 'auto';
-      var button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'language-option' + (automatic ? ' language-option-auto' : '');
-      button.dataset.language = language.code;
-      button.setAttribute('aria-pressed', String(api.getChoice() === language.code));
-      var text = document.createElement('span');
-      text.className = 'language-option-text';
-      var primary = document.createElement('span');
-      primary.className = 'language-option-name';
-      primary.textContent = language.name;
-      if (!automatic) { primary.lang = language.code; primary.dir = language.dir; }
-      text.appendChild(primary);
-      if (automatic && language.hint) {
-        var secondary = document.createElement('span');
-        secondary.className = 'language-option-detail';
-        secondary.textContent = language.hint;
-        text.appendChild(secondary);
-      }
-      button.appendChild(text);
-      var check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      check.setAttribute('viewBox', '0 0 24 24');
-      check.setAttribute('width', '19'); check.setAttribute('height', '19');
-      check.setAttribute('fill', 'none'); check.setAttribute('stroke', 'currentColor');
-      check.setAttribute('stroke-width', '2'); check.setAttribute('stroke-linecap', 'round');
-      check.setAttribute('stroke-linejoin', 'round'); check.setAttribute('aria-hidden', 'true');
-      check.setAttribute('class', 'language-option-check');
-      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', 'm5 12 4 4L19 6'); check.appendChild(path); button.appendChild(check);
-      button.addEventListener('click', function (event) {
-        api.select(language.code, true);
-        close(event.detail === 0);
-      });
-      list.appendChild(button); buttons.push(button);
+    browserHint.textContent = browser ? browser.name : '';
+    browserHint.hidden = !browser;
+    var choice = api.getChoice();
+    automatic.setAttribute('aria-pressed', String(choice === 'auto'));
+    links.forEach(function (link) {
+      link.setAttribute('aria-current', String(choice === link.dataset.language));
     });
   }
 
@@ -87,7 +61,7 @@
     opener = event.currentTarget;
     var fresh = !dialog.open;
     closing = false;
-    render();
+    syncSelection();
     document.dispatchEvent(new CustomEvent('skinmetrics:languageopen'));
     document.documentElement.classList.add('language-dialog-open');
     if (fresh) dialog.showModal();
@@ -104,16 +78,24 @@
     cancelMotion(); closing = false;
     document.documentElement.classList.remove('language-dialog-open');
   });
+  list.addEventListener('click', function (event) {
+    var option = event.target.closest('[data-language]');
+    if (!option || event.defaultPrevented) return;
+    if (option !== automatic && (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+    event.preventDefault();
+    api.select(option.dataset.language, true);
+    close(event.detail === 0);
+  });
   list.addEventListener('keydown', function (event) {
-    var index = buttons.indexOf(document.activeElement), next = index;
-    if (event.key === 'ArrowDown') next = Math.min(buttons.length - 1, index + 1);
+    var index = options.indexOf(document.activeElement), next = index;
+    if (event.key === 'ArrowDown') next = Math.min(options.length - 1, index + 1);
     else if (event.key === 'ArrowUp') next = Math.max(0, index - 1);
     else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = buttons.length - 1;
+    else if (event.key === 'End') next = options.length - 1;
     else return;
-    event.preventDefault(); if (buttons[next]) buttons[next].focus();
+    event.preventDefault(); if (options[next]) options[next].focus();
   });
-  document.addEventListener('skinmetrics:languagechange', function () { if (dialog.open) render(); });
+  document.addEventListener('skinmetrics:languagechange', function () { if (dialog.open) syncSelection(); });
   reduced.addEventListener('change', function () {
     if (!reduced.matches || !dialog.open) return;
     cancelMotion(); if (closing) finishClose();

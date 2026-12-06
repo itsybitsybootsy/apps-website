@@ -20,26 +20,74 @@ assert.equal((page.match(/data-language-open/g)||[]).length,3,'menu, mobile labe
 assert(!page.includes('data-language-search'),'language picker stays search-free');
 assert(page.includes('<dialog id="language-dialog"'));
 assert(!page.includes('data-language-picker'));
-assert(page.includes('assets/css/i18n.css?v=63'));
-assert(page.includes('assets/css/hero6.css?v=20'));
-assert(page.includes('assets/js/hero6.js?v=12'));
+assert(page.includes('assets/css/i18n.css?v=64'));
+assert(page.includes('assets/css/hero6.css?v=24'));
+assert(page.includes('assets/js/hero6.js?v=15'));
 assert(page.indexOf('assets/js/i18n.js')<page.indexOf('assets/js/mobile-story.js'));
 console.log('PASS all '+catalog.languages.length+' catalogues are complete; labels, assets and all three controls are wired');
+
+const languagePaths = Array.from(catalog.languages, ({code}) => [code, code === 'de' ? '/' : `/${code.toLowerCase()}/`]);
+const guidePaths = {de:'/ratgeber/', en:'/en/guides/', sv:'/sv/hudtypstest/', pl:'/pl/test-typu-cery/', da:'/da/hudtypetest/'};
+const skinCheckPaths = {...guidePaths, de:'/ratgeber/hauttyp-bestimmen/', en:'/en/guides/find-your-skin-type/'};
+for (const [locale, href] of languagePaths) {
+  const html = fs.readFileSync(path.join(root, href.slice(1), 'index.html'), 'utf8');
+  const actual = [...html.matchAll(/<a\b[^>]*\bdata-language="([^"]+)"[^>]*>/g)].map(([tag, code]) => [code, tag.match(/\bhref="([^"]+)"/)?.[1]]);
+  assert.deepEqual(actual, languagePaths, `${href} links to every canonical language URL in the initial HTML`);
+  const guides = [...html.matchAll(/<a\b[^>]*\bdata-guides-link\b[^>]*>/g)].map(([tag]) => tag.match(/\bhref="([^"]+)"/)?.[1]);
+  const guide = guidePaths[locale] || guidePaths.en;
+  assert.deepEqual(guides, [skinCheckPaths[locale] || guide, guide], `${href} links to its available test and guide in the initial HTML`);
+  if (!guidePaths[locale]) assert(html.includes('<span lang="en">(English)</span>'), `${href} identifies the English fallback`);
+  const tools = catalog.languages.find(language => language.code === locale).browserTools;
+  const toolSection = html.match(/<section\b[^>]*id="browser-tools"[\s\S]*?<\/section>/)?.[0];
+  assert.equal(Boolean(toolSection), Boolean(tools), `${href} shows the tools available in its language`);
+  if (tools) assert.deepEqual([...toolSection.matchAll(/<a href="([^"]+)"/g)].map(([,path])=>path),
+    Array.from(tools.links, link => link.href));
+}
+console.log('PASS every language page includes crawlable language links and its available guide');
 
 function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/?ref=test#fragen',blocked=false,pinned=null,userAgent='Mozilla/5.0 (Macintosh) Safari/605.1.15'}={}){
   const store=new Map(saved?[['skinmetrics.language',saved]]:[]),events=new Map();
   const currentLabels=[{textContent:''}];
+  const guideLinks=[true,false].map(isSkinCheck=>({
+    hasAttribute(name){return isSkinCheck && name==='data-skin-check-link';},
+    set textContent(value){this.label=value;},
+    append(element){this.label+=element.textContent;}
+  }));
   const icon={},text={nodeType:3,nodeValue:'Datenschutz '};
   const labelled={childNodes:[text],children:[icon],getAttribute(n){return n==='data-i18n'?'nav.privacy':null;},setAttribute(){}};
   const aria={attrs:{'data-i18n-aria-label':'nav.closeMenu'},childNodes:[],children:[],getAttribute(n){return this.attrs[n]||null;},setAttribute(n,v){this.attrs[n]=v;}};
   const images=[{},{}],play=[{}];
+  const toolHeading={},toolLinks=[{},{},{}];
+  const toolsSection={querySelector(){return toolHeading;},querySelectorAll(){return toolLinks;}};
   const document={documentElement:{classList:{add(){}},lang:'de',dir:'ltr',getAttribute(n){return n==='data-static-locale'?(pinned||null):null;}},createElement:()=>({}),
-    querySelectorAll(s){return s==='[data-language-current]'?currentLabels:s==='.store-badge img'?images:s==='.play-store-badge img'?play:[labelled,aria];},dispatchEvent(e){this.lastEvent=e;}};
+    getElementById(id){return id==='browser-tools'?toolsSection:null;},
+    querySelectorAll(s){return s==='[data-language-current]'?currentLabels:s==='[data-guides-link]'?guideLinks:s==='.store-badge img'?images:s==='.play-store-badge img'?play:[labelled,aria];},dispatchEvent(e){this.lastEvent=e;}};
   const window={SkinmetricsCatalog:catalog,location:{href:url},history:{replaceState(a,b,u){window.location.href=u;}},addEventListener:(n,f)=>events.set(n,f)};
   const navigator={languages,language:languages[0],userAgent};
   const localStorage={getItem(k){if(blocked)throw Error('blocked');return store.get(k)||null;},setItem(k,v){if(blocked)throw Error('blocked');store.set(k,v);},removeItem(k){if(blocked)throw Error('blocked');store.delete(k);}};
   vm.runInNewContext(runtime,{window,document,navigator,localStorage,URL,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}}});
-  return {window,document,navigator,store,currentLabels,events,images,play,text,icon,labelled,aria,api:window.SkinmetricsI18n};
+  return {window,document,navigator,store,currentLabels,guideLinks,events,images,play,text,icon,labelled,aria,toolsSection,toolHeading,toolLinks,api:window.SkinmetricsI18n};
+}
+{
+  const t=setup({languages:['sv-SE']});
+  assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.sv, guidePaths.sv]);
+  assert.equal(t.guideLinks[0].label,'Snabbt hudtypstest');
+  t.api.select('pl', true);
+  assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.pl, guidePaths.pl]);
+  assert.equal(t.toolsSection.hidden,false);
+  assert.equal(t.toolHeading.textContent,'Bezpłatne narzędzia do pielęgnacji');
+  assert(t.toolLinks.every(link=>link.href.startsWith('/pl/')));
+  t.api.select('da', true);
+  assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.da, guidePaths.da]);
+  assert.equal(t.guideLinks[0].label,'Hurtig hudtypetest');
+  assert.equal(t.toolsSection.hidden,true);
+  t.api.select('es', true);
+  assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.en, guidePaths.en]);
+  assert.equal(t.guideLinks[0].label,catalog.locales.es['nav.guides']+' (English)');
+  t.api.select('en', true);
+  assert.deepEqual(t.guideLinks.map(link=>link.href), [skinCheckPaths.en, guidePaths.en]);
+  assert.equal(t.guideLinks[0].label,'Quick skin type self-check');
+  console.log('PASS language changes show the local test and guide or identify the English fallback');
 }
 {
   const t=setup({languages:['zz-ZZ','fr-CA']});assert.equal(t.api.getLocale(),'fr');

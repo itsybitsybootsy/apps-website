@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Porównaj zdjęcia skóry przed i po | Skinmetrics</title>
+<meta name="description" content="Porównaj zdjęcia skóry obok siebie lub nałóż je na siebie. Przesuń i przeskaluj nowsze zdjęcie. Oba ujęcia pozostają w przeglądarce." />
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+<link rel="canonical" href="https://skinmetrics.app/pl/porownaj-zdjecia-skory/" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+<link rel="alternate" hreflang="de" href="https://skinmetrics.app/ratgeber/hautfotos-vergleichen/" />
+<link rel="alternate" hreflang="en" href="https://skinmetrics.app/en/guides/compare-skin-photos/" />
+<link rel="alternate" hreflang="sv" href="https://skinmetrics.app/sv/jamfor-hudfoton/" />
+<link rel="alternate" hreflang="pl" href="https://skinmetrics.app/pl/porownaj-zdjecia-skory/" />
+<link rel="alternate" hreflang="x-default" href="https://skinmetrics.app/en/guides/compare-skin-photos/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Skinmetrics" />
+<meta property="og:title" content="Porównaj zdjęcia skóry przed i po | Skinmetrics" />
+<meta property="og:description" content="Porównaj zdjęcia skóry obok siebie lub nałóż je na siebie. Przesuń i przeskaluj nowsze zdjęcie. Oba ujęcia pozostają w przeglądarce." />
+<meta property="og:url" content="https://skinmetrics.app/pl/porownaj-zdjecia-skory/" />
+<meta property="og:image" content="https://skinmetrics.app/assets/img/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="pl_PL" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="/assets/css/legal.css?v=2" />
+<link rel="stylesheet" href="/assets/css/guides.css?v=3" />
+<link rel="icon" href="/assets/img/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Porównaj zdjęcia skóry przed i po","url":"https://skinmetrics.app/pl/porownaj-zdjecia-skory/","description":"Porównaj zdjęcia skóry obok siebie lub nałóż je na siebie. Przesuń i przeskaluj nowsze zdjęcie. Oba ujęcia pozostają w przeglądarce.","inLanguage":"pl","isAccessibleForFree":true,"publisher":{"@id":"https://skinmetrics.app/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://skinmetrics.app/pl/"},{"@type":"ListItem","position":2,"name":"Porównaj zdjęcia skóry przed i po","item":"https://skinmetrics.app/pl/porownaj-zdjecia-skory/"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/photo-compare.css?v=2" />
+<script src="/assets/js/photo-compare.js?v=2" defer></script>
+</head>
+<body class="legal-doc guide-doc">
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/pl/" aria-label="Skinmetrics">
+      <img class="brand-mark" src="/assets/img/app-icon.png" width="32" height="32" alt="">
+      Skinmetrics
+    </a>
+    <nav class="nav-links" aria-label="Poradniki">
+      <a href="/en/guides/compare-skin-photos/" lang="en">English</a>
+      <a class="guide-nav-app" href="/pl/">Aplikacja</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="legal-hero">
+    <div class="legal">
+      <nav class="crumbs" aria-label="Ścieżka nawigacji"><ol><li><a href="/pl/">Strona główna</a></li><li aria-current="page">Porównaj zdjęcia skóry przed i po</li></ol></nav>
+      <h1 class="display">Porównaj zdjęcia skóry przed i po</h1>
+      <p class="sub">Porównaj zdjęcia skóry obok siebie lub nałóż je na siebie. Przesuń i przeskaluj nowsze zdjęcie. Oba ujęcia pozostają w przeglądarce.</p>
+    </div>
+  </section>
+  <section class="legal-body">
+    <div class="legal">
+      <form class="photo-compare" data-error="Nie udało się otworzyć tego zdjęcia. Spróbuj użyć pliku JPEG, PNG lub WebP.">
+        <noscript><p>Włącz JavaScript, aby porównać zdjęcia bezpośrednio w przeglądarce.</p></noscript>
+        <div class="compare-grid">
+        <div class="compare-slot">
+          <label for="photo-1">Wcześniejsze zdjęcie</label>
+          <input id="photo-1" type="file" accept="image/*" />
+          <div class="compare-preview" data-alt="Wcześniejsze zdjęcie"><p>Nie wybrano zdjęcia</p></div>
+          <p class="compare-error" role="status"></p>
+        </div>
+        <div class="compare-slot">
+          <label for="photo-2">Nowsze zdjęcie</label>
+          <input id="photo-2" type="file" accept="image/*" />
+          <div class="compare-preview" data-alt="Nowsze zdjęcie"><p>Nie wybrano zdjęcia</p></div>
+          <p class="compare-error" role="status"></p>
+        </div>
+        </div>
+        <div class="compare-options">
+          <label><input id="photo-overlay" type="checkbox" disabled /> Nałóż zdjęcia na siebie</label>
+          <label hidden>Krycie nowszego zdjęcia <input id="photo-blend" type="range" min="0" max="100" value="50" /></label>
+          <button type="reset">Usuń zdjęcia</button>
+        </div>
+        <details class="compare-align" hidden>
+          <summary>Dopasuj nowsze zdjęcie</summary>
+          <p>Zmniejsz krycie. Przesuń i przeskaluj nowsze zdjęcie, aż wybrany punkt, na przykład czubek nosa, znajdzie się w tym samym miejscu na obu ujęciach.</p>
+          <label for="photo-offset-x">Przesuń w lewo lub w prawo</label>
+          <input id="photo-offset-x" type="range" min="-35" max="35" value="0" />
+          <label for="photo-offset-y">Przesuń w górę lub w dół</label>
+          <input id="photo-offset-y" type="range" min="-35" max="35" value="0" />
+          <label for="photo-size">Rozmiar nowszego zdjęcia</label>
+          <input id="photo-size" type="range" min="60" max="180" value="100" />
+          <button type="button" data-reset-alignment>Przywróć ustawienia kadru</button>
+        </details>
+      </form>
+      <h2>Jak zrobić zdjęcia, które łatwo porównać?</h2>
+      <p>Zrób zdjęcia tym samym aparatem, przy takim samym oświetleniu, z tej samej odległości i pod tym samym kątem. Zmiana światła może wpłynąć na wygląd koloru i tekstury skóry. Narzędzie służy do wizualnego porównania zdjęć i nie zastępuje konsultacji lekarskiej.</p>
+      <p><a href="/pl/test-typu-cery/">Zrób test typu cery bez zdjęcia</a></p>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/pl/">
+          <img class="brand-mark" src="/assets/img/app-icon.png" width="32" height="32" alt="">
+          Skinmetrics
+        </a>
+        <p>Aplikacja firmy QSYS GmbH z Wiednia.</p>
+      </div>
+      <div>
+        <h3>Informacje prawne</h3>
+        <ul><li><a href="/legal/privacy-en.html">Prywatność (po angielsku)</a></li><li><a href="/legal/terms-en.html">Regulamin (po angielsku)</a></li><li><a href="/legal/impressum.html">Dane firmy (po niemiecku)</a></li></ul>
+      </div>
+      <div>
+        <h3>Kontakt</h3>
+        <ul><li><a href="mailto:support@skinmetrics.app">Napisz do nas</a></li><li><a href="/support">Support</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 QSYS GmbH</span></div>
+  </div>
+</footer>
+</body>
+</html>

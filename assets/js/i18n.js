@@ -5,6 +5,7 @@
   if (!catalog || !catalog.locales.en) return;
   var storageKey = 'skinmetrics.language';
   var languages = catalog.languages;
+  var englishGuideHref = languages.find(function (language) { return language.code === 'en'; }).guideHref;
   var locale = 'en', choice = 'auto';
   var pinned = document.documentElement.getAttribute('data-static-locale');
   // The root URL is the German page in search results (hreflang de + x-default). Crawlers
@@ -74,8 +75,30 @@
     document.querySelectorAll('[data-language-current]').forEach(function (label) { label.textContent = language.name; });
     document.querySelectorAll('[data-language-short]').forEach(function (label) { label.textContent = localeShort(choice); });
     document.querySelectorAll('[data-guides-link]').forEach(function (link) {
-      link.href = locale === 'de' ? '/ratgeber/' : '/en/guides/';
+      var check = link.hasAttribute('data-skin-check-link') && language.skinCheck;
+      var guide = language.guideHref;
+      link.href = check ? check.href : guide || englishGuideHref;
+      link.hreflang = guide ? locale : 'en';
+      link.textContent = check ? check.label : t('nav.guides');
+      if (!guide) {
+        var fallbackLabel = document.createElement('span');
+        fallbackLabel.lang = 'en';
+        fallbackLabel.textContent = ' (English)';
+        link.append(fallbackLabel);
+      }
     });
+    var toolsSection = document.getElementById('browser-tools');
+    if (toolsSection) {
+      var tools = language.browserTools;
+      toolsSection.hidden = !tools;
+      if (tools) {
+        toolsSection.querySelector('h2').textContent = tools.heading;
+        toolsSection.querySelectorAll('a').forEach(function (link, index) {
+          link.href = tools.links[index].href;
+          link.textContent = tools.links[index].label;
+        });
+      }
+    }
     document.querySelectorAll('.store-badge img').forEach(function (image) {
       image.src = language.apple || '/assets/img/badges/app-store-en.svg';
     });

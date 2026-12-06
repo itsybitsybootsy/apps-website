@@ -22,16 +22,19 @@ from pathlib import Path
 import html
 import json
 import re
+import skin_check
+import routine_checklist
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'scripts' / 'guides'
 SITE = 'https://skinmetrics.app'
 OG_IMAGE = SITE + '/assets/img/og.jpg'
 CSS = '/assets/css/legal.css?v=2'
-GUIDE_CSS = '/assets/css/guides.css?v=1'
+GUIDE_CSS = '/assets/css/guides.css?v=3'
 
 LANG = {
     'de': {
+        'name': 'Deutsch', 'og': 'de_DE', 'breadcrumb': 'Brotkrumennavigation',
         'base': '/ratgeber/', 'hub_title': 'Ratgeber: Hautanalyse, Hauttyp und Pflegeroutine | Skinmetrics',
         'hub_h1': 'Ratgeber',
         'hub_desc': 'Hauttyp bestimmen, Pflegeroutine in der richtigen Reihenfolge, Fortschritt mit Fotos '
@@ -39,7 +42,7 @@ LANG = {
         'hub_lede': 'Kurze Anleitungen zu Hauttyp, Pflegeroutine und Fortschrittsfotos.',
         'home': 'Startseite', 'skip': 'Zum Inhalt springen', 'app': 'Zur App',
         'updated': 'Aktualisiert am', 'by': 'Von der Skinmetrics-Redaktion, QSYS GmbH',
-        'sources': 'Quellen', 'related': 'Weiterlesen', 'read': 'Lesen',
+        'sources': 'Quellen', 'related': 'Weiterlesen', 'read': 'Lesen', 'contents': 'Auf dieser Seite',
         'disclaimer': 'Dieser Artikel ist allgemeine Information und ersetzt keine ärztliche Beratung. '
                       'Bei anhaltenden oder starken Hautproblemen geh zu einer Hautärztin oder einem Hautarzt.',
         'cta_h': 'Skinmetrics', 'cta_p': 'Ein Foto, ein Hautscore mit fünf Werten und deine Routine für '
@@ -48,11 +51,12 @@ LANG = {
         'legal': [('Datenschutz', '/legal/datenschutz.html'), ('Nutzungsbedingungen', '/legal/agb.html'),
                   ('Impressum', '/legal/impressum.html')],
         'legal_h': 'Rechtliches', 'contact_h': 'Kontakt', 'mail': 'Mail an uns',
-        'foot_p': 'Eine App der QSYS GmbH aus Wien.', 'other_lang': 'English',
+        'foot_p': 'Eine App der QSYS GmbH aus Wien.',
         'months': ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August',
                    'September', 'Oktober', 'November', 'Dezember'],
     },
     'en': {
+        'name': 'English', 'og': 'en_US', 'breadcrumb': 'Breadcrumb',
         'base': '/en/guides/', 'hub_title': 'Guides: skin analysis, skin type and skincare routine | Skinmetrics',
         'hub_h1': 'Guides',
         'hub_desc': 'Find your skin type, put your skincare routine in the right order and track progress '
@@ -60,7 +64,7 @@ LANG = {
         'hub_lede': 'Short guides on skin type, skincare routines and progress photos.',
         'home': 'Home', 'skip': 'Skip to content', 'app': 'The app',
         'updated': 'Updated', 'by': 'By the Skinmetrics team, QSYS GmbH',
-        'sources': 'Sources', 'related': 'Keep reading', 'read': 'Read',
+        'sources': 'Sources', 'related': 'Keep reading', 'read': 'Read', 'contents': 'On this page',
         'disclaimer': 'This article is general information, not medical advice. If a skin problem is severe '
                       'or does not go away, see a dermatologist.',
         'cta_h': 'Skinmetrics', 'cta_p': 'One photo, a skin score with five values and your morning and '
@@ -69,9 +73,142 @@ LANG = {
         'legal': [('Privacy', '/legal/privacy-en.html'), ('Terms', '/legal/terms-en.html'),
                   ('Imprint', '/legal/impressum.html')],
         'legal_h': 'Legal', 'contact_h': 'Contact', 'mail': 'Email us',
-        'foot_p': 'An app by QSYS GmbH, Vienna.', 'other_lang': 'Deutsch',
+        'foot_p': 'An app by QSYS GmbH, Vienna.',
         'months': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
                    'September', 'October', 'November', 'December'],
+    },
+    'sv': {
+        'name': 'Svenska', 'og': 'sv_SE', 'breadcrumb': 'Brödsmulor',
+        'base': '/sv/', 'cta_href': '/sv/', 'hub_h1': 'Guider',
+        'home': 'Startsida', 'skip': 'Hoppa till innehållet', 'app': 'Appen',
+        'updated': 'Uppdaterad', 'by': 'Av Skinmetrics-redaktionen, QSYS GmbH',
+        'sources': 'Källor', 'related': 'Läs vidare', 'read': 'Läs', 'contents': 'På den här sidan',
+        'disclaimer': 'Guiden ger allmän information. Om hudbesvären kvarstår eller oroar dig, kontakta vården.',
+        'cta_h': 'Skinmetrics', 'cta_p': 'En iPhone-app för att dokumentera hudens utseende med foton, '
+                 'följa dina hudpoäng och hålla ordning på din hudvårdsrutin. Kommer snart till App Store.',
+        'cta_a': 'Läs om appen',
+        'legal': [('Integritetspolicy (engelska)', '/legal/privacy-en.html'), ('Villkor (engelska)', '/legal/terms-en.html'),
+                  ('Företagsuppgifter (tyska)', '/legal/impressum.html')],
+        'legal_h': 'Juridiskt', 'contact_h': 'Kontakt', 'mail': 'Mejla oss',
+        'foot_p': 'En app från QSYS GmbH i Wien.',
+        'months': ['januari', 'februari', 'mars', 'april', 'maj', 'juni',
+                   'juli', 'augusti', 'september', 'oktober', 'november', 'december'],
+    },
+    'pl': {
+        'name': 'Polski', 'og': 'pl_PL', 'breadcrumb': 'Ścieżka nawigacji',
+        'base': '/pl/', 'cta_href': '/pl/', 'hub_h1': 'Poradniki',
+        'home': 'Strona główna', 'skip': 'Przejdź do treści', 'app': 'Aplikacja',
+        'updated': 'Aktualizacja', 'by': 'Redakcja Skinmetrics, QSYS GmbH',
+        'sources': 'Źródła', 'related': 'Czytaj dalej', 'read': 'Przeczytaj', 'contents': 'Na tej stronie',
+        'disclaimer': 'Poradnik ma charakter informacyjny. Jeśli objawy utrzymują się lub Cię niepokoją, skonsultuj się z lekarzem.',
+        'cta_h': 'Skinmetrics', 'cta_p': 'Aplikacja na iPhone’a do śledzenia wyglądu skóry na zdjęciach, '
+                 'porównywania wyników i organizowania pielęgnacji. Wkrótce w App Store.',
+        'cta_a': 'Zobacz aplikację',
+        'legal': [('Prywatność (po angielsku)', '/legal/privacy-en.html'), ('Regulamin (po angielsku)', '/legal/terms-en.html'),
+                  ('Dane firmy (po niemiecku)', '/legal/impressum.html')],
+        'legal_h': 'Informacje prawne', 'contact_h': 'Kontakt', 'mail': 'Napisz do nas',
+        'foot_p': 'Aplikacja firmy QSYS GmbH z Wiednia.',
+        'months': ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca',
+                   'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'],
+    },
+    'da': {
+        'name': 'Dansk', 'og': 'da_DK', 'breadcrumb': 'Brødkrummesti',
+        'base': '/da/', 'cta_href': '/da/', 'hub_h1': 'Guider',
+        'home': 'Forside', 'skip': 'Gå til indhold', 'app': 'Appen',
+        'updated': 'Opdateret', 'by': 'Af Skinmetrics-redaktionen, QSYS GmbH',
+        'sources': 'Kilder', 'related': 'Læs videre', 'read': 'Læs', 'contents': 'På denne side',
+        'disclaimer': 'Guiden giver generel information. Kontakt din læge, hvis hudgenerne fortsætter, forværres eller bekymrer dig.',
+        'cta_h': 'Skinmetrics', 'cta_p': 'En iPhone-app til at følge hudens udseende over tid og holde styr på din hudplejerutine. Kommer snart i App Store.',
+        'cta_a': 'Læs om appen',
+        'legal': [('Privatlivspolitik (engelsk)', '/legal/privacy-en.html'), ('Brugsvilkår (engelsk)', '/legal/terms-en.html'),
+                  ('Virksomhedsoplysninger (tysk)', '/legal/impressum.html')],
+        'legal_h': 'Juridisk', 'contact_h': 'Kontakt', 'mail': 'Skriv til os',
+        'foot_p': 'En app fra QSYS GmbH i Wien.',
+        'months': ['januar', 'februar', 'marts', 'april', 'maj', 'juni',
+                   'juli', 'august', 'september', 'oktober', 'november', 'december'],
+    },
+}
+
+PHOTO_COMPARE = {
+    'de': {
+        'path': '/ratgeber/hautfotos-vergleichen/',
+        'title': 'Hautfotos vergleichen – Vorher und Nachher',
+        'description': 'Vergleiche zwei Hautfotos nebeneinander oder übereinander. Richte das neuere Foto aus, um Details zu vergleichen. Beide Fotos bleiben im Browser.',
+        'labels': ('Früheres Foto', 'Neueres Foto'),
+        'empty': 'Noch kein Foto ausgewählt',
+        'overlay': 'Fotos übereinanderlegen',
+        'blend': 'Deckkraft des neueren Fotos',
+        'align': 'Neueres Foto ausrichten',
+        'align_help': 'Verringere die Deckkraft. Verschiebe und skaliere das neuere Foto, bis ein Merkmal wie die Nasenspitze in beiden Bildern an derselben Stelle liegt.',
+        'position': ('Waagerecht verschieben', 'Senkrecht verschieben', 'Größe des neueren Fotos'),
+        'reset_alignment': 'Ausrichtung zurücksetzen',
+        'reset': 'Fotos entfernen',
+        'error': 'Dieses Bild lässt sich hier nicht öffnen. Verwende ein JPEG-, PNG- oder WebP-Bild.',
+        'tip_title': 'So werden die Aufnahmen vergleichbar',
+        'tip': 'Nimm beide Fotos mit derselben Kamera, bei gleichem Licht und aus demselben Abstand und Winkel auf. Eine andere Beleuchtung kann Hautfarbe und Struktur verändern. Der Vergleich hilft dir beim Beobachten und ersetzt keine medizinische Untersuchung.',
+        'read': 'Zur Checkliste für Hautfortschrittsfotos',
+        'article': '/ratgeber/hautfortschritt-fotos/',
+        'no_script': 'Aktiviere JavaScript, um die Fotos direkt im Browser zu vergleichen.',
+    },
+    'en': {
+        'path': '/en/guides/compare-skin-photos/',
+        'title': 'Compare Skin Progress Photos Side by Side',
+        'description': 'Compare two skin progress photos side by side or overlay them. Move or resize the later photo to line up details. Both photos stay in your browser.',
+        'labels': ('Earlier photo', 'Later photo'),
+        'empty': 'No photo selected',
+        'overlay': 'Overlay photos',
+        'blend': 'Later photo opacity',
+        'align': 'Align the later photo',
+        'align_help': 'Lower the opacity, then move and resize the later photo until a landmark such as the tip of your nose lines up in both photos.',
+        'position': ('Move left or right', 'Move up or down', 'Later photo size'),
+        'reset_alignment': 'Reset alignment',
+        'reset': 'Remove photos',
+        'error': 'This image could not be opened here. Try a JPEG, PNG, or WebP image.',
+        'tip_title': 'Take photos you can compare',
+        'tip': 'Use the same camera, lighting, distance, and angle for both photos. A change in lighting can make skin color or texture look different. This tool is for visual comparison and does not provide a medical assessment.',
+        'read': 'Read the skin progress photo checklist',
+        'article': '/en/guides/skin-progress-photos/',
+        'no_script': 'Enable JavaScript to compare photos directly in your browser.',
+    },
+    'sv': {
+        'path': '/sv/jamfor-hudfoton/',
+        'title': 'Jämför hudfoton före och efter',
+        'description': 'Jämför två hudfoton sida vid sida eller ovanpå varandra. Flytta och ändra storleken på det nyare fotot. Bilderna stannar i webbläsaren.',
+        'labels': ('Tidigare foto', 'Nyare foto'),
+        'empty': 'Inget foto har valts',
+        'overlay': 'Lägg bilderna ovanpå varandra',
+        'blend': 'Det nyare fotots opacitet',
+        'align': 'Passa in det nyare fotot',
+        'align_help': 'Sänk opaciteten. Flytta bilden och ändra storleken tills exempelvis nästippen hamnar på samma plats i båda fotona.',
+        'position': ('Flytta åt vänster eller höger', 'Flytta uppåt eller nedåt', 'Det nyare fotots storlek'),
+        'reset_alignment': 'Återställ passningen',
+        'reset': 'Ta bort fotona',
+        'error': 'Bilden gick inte att öppna. Prova en bild i JPEG-, PNG- eller WebP-format.',
+        'tip_title': 'Så tar du bilder som är lätta att jämföra',
+        'tip': 'Använd samma kamera och ljus vid båda tillfällena. Håll kameran på samma avstånd och i samma vinkel. Annat ljus kan få hudens färg och struktur att se annorlunda ut. Verktyget hjälper dig att jämföra bilder och ger ingen medicinsk bedömning.',
+        'read': 'Gör hudtypstestet utan foto',
+        'article': '/sv/hudtypstest/',
+        'no_script': 'Aktivera JavaScript för att jämföra fotona direkt i webbläsaren.',
+    },
+    'pl': {
+        'path': '/pl/porownaj-zdjecia-skory/',
+        'title': 'Porównaj zdjęcia skóry przed i po',
+        'description': 'Porównaj zdjęcia skóry obok siebie lub nałóż je na siebie. Przesuń i przeskaluj nowsze zdjęcie. Oba ujęcia pozostają w przeglądarce.',
+        'labels': ('Wcześniejsze zdjęcie', 'Nowsze zdjęcie'),
+        'empty': 'Nie wybrano zdjęcia',
+        'overlay': 'Nałóż zdjęcia na siebie',
+        'blend': 'Krycie nowszego zdjęcia',
+        'align': 'Dopasuj nowsze zdjęcie',
+        'align_help': 'Zmniejsz krycie. Przesuń i przeskaluj nowsze zdjęcie, aż wybrany punkt, na przykład czubek nosa, znajdzie się w tym samym miejscu na obu ujęciach.',
+        'position': ('Przesuń w lewo lub w prawo', 'Przesuń w górę lub w dół', 'Rozmiar nowszego zdjęcia'),
+        'reset_alignment': 'Przywróć ustawienia kadru',
+        'reset': 'Usuń zdjęcia',
+        'error': 'Nie udało się otworzyć tego zdjęcia. Spróbuj użyć pliku JPEG, PNG lub WebP.',
+        'tip_title': 'Jak zrobić zdjęcia, które łatwo porównać?',
+        'tip': 'Zrób zdjęcia tym samym aparatem, przy takim samym oświetleniu, z tej samej odległości i pod tym samym kątem. Zmiana światła może wpłynąć na wygląd koloru i tekstury skóry. Narzędzie służy do wizualnego porównania zdjęć i nie zastępuje konsultacji lekarskiej.',
+        'read': 'Zrób test typu cery bez zdjęcia',
+        'article': '/pl/test-typu-cery/',
+        'no_script': 'Włącz JavaScript, aby porównać zdjęcia bezpośrednio w przeglądarce.',
     },
 }
 
@@ -95,7 +232,11 @@ def parse(path):
 
 def nice_date(iso, lang):
     y, m, d = (int(x) for x in iso.split('-'))
-    return f'{d}. {LANG[lang]["months"][m - 1]} {y}' if lang == 'de' else f'{LANG[lang]["months"][m - 1]} {d}, {y}'
+    month = LANG[lang]['months'][m - 1]
+    if lang == 'en':
+        return f'{month} {d}, {y}'
+    day = f'{d}.' if lang in ('de', 'da') else str(d)
+    return f'{day} {month} {y}'
 
 
 def esc(value):
@@ -106,7 +247,7 @@ def ld_json(data):
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-def head(lang, title, description, path, alternates, ld):
+def head(lang, title, description, path, alternates, ld, *, photo_tool=False, with_skin_check=False, with_routine=False):
     lines = [
         '<!DOCTYPE html>', f'<html lang="{lang}">', '<head>', '<meta charset="UTF-8" />',
         '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
@@ -115,13 +256,19 @@ def head(lang, title, description, path, alternates, ld):
         '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />',
         f'<link rel="canonical" href="{SITE}{path}" />',
     ]
+    if photo_tool:
+        lines.append('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
+                     'script-src \'self\'; style-src \'self\'; img-src \'self\' blob:; '
+                     'font-src \'self\'; connect-src \'none\'; form-action \'none\'; base-uri \'none\'" />')
+    elif with_skin_check:
+        lines.append('<meta http-equiv="Content-Security-Policy" content="form-action \'none\'" />')
     for code, alt in alternates:
         lines.append(f'<link rel="alternate" hreflang="{code}" href="{SITE}{alt}" />')
     if alternates:
         default = dict(alternates).get('en', alternates[0][1])
         lines.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{default}" />')
     lines += [
-        '<meta property="og:type" content="article" />' if '/ratgeber/' != path and '/en/guides/' != path
+        '<meta property="og:type" content="article" />' if path != LANG[lang]['base'] and not photo_tool
         else '<meta property="og:type" content="website" />',
         '<meta property="og:site_name" content="Skinmetrics" />',
         f'<meta property="og:title" content="{esc(title)}" />',
@@ -130,23 +277,38 @@ def head(lang, title, description, path, alternates, ld):
         f'<meta property="og:image" content="{OG_IMAGE}" />',
         '<meta property="og:image:width" content="1200" />',
         '<meta property="og:image:height" content="630" />',
-        f'<meta property="og:locale" content="{"de_DE" if lang == "de" else "en_US"}" />',
+        f'<meta property="og:locale" content="{LANG[lang]["og"]}" />',
         '<meta name="twitter:card" content="summary_large_image" />',
         f'<link rel="stylesheet" href="{CSS}" />',
         f'<link rel="stylesheet" href="{GUIDE_CSS}" />',
         '<link rel="icon" href="/assets/img/favicon.png" type="image/png" />',
         '<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />',
         f'<script type="application/ld+json">{ld_json(ld)}</script>',
-        '<script src="/assets/js/analytics.js?v=2" defer></script>',
-        '</head>',
     ]
+    if photo_tool:
+        lines += ['<link rel="stylesheet" href="/assets/css/photo-compare.css?v=2" />',
+                  '<script src="/assets/js/photo-compare.js?v=2" defer></script>']
+    else:
+        lines += ['<script src="/assets/js/analytics.js?v=9" defer></script>']
+    if with_skin_check:
+        lines += ['<link rel="stylesheet" href="/assets/css/skin-check.css?v=1" />',
+                  '<script src="/assets/js/skin-check.js?v=1" defer></script>']
+    if with_routine:
+        lines += ['<link rel="stylesheet" href="/assets/css/routine-checklist.css?v=1" />',
+                  '<script src="/assets/js/routine-checklist.js?v=1" defer></script>']
+    lines.append('</head>')
     return '\n'.join(lines)
 
 
-def header(lang, other_href):
+def header(lang, alternative):
     t = LANG[lang]
-    other = (f'<a href="{other_href}" lang="{"en" if lang == "de" else "de"}">{t["other_lang"]}</a>'
-             if other_href else '')
+    other = ''
+    if alternative:
+        code, href = alternative
+        other = f'<a href="{href}" lang="{code}">{LANG[code]["name"]}</a>'
+    hub = f'<a href="{t["base"]}">{t["hub_h1"]}</a>' if t['base'] != t['cta_href'] else ''
+    app = f'<a class="guide-nav-app" href="{t["cta_href"]}">{t["app"]}</a>'
+    links = '\n      '.join(link for link in (hub, other, app) if link)
     return f'''<body class="legal-doc guide-doc">
 <a class="skip" href="#main">{t["skip"]}</a>
 <header class="nav">
@@ -156,9 +318,7 @@ def header(lang, other_href):
       Skinmetrics
     </a>
     <nav class="nav-links" aria-label="{t["hub_h1"]}">
-      <a href="{t["base"]}">{t["hub_h1"]}</a>
-      {other}
-      <a href="{t["cta_href"]}">{t["app"]}</a>
+      {links}
     </nav>
   </div>
 </header>'''
@@ -183,7 +343,7 @@ def footer(lang):
       </div>
       <div>
         <h3>{t["contact_h"]}</h3>
-        <ul><li><a href="mailto:support@skinmetrics.app">{t["mail"]}</a></li></ul>
+        <ul><li><a href="mailto:support@skinmetrics.app">{t["mail"]}</a></li><li><a href="/support">Support</a></li></ul>
       </div>
     </div>
     <div class="foot-bottom"><span>© 2026 QSYS GmbH</span></div>
@@ -200,21 +360,39 @@ def breadcrumb_ld(lang, items):
         for i, (name, href) in enumerate(items)]}
 
 
-def breadcrumb_html(items):
+def breadcrumb_html(items, label):
     parts = []
     for i, (name, href) in enumerate(items):
         if i == len(items) - 1:
             parts.append(f'<li aria-current="page">{esc(name)}</li>')
         else:
             parts.append(f'<li><a href="{href}">{esc(name)}</a></li>')
-    return '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + ''.join(parts) + '</ol></nav>'
+    return f'<nav class="crumbs" aria-label="{esc(label)}"><ol>' + ''.join(parts) + '</ol></nav>'
+
+
+def article_contents(body, label):
+    headings = re.findall(r'<h2 id="([a-z0-9-]+)">([^<]+)</h2>', body)
+    if not headings:
+        return ''
+    links = ''.join(f'<li><a href="#{anchor}">{esc(html.unescape(title))}</a></li>'
+                    for anchor, title in headings)
+    return f'<details class="guide-contents"><summary>{esc(label)}</summary><ul>{links}</ul></details>'
 
 
 def article_page(a, siblings, pairs):
     lang, t = a['lang'], LANG[a['lang']]
+    with_skin_check = a['pair'] == 'skin-type' and lang in skin_check.COPY
+    with_routine = a['pair'] == 'routine-order' and lang in routine_checklist.COPY
+    check_markup = skin_check.markup(lang) + '\n' if with_skin_check else ''
+    routine_markup = routine_checklist.markup(lang) + '\n' if with_routine else ''
     alternates = [(x['lang'], x['path']) for x in pairs.get(a['pair'], [])]
-    other = next((x['path'] for x in pairs.get(a['pair'], []) if x['lang'] != lang), None)
-    crumbs = [(t['home'], t['cta_href']), (t['hub_h1'], t['base']), (a['h1'], a['path'])]
+    preferred = 'de' if lang == 'en' else 'en'
+    alternatives = [alt for alt in alternates if alt[0] != lang]
+    other = next((alt for alt in alternatives if alt[0] == preferred), alternatives[0] if alternatives else None)
+    crumbs = [(t['home'], t['cta_href'])]
+    if t['base'] != t['cta_href']:
+        crumbs.append((t['hub_h1'], t['base']))
+    crumbs.append((a['h1'], a['path']))
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Article', '@id': SITE + a['path'] + '#article', 'headline': a['h1'],
          'description': a['description'], 'inLanguage': lang, 'image': OG_IMAGE,
@@ -227,19 +405,26 @@ def article_page(a, siblings, pairs):
     related_html = ''.join(
         f'<a class="card" href="{s["path"]}"><h3>{esc(s["h1"])}</h3><p>{esc(s["lede"])}</p>'
         f'<p><span class="link">{t["read"]}</span></p></a>' for s in related)
+    related_section = f'''  <section class="legal-body guide-related">
+    <div class="legal wide">
+      <h2>{t["related"]}</h2>
+      <div class="privc">{related_html}</div>
+    </div>
+  </section>''' if related else ''
     sources = ''
     if a.get('sources'):
         sources = (f'<h2 id="quellen">{t["sources"]}</h2><ul class="sources">' + ''.join(
             f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["label"])}</a></li>'
             for s in a['sources']) + '</ul>')
     return '\n'.join([
-        head(lang, a['title'], a['description'], a['path'], alternates, ld),
+        head(lang, a['title'], a['description'], a['path'], alternates, ld,
+             with_skin_check=with_skin_check, with_routine=with_routine),
         header(lang, other),
         f'''<main id="main">
   <article>
   <section class="legal-hero">
     <div class="legal">
-      {breadcrumb_html(crumbs)}
+      {breadcrumb_html(crumbs, t["breadcrumb"])}
       <h1 class="display">{esc(a["h1"])}</h1>
       <p class="sub">{esc(a["lede"])}</p>
       <p class="meta">{t["updated"]} <time datetime="{a["updated"]}">{nice_date(a["updated"], lang)}</time> · {t["by"]}</p>
@@ -247,6 +432,7 @@ def article_page(a, siblings, pairs):
   </section>
   <section class="legal-body">
     <div class="legal">
+{check_markup}{routine_markup}      {article_contents(a["body"] + sources, t["contents"])}
 {a["body"]}
       <aside class="guide-cta">
         <img src="/assets/img/app-icon.png" width="56" height="56" alt="">
@@ -257,12 +443,7 @@ def article_page(a, siblings, pairs):
     </div>
   </section>
   </article>
-  <section class="legal-body guide-related">
-    <div class="legal wide">
-      <h2>{t["related"]}</h2>
-      <div class="privc">{related_html}</div>
-    </div>
-  </section>
+{related_section}
 </main>''',
         footer(lang)])
 
@@ -281,13 +462,16 @@ def hub_page(lang, articles, has_other):
     cards = ''.join(
         f'<a class="card" href="{a["path"]}"><h2>{esc(a["h1"])}</h2><p>{esc(a["lede"])}</p>'
         f'<p><span class="link">{t["read"]}</span></p></a>' for a in articles)
+    if tool := PHOTO_COMPARE.get(lang):
+        cards = (f'<a class="card" href="{tool["path"]}"><h2>{esc(tool["title"])}</h2>'
+                 f'<p>{esc(tool["description"])}</p></a>' + cards)
     return '\n'.join([
         head(lang, t['hub_title'], t['hub_desc'], t['base'], alternates, ld),
-        header(lang, LANG[other_lang]['base'] if has_other else None),
+        header(lang, (other_lang, LANG[other_lang]['base']) if has_other else None),
         f'''<main id="main">
   <section class="legal-hero">
     <div class="legal wide">
-      {breadcrumb_html(crumbs)}
+      {breadcrumb_html(crumbs, t["breadcrumb"])}
       <h1 class="display">{t["hub_h1"]}</h1>
       <p class="sub">{t["hub_lede"]}</p>
     </div>
@@ -295,6 +479,70 @@ def hub_page(lang, articles, has_other):
   <section class="legal-body">
     <div class="legal wide">
       <div class="privc guide-hub">{cards}</div>
+    </div>
+  </section>
+</main>''',
+        footer(lang)])
+
+
+def photo_compare_page(lang):
+    t, tool = LANG[lang], PHOTO_COMPARE[lang]
+    path = tool['path']
+    alternates = [(code, copy['path']) for code, copy in PHOTO_COMPARE.items()]
+    other_lang = 'de' if lang == 'en' else 'en'
+    crumbs = [(t['home'], t['cta_href'])]
+    if t['base'] != t['cta_href']:
+        crumbs.append((t['hub_h1'], t['base']))
+    crumbs.append((tool['title'], path))
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'WebApplication', 'name': tool['title'], 'url': SITE + path,
+         'description': tool['description'], 'inLanguage': lang, 'isAccessibleForFree': True,
+         'publisher': {'@id': SITE + '/#org'}},
+        breadcrumb_ld(lang, crumbs)]}
+    slots = '\n'.join(f'''        <div class="compare-slot">
+          <label for="photo-{i}">{esc(label)}</label>
+          <input id="photo-{i}" type="file" accept="image/*" />
+          <div class="compare-preview" data-alt="{esc(label)}"><p>{esc(tool["empty"])}</p></div>
+          <p class="compare-error" role="status"></p>
+        </div>''' for i, label in enumerate(tool['labels'], 1))
+    return '\n'.join([
+        head(lang, tool['title'] + ' | Skinmetrics', tool['description'], path, alternates, ld, photo_tool=True),
+        header(lang, (other_lang, PHOTO_COMPARE[other_lang]['path'])),
+        f'''<main id="main">
+  <section class="legal-hero">
+    <div class="legal">
+      {breadcrumb_html(crumbs, t["breadcrumb"])}
+      <h1 class="display">{esc(tool["title"])}</h1>
+      <p class="sub">{esc(tool["description"])}</p>
+    </div>
+  </section>
+  <section class="legal-body">
+    <div class="legal">
+      <form class="photo-compare" data-error="{esc(tool["error"])}">
+        <noscript><p>{esc(tool["no_script"])}</p></noscript>
+        <div class="compare-grid">
+{slots}
+        </div>
+        <div class="compare-options">
+          <label><input id="photo-overlay" type="checkbox" disabled /> {esc(tool["overlay"])}</label>
+          <label hidden>{esc(tool["blend"])} <input id="photo-blend" type="range" min="0" max="100" value="50" /></label>
+          <button type="reset">{esc(tool["reset"])}</button>
+        </div>
+        <details class="compare-align" hidden>
+          <summary>{esc(tool["align"])}</summary>
+          <p>{esc(tool["align_help"])}</p>
+          <label for="photo-offset-x">{esc(tool["position"][0])}</label>
+          <input id="photo-offset-x" type="range" min="-35" max="35" value="0" />
+          <label for="photo-offset-y">{esc(tool["position"][1])}</label>
+          <input id="photo-offset-y" type="range" min="-35" max="35" value="0" />
+          <label for="photo-size">{esc(tool["position"][2])}</label>
+          <input id="photo-size" type="range" min="60" max="180" value="100" />
+          <button type="button" data-reset-alignment>{esc(tool["reset_alignment"])}</button>
+        </details>
+      </form>
+      <h2>{esc(tool["tip_title"])}</h2>
+      <p>{esc(tool["tip"])}</p>
+      <p><a href="{tool["article"]}">{esc(tool["read"])}</a></p>
     </div>
   </section>
 </main>''',
@@ -317,10 +565,17 @@ def main():
             out = ROOT / a['path'].strip('/') / 'index.html'
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(article_page(a, items, pairs))
+        if LANG[lang]['base'] == LANG[lang]['cta_href']:
+            continue
         hub = ROOT / LANG[lang]['base'].strip('/') / 'index.html'
         hub.parent.mkdir(parents=True, exist_ok=True)
-        hub.write_text(hub_page(lang, items, len(by_lang) > 1))
-    print(f'{len(articles)} guide pages in {len(by_lang)} languages')
+        other_lang = 'en' if lang == 'de' else 'de'
+        hub.write_text(hub_page(lang, items, other_lang in by_lang))
+    for lang, tool in PHOTO_COMPARE.items():
+        photo_tool = ROOT / tool['path'].strip('/') / 'index.html'
+        photo_tool.parent.mkdir(parents=True, exist_ok=True)
+        photo_tool.write_text(photo_compare_page(lang))
+    print(f'{len(articles)} articles across {len(by_lang)} languages and {len(PHOTO_COMPARE)} photo comparison tools')
 
 
 if __name__ == '__main__':
