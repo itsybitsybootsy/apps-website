@@ -106,7 +106,7 @@
     "Où sont stockées mes photos ?",
     "Ton historique photo enregistré reste sur ton iPhone. Une sauvegarde de l’iPhone peut aussi inclure ces données de l’app. Pour l’analyse par IA, une copie réduite de la photo est envoyée via notre service relais à des modèles d’IA.",
     "Quelles données sont envoyées à l’IA ?",
-    "En plus de la photo, des informations pertinentes de ton profil sont envoyées pour l’analyse par IA. Cela comprend le type de peau, les objectifs et préoccupations pour la peau, la tranche d’âge et les produits de ta routine, ainsi que les allergies et la grossesse ou l’allaitement, uniquement si tu les as renseignés. Les réponses sur les maladies de peau chroniques ne sont pas envoyées.",
+    "En plus de la photo, des informations pertinentes de ton profil sont envoyées pour l’analyse par IA. Cela comprend le type de peau, les objectifs et préoccupations pour la peau, la tranche d’âge et les produits de ta routine, ainsi que les allergies, uniquement si tu les as renseignés. Les réponses sur les maladies de peau chroniques ne sont pas envoyées.",
     "En savoir plus sur la confidentialité.",
     "Mes données sont-elles synchronisées entre appareils ?",
     "Il n’y a actuellement pas de synchronisation iCloud ni CloudKit. Une sauvegarde de l’iPhone est différente : elle peut sauvegarder les données de l’app stockées en local.",

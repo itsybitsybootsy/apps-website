@@ -106,7 +106,7 @@
     "Where are my photos stored?",
     "Your saved photo history stays on your iPhone. An iPhone backup may also include this app data. For AI analysis, a smaller copy of the photo is sent through our relay service to AI models.",
     "What data is sent to the AI?",
-    "Along with the photo, relevant profile details are sent for the AI analysis. These include skin type, skin goals and concerns, age range and routine products, plus allergies and pregnancy or breastfeeding, but only if you provided them. Answers about chronic skin conditions are not sent.",
+    "Along with the photo, relevant profile details are sent for the AI analysis. These include skin type, skin goals and concerns, age range and routine products, plus allergies, but only if you provided them. Answers about chronic skin conditions are not sent.",
     "More about privacy.",
     "Does my data sync across devices?",
     "There is currently no iCloud or CloudKit sync. An iPhone backup is different: it can back up your locally stored app data.",
