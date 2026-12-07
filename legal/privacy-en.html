@@ -183,8 +183,8 @@
       <p>The app collects and stores on your device:</p>
       <ul>
         <li><strong>Photos</strong> of your face and skin from scans and daily check-ins and, if you use the feature, a photo of your skincare products (only for the analysis during onboarding; the photo is not stored);</li>
-        <li><strong>Profile information:</strong> age range, skin type, skin concerns and goals, price range, optionally region, environmental factors and skin concerns you describe yourself. And <strong>health information</strong>: cosmetic allergies (including your description), details of chronic skin conditions and of a history of skin cancer and, if you use cycle tracking, details of your cycle (start of last period, average cycle length, cycle day per check-in);</li>
-        <li><strong>History:</strong> AI results (skin score, sub-scores, description, counted blemishes), streaks, your morning and evening routine, your products (with purchase and expiry date, if you enter them) and notes you write for a check-in;</li>
+        <li><strong>Profile information:</strong> skin type and price range, your skin concerns (from the scan results, including ones you describe yourself) and your answer to the question about sex, which stays in memory only until onboarding ends. And <strong>health information</strong>: cosmetic allergies (including your description) and whether you have a chronic skin condition and whether you have had skin cancer (yes/no only);</li>
+        <li><strong>History:</strong> AI results (skin score, sub-scores, description, counted blemishes), streaks, your morning and evening routine and your products with your own product notes. Older versions of the app also allowed cycle details, purchase and expiry dates of products and notes on check-ins; any such data stays on your device and is included in the export;</li>
         <li><strong>Settings and consents:</strong> age confirmation, AI consent (with version and date), usage statistics decision, reminders, language.</li>
       </ul>
 
@@ -194,7 +194,7 @@
 
       <p>The app does not ask about pregnancy or breastfeeding and is not designed for use during pregnancy or breastfeeding. If either applies to you, ask your doctor or pharmacist before trying new skincare.</p>
 
-      <p>The app does not determine your location and does not infer gender or age from your photos. For the season, the app uses the date and the region you selected (such as EU, USA, Australia, New Zealand); if you haven't chosen one, your device's region setting. Only the season is sent to the AI.</p>
+      <p>The app does not determine your location and does not infer gender or age from your photos. For the season, the app uses the date and your device's region setting (northern or southern hemisphere). Only the season is sent to the AI.</p>
 
       <table>
         <thead>
@@ -204,9 +204,9 @@
           <tr><td>Storage</td><td>local app database (SwiftData) in the app container; large photos as files alongside</td><td>local app database (Room) and photo files in internal app storage</td></tr>
           <tr><td>Protection on the device</td><td>app sandbox; data protection class "protected until first user authentication": after a restart, encrypted and unreadable until you unlock the device once</td><td>app sandbox; Android file-based encryption: after a restart, unreadable until you unlock the device once</td></tr>
           <tr><td>Sync</td><td colspan="2">none; no iCloud/CloudKit, no Google sync, no server of ours</td></tr>
-          <tr><td>Backup</td><td>Depending on your settings, app data is part of your iCloud or computer backup, including your answers from an unfinished onboarding. The usage statistics queue and photos from an unfinished onboarding are excluded.</td><td>Depending on your settings, the database and photos are part of Google backup and transfer to a new device. Consents, age confirmation, the installation IDs, the usage statistics data and the saved progress of an unfinished onboarding, including its photos, are excluded; after a restore, the app asks again.</td></tr>
-          <tr><td>Widgets</td><td>A snapshot for the widgets is kept in storage shared by the app and the widget.</td><td>The widgets read directly from the app database each time they refresh; there is no separate copy.</td></tr>
-          <tr><td>Widget content</td><td colspan="2">skin score and sub-scores, trend, streak, routine progress, names of your routine products; no photos, no free text, no health information. Depending on the device, widgets may be visible on the home or lock screen.</td></tr>
+          <tr><td>Backup</td><td colspan="2">Depending on your settings, app data is part of your backup (iOS: iCloud or computer backup; Android: Google backup and transfer to a new device), including your answers from an unfinished onboarding. Excluded are the usage statistics data and the saved progress of an unfinished onboarding (photos, AI result, suggested routine, recognised products); on Android also consents, age confirmation and the installation IDs, so after a restore the app asks again there.</td></tr>
+          <tr><td>Widgets</td><td>A snapshot for the widgets is kept in storage shared by the app and the widget; it also contains your latest skin score with sub-scores and trend, which no widget displays.</td><td>The widgets read directly from the app database each time they refresh; there is no separate copy.</td></tr>
+          <tr><td>Widget content</td><td colspan="2">streak, routine progress and the names of routine products still to do; no photos, no free text, no health information. Depending on the device, widgets may be visible on the home or lock screen.</td></tr>
         </tbody>
       </table>
 
@@ -228,18 +228,18 @@
         </thead>
         <tbody>
           <tr><td>First scan during onboarding</td><td>Meta Llama 4 Maverick</td><td>the front photo, no profile information</td></tr>
-          <tr><td>Check-in and scan (skin assessment, skin score)</td><td>Google Gemma 4</td><td>the current photos (three angles) and, for comparison, the front photo of your previous check-in, on Android with its skin score and sub-scores; for a single-photo check-in instead the AI summary and skin score of your previous check-in; profile information as below</td></tr>
-          <tr><td>Counting visible blemishes</td><td>Meta Llama 4 Maverick</td><td>the current photos</td></tr>
-          <tr><td>Photo of your skincare products</td><td>Alibaba Qwen3-VL</td><td>the product photo and a short summary of the scan results</td></tr>
-          <tr><td>Checking your routine</td><td>Meta Llama 4 Maverick</td><td>names, categories and ingredients of the products in your routine, no photo</td></tr>
+          <tr><td>Check-in and scan (skin assessment, skin score)</td><td>Google Gemma 4</td><td>the current photos (three angles) and, for comparison, the front photo of your previous check-in; for a single-photo check-in instead the AI summary and skin score of your previous check-in; profile information as below</td></tr>
+          <tr><td>Counting visible blemishes</td><td>Meta Llama 4 Maverick</td><td>the current photos, in two independent passes</td></tr>
+          <tr><td>Photos of your skincare products</td><td>Alibaba Qwen3-VL</td><td>up to ten photos per scan (camera or photo library), each in its own request, plus a short summary of the scan results; if the AI recognises no product at first, the same photo is sent a second time</td></tr>
+          <tr><td>Checking your routine</td><td>Meta Llama 4 Maverick</td><td>the names of all active routine products (including ones you entered yourself or that were recognised on your product photos) and the category and ingredients of products that are in the app's catalogue, no photo; when the routine is created and when you open the Routine tab</td></tr>
         </tbody>
       </table>
 
-      <p><strong>Profile information sent along:</strong> age range, skin type, skin concerns and goals, season, the names and categories of your routine products and of the products used today, a summary of your history (number of check-ins, average rating or, on Android, the average earlier skin score, trend) and, only if you provided them, <strong>allergies including your description</strong>, so that unsuitable ingredients are not recommended. <strong>Health data therefore leaves your device and goes to companies in the USA.</strong></p>
+      <p><strong>Profile information sent along:</strong> skin type (if provided), skin concerns, season, the names and categories of your routine products and of the products used today, a summary of your history (number of check-ins, average rating, trend) and, only if you provided them, <strong>allergies including your description</strong>, so that unsuitable ingredients are not recommended. <strong>Health data therefore leaves your device and goes to companies in the USA.</strong></p>
 
-      <p><strong>Never sent:</strong> your answers about chronic skin conditions, skin cancer and your cycle, mood, notes, other photos from your history, your name (the app doesn't know it) and your location.</p>
+      <p><strong>Never sent:</strong> your answers about chronic skin conditions, skin cancer and your cycle, your answer to the question about sex, your notes after a large change, your improvement estimate, product notes, other photos from your history, your name (the app doesn't know it) and your location.</p>
 
-      <p>Before sending, photos are scaled down to at most 1024 pixels on the longest side and compressed as JPEG. If you save a check-in without an internet connection, the app runs the analysis automatically later (next time you open it or via background refresh, on Android also as soon as a connection is available again), provided your AI consent is still in place. Until then, the check-in stays only on your device.</p>
+      <p>Before sending, face photos are scaled down to at most 1024 pixels and photos of your skincare products to at most 1792 pixels on the longest side, and compressed as JPEG. If you save a check-in without an internet connection, the app runs the analysis automatically later (next time you open it or via background refresh, on Android also as soon as a connection is available again), provided your AI consent is still in place. Until then, the check-in stays only on your device.</p>
 
       <h4>What our relay service stores</h4>
       <ul>
@@ -272,7 +272,7 @@
         </tbody>
       </table>
 
-      <p><strong>How we obtain AI consent:</strong> the app asks during onboarding on <strong>one</strong> consent screen that explains which data goes to whom, with three separate checkboxes: age 18+ (required), AI photo analysis (required) and usage statistics (optional, see section <a href="#nutzungsstatistik">5.4</a>); you tick each box yourself. The consent is not part of the Terms and is stored on your device with version and date. If the processing changes materially, we ask again.</p>
+      <p><strong>How we obtain AI consent:</strong> the app asks during onboarding on <strong>one</strong> consent screen that explains which data goes to whom, with three separate checkboxes that start unticked: age 18+ (required), AI photo analysis (required) and usage statistics (optional, see section <a href="#nutzungsstatistik">5.4</a>). You tick them one by one or confirm all three with "Accept all". The consent is not part of the Terms and is stored on your device with version and date. If the processing changes materially, we ask again.</p>
 
       <p><strong>Freely given:</strong> AI photo analysis is the service itself, so Skinmetrics cannot be used without this consent; if you do not give it, you cannot complete onboarding, and the app explains why. The consent is not tied to any other processing; usage statistics remain optional.</p>
 
@@ -282,9 +282,9 @@
 
       <p>We want to understand which features are used, where onboarding is abandoned, how subscriptions develop and whether the app runs stably. For this there is our own usage statistics system without a third-party SDK. It is off until you agree.</p>
 
-      <p><strong>How we ask:</strong> on the same onboarding consent screen as the age confirmation and AI consent, as a third, optional checkbox for usage statistics, before the first photo. If you haven't decided yet (for example after an app update), you see the question as a card on the "Today" screen with the equally sized buttons "Allow" and "No thanks" until you answer. Declining restricts no feature.</p>
+      <p><strong>How we ask:</strong> on the same onboarding consent screen as the age confirmation and AI consent, as a third, optional checkbox for usage statistics, before the first photo. If you haven't decided yet (for example after an app update), usage statistics stay off until you switch them on yourself. Declining restricts no feature.</p>
 
-      <p><strong>Change and delete:</strong> in the Me tab under "Privacy": the "Analytics" toggle to switch it on and off, the "Analytics ID" row with the first eight characters of your installation ID (long-press offers to copy the full ID) and "Delete analytics data". Deleting removes the records of this installation stored by us and replaces the ID with a new one; if you are offline, the app does it later. Switching off deletes events not yet sent.</p>
+      <p><strong>Change and delete:</strong> in the Me tab under "Privacy" with the "Analytics" toggle. Switching it off deletes events not yet sent. "Clear All Data" deletes the records stored with us (<a href="#export-loeschen">5.8</a>); if you are offline, the app does it later. Your analytics ID is in your data export (field <code>analyticsDeviceID</code>).</p>
 
       <p><strong>What is collected:</strong></p>
       <ul>
@@ -309,8 +309,8 @@
 
       <h3 id="berechtigungen">5.6 &middot; Permissions and device features</h3>
       <ul>
-        <li><strong>Camera</strong> for scans, check-ins and the product photo. The app checks on the device whether your face is aligned correctly (iOS: Apple's Vision framework; Android: Google ML Kit with a model bundled in the app); no image leaves the device for this. According to Google, ML Kit sends no images, but diagnostic and usage data: device information (manufacturer, model, OS version), package name and app version, a per-installation identifier, performance metrics, API configuration, event types and error codes. The app does not request access to your photo library or gallery.</li>
-        <li><strong>Notifications</strong> for routine and check-in reminders. They are scheduled on the device; there are no push notifications and no push token. Reminders may contain the names of your products (for example for your routine, low supply or expiry date) and, depending on your device settings, may be visible on the lock screen. On Android, the app also uses the permissions for exact alarms and for device restart, so reminders are scheduled again after a restart.</li>
+        <li><strong>Camera</strong> for scans, check-ins and the product photo. The app checks on the device whether your face is aligned correctly (iOS: Apple's Vision framework; Android: Google ML Kit with a model bundled in the app); no image leaves the device for this. According to Google, ML Kit sends no images, but diagnostic and usage data: device information (manufacturer, model, OS version), package name and app version, a per-installation identifier, performance metrics, API configuration, event types and error codes. The app does not request access to your photo library or gallery; for the photos of your skincare products you can pick images through the system picker, and only those reach the app.</li>
+        <li><strong>Notifications</strong> for check-in reminders (morning and evening) and to keep your streak. They are scheduled on the device; there are no push notifications and no push token. They contain no product names and no health information and, depending on your device settings, may be visible on the lock screen. On Android, the app also uses the permissions for exact alarms and for device restart, so reminders are scheduled again after a restart.</li>
         <li><strong>Background refresh</strong> to keep reminders, streaks and widgets up to date and to analyse check-ins saved offline (see <a href="#ki">5.2</a>).</li>
         <li><strong>Not used:</strong> location, microphone, contacts, HealthKit or Health Connect, advertising ID, App Tracking Transparency.</li>
       </ul>
@@ -320,7 +320,7 @@
 
       <h3 id="export-loeschen">5.8 &middot; Export and deletion in the app</h3>
       <ul>
-        <li><strong>Export</strong> (Me tab): free for everyone, as a ZIP file with your data in JSON format, a readable summary and your photos as JPEG. What you do with the file is up to you.</li>
+        <li><strong>Export</strong> (Me tab): free for everyone, as a ZIP file with your data in JSON format, a readable summary and your photos as JPEG; the JSON file also contains this installation's identifiers (analytics ID and the identifier for the relay service). What you do with the file is up to you.</li>
         <li><strong>"Clear All Data"</strong> (Me tab): deletes from the device your profile, photos, health information, history, routine, consents, age confirmation, notifications, widget data and the installation IDs; at the same time, the usage statistics records stored by us are deleted. The usage statistics decision is reset. Only the app language, counters for limiting analyses (without content) and a new Analytics ID with the status "not decided" remain on the device; if you were offline, the old Analytics ID stays stored until the deletion has reached the server.</li>
         <li><strong>Uninstalling</strong> removes all app data from the device. Remember any backups (<a href="#app-lokal">5.1</a>).</li>
       </ul>
@@ -418,10 +418,10 @@
 
       <p>You have the right of access (<span class="lawtag">Art. 15</span>), rectification (<span class="lawtag">Art. 16</span>), erasure (<span class="lawtag">Art. 17</span>), restriction (<span class="lawtag">Art. 18</span>), data portability (<span class="lawtag">Art. 20</span>), to object to processing based on legitimate interests (<span class="lawtag">Art. 21 GDPR</span>) and to withdraw consent with effect for the future (<span class="lawtag">Art. 7(3) GDPR</span>). Write to <a href="mailto:support@skinmetrics.app">support@skinmetrics.app</a>. We reply free of charge and within one month at the latest (<span class="lawtag">Art. 12(3) GDPR</span>).</p>
 
-      <p><strong>It's fastest in the app:</strong> export for access and portability, edit profile for rectification, "Clear All Data" or "Delete analytics data" for erasure, the "AI photo analysis" and "Analytics" toggles for withdrawal (see <a href="#export-loeschen">5.8</a>).</p>
+      <p><strong>It's fastest in the app:</strong> export for access and portability, edit profile for rectification, "Clear All Data" for erasure, the "AI photo analysis" and "Analytics" toggles for withdrawal (see <a href="#export-loeschen">5.8</a>).</p>
 
       <h3 id="art-11">If we cannot identify you (Art. 11 GDPR)</h3>
-      <p>We have no account and no contact details of yours. We only hold pseudonymous entries: the App Attest entry (iOS), short-lived quota counters and, if you agreed, the usage statistics records. We can only match them to you if you give us the corresponding identifier. For usage statistics, that's the full "Analytics ID" from Me → Privacy; with it we provide access or delete. "Clear All Data" disables the App Attest entry on the device, and it is deleted after 180 days without use. We do not collect additional data just to identify you (<span class="lawtag">Art. 11(1) GDPR</span>). For emails you send us, your rights apply in full. If you want to exercise rights against Apple, Google, Cloudflare, OpenRouter or GitHub, we're happy to tell you which data went to whom.</p>
+      <p>We have no account and no contact details of yours. We only hold pseudonymous entries: the App Attest entry (iOS), short-lived quota counters and, if you agreed, the usage statistics records. We can only match them to you if you give us the corresponding identifier. For usage statistics, that's the analytics ID from your data export (field <code>analyticsDeviceID</code>); with it we provide access or delete. "Clear All Data" disables the App Attest entry on the device, and it is deleted after 180 days without use. We do not collect additional data just to identify you (<span class="lawtag">Art. 11(1) GDPR</span>). For emails you send us, your rights apply in full. If you want to exercise rights against Apple, Google, Cloudflare, OpenRouter or GitHub, we're happy to tell you which data went to whom.</p>
 
       <h3>Right to lodge a complaint</h3>
       <p>You can lodge a complaint with a data protection supervisory authority (<span class="lawtag">Art. 77 GDPR</span>), in particular in the member state where you live or work. In Austria, that is the Datenschutzbehörde (Data Protection Authority), Barichgasse 40–42, 1030 Vienna, phone +43 1 52 152-0, <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>, <a href="https://www.dsb.gv.at" rel="noopener">www.dsb.gv.at</a>. You may also go to court (<span class="lawtag">Art. 79 GDPR</span>).</p>
@@ -452,7 +452,7 @@
         <tbody>
           <tr><td>Health / Health info</td><td>allergies, skin concerns in the AI request</td><td>App functionality</td></tr>
           <tr><td>Photos or Videos / Photos</td><td>photos for AI analysis</td><td>App functionality</td></tr>
-          <tr><td>Other User Content; Other Data Types / Other info</td><td>routine and product names, history summary, age range, skin type, goals, season</td><td>App functionality</td></tr>
+          <tr><td>Other User Content; Other Data Types / Other info</td><td>routine and product names, history summary, skin type, season</td><td>App functionality</td></tr>
           <tr><td>Device ID / Device or other IDs</td><td>App Attest identifier or relay installation ID; usage statistics installation ID (only with consent)</td><td>App functionality; Analytics</td></tr>
           <tr><td>Product Interaction / App interactions</td><td>screen views, taps, onboarding steps, sessions (only with consent)</td><td>Analytics</td></tr>
           <tr><td>Purchase History / Purchase history</td><td>only product ID and subscription events (only with consent)</td><td>Analytics</td></tr>
