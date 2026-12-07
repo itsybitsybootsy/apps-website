@@ -106,7 +106,7 @@
     "Waar worden mijn foto’s bewaard?",
     "Je bewaarde fotogeschiedenis blijft op je iPhone. Een iPhone-back-up kan deze appgegevens ook bevatten. Voor de AI-analyse gaat een kleinere kopie van de foto via onze relayservice naar AI-modellen.",
     "Welke gegevens gaan naar de AI?",
-    "Samen met de foto worden relevante profielgegevens voor de AI-analyse verstuurd. Dat zijn huidtype, huiddoelen en zorgen, leeftijdscategorie en routineproducten, plus allergieën en zwangerschap of borstvoeding, maar alleen als je die hebt ingevuld. Antwoorden over chronische huidaandoeningen worden niet verstuurd.",
+    "Samen met de foto worden relevante profielgegevens voor de AI-analyse verstuurd. Dat zijn huidtype, huiddoelen en zorgen, leeftijdscategorie en routineproducten, plus allergieën, maar alleen als je die hebt ingevuld. Antwoorden over chronische huidaandoeningen worden niet verstuurd.",
     "Meer over privacy.",
     "Worden mijn gegevens tussen apparaten gesynchroniseerd?",
     "Er is op dit moment geen synchronisatie via iCloud of CloudKit. Een iPhone-back-up is iets anders: die kan een back-up maken van je lokaal bewaarde appgegevens.",
