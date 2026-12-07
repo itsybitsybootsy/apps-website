@@ -188,11 +188,11 @@
         <li><strong>Settings and consents:</strong> age confirmation, AI consent (with version and date), usage statistics decision, reminders, language.</li>
       </ul>
 
-      <p>The iOS app stores your personal improvement estimate (a range of weeks calculated on your device from your onboarding scan and answers) and the optional notes you add after an unusually large change (for example little sleep, stress or menstrual cycle) only on your device; they are included in your data export, deleted with 'Clear All Data', and never sent to us or to the AI.</p>
+      <p>The app stores your personal improvement estimate (a range of weeks calculated on your device from your onboarding scan and answers) and the optional notes you add after an unusually large change (for example little sleep, stress or menstrual cycle) only on your device; they are included in your data export, deleted with 'Clear All Data', and never sent to us or to the AI.</p>
 
       <p>Information about allergies, pregnancy, cycle, conditions and skin cancer history is health data and therefore a special category of personal data under <span class="lawtag">Art. 9(1) GDPR</span>; the same may apply to photos of your skin. We process it only with your explicit consent (<a href="#rechtsgrundlagen">section 5.3</a>).</p>
 
-      <p>The app does not determine your location and does not infer gender or age from your photos. For the season, the app uses the date and the region you selected (such as EU, USA, Australia, New Zealand); if you haven't chosen one, the iOS app uses your device's region setting and the Android app assumes the northern hemisphere. Only the season is sent to the AI.</p>
+      <p>The app does not determine your location and does not infer gender or age from your photos. For the season, the app uses the date and the region you selected (such as EU, USA, Australia, New Zealand); if you haven't chosen one, your device's region setting. Only the season is sent to the AI.</p>
 
       <table>
         <thead>
@@ -202,7 +202,7 @@
           <tr><td>Storage</td><td>local app database (SwiftData) in the app container; large photos as files alongside</td><td>local app database (Room) and photo files in internal app storage</td></tr>
           <tr><td>Protection on the device</td><td>app sandbox; data protection class "protected until first user authentication": after a restart, encrypted and unreadable until you unlock the device once</td><td>app sandbox; Android file-based encryption: after a restart, unreadable until you unlock the device once</td></tr>
           <tr><td>Sync</td><td colspan="2">none; no iCloud/CloudKit, no Google sync, no server of ours</td></tr>
-          <tr><td>Backup</td><td>Depending on your settings, app data is part of your iCloud or computer backup, including your answers from an unfinished onboarding. The usage statistics queue and photos from an unfinished onboarding are excluded.</td><td>Depending on your settings, the database and photos are part of Google backup and transfer to a new device. Consents, age confirmation, the installation IDs and the usage statistics data are excluded; after a restore, the app asks again.</td></tr>
+          <tr><td>Backup</td><td>Depending on your settings, app data is part of your iCloud or computer backup, including your answers from an unfinished onboarding. The usage statistics queue and photos from an unfinished onboarding are excluded.</td><td>Depending on your settings, the database and photos are part of Google backup and transfer to a new device. Consents, age confirmation, the installation IDs, the usage statistics data and the saved progress of an unfinished onboarding, including its photos, are excluded; after a restore, the app asks again.</td></tr>
           <tr><td>Widgets</td><td>A snapshot for the widgets is kept in storage shared by the app and the widget.</td><td>The widgets read directly from the app database each time they refresh; there is no separate copy.</td></tr>
           <tr><td>Widget content</td><td colspan="2">skin score and sub-scores, trend, streak, routine progress, names of your routine products; no photos, no free text, no health information. Depending on the device, widgets may be visible on the home or lock screen.</td></tr>
         </tbody>
@@ -225,7 +225,7 @@
           <tr><th>Feature</th><th>Model</th><th>What is sent</th></tr>
         </thead>
         <tbody>
-          <tr><td>First scan during onboarding</td><td>iOS: Meta Llama 4 Maverick; Android: Google Gemma 4</td><td>iOS: one photo; Android: three photos (three angles); no profile information on either</td></tr>
+          <tr><td>First scan during onboarding</td><td>Meta Llama 4 Maverick</td><td>the front photo, no profile information</td></tr>
           <tr><td>Check-in and scan (skin assessment, skin score)</td><td>Google Gemma 4</td><td>the current photos (three angles) and, for comparison, the front photo of your previous check-in, on Android with its skin score and sub-scores; for a single-photo check-in instead the AI summary and skin score of your previous check-in; profile information as below</td></tr>
           <tr><td>Counting visible blemishes</td><td>Meta Llama 4 Maverick</td><td>the current photos</td></tr>
           <tr><td>Photo of your skincare products</td><td>Alibaba Qwen3-VL</td><td>the product photo and a short summary of the scan results</td></tr>
@@ -270,7 +270,7 @@
         </tbody>
       </table>
 
-      <p><strong>How we obtain AI consent:</strong> on iOS, the app asks during onboarding on <strong>one</strong> consent screen that explains which data goes to whom, with three separate checkboxes: age 18+ (required), AI photo analysis (required) and usage statistics (optional, see section <a href="#nutzungsstatistik">5.4</a>); you tick each box yourself. On Android, you confirm before the first photo that you are at least 18 years old, and the app asks for AI consent on a separate consent screen on which you tap "I explicitly consent". The consent is not part of the Terms and is stored on your device with version and date. If the processing changes materially, we ask again.</p>
+      <p><strong>How we obtain AI consent:</strong> the app asks during onboarding on <strong>one</strong> consent screen that explains which data goes to whom, with three separate checkboxes: age 18+ (required), AI photo analysis (required) and usage statistics (optional, see section <a href="#nutzungsstatistik">5.4</a>); you tick each box yourself. The consent is not part of the Terms and is stored on your device with version and date. If the processing changes materially, we ask again.</p>
 
       <p><strong>Freely given:</strong> AI photo analysis is the service itself, so Skinmetrics cannot be used without this consent; if you do not give it, you cannot complete onboarding, and the app explains why. The consent is not tied to any other processing; usage statistics remain optional.</p>
 
@@ -280,7 +280,7 @@
 
       <p>We want to understand which features are used, where onboarding is abandoned, how subscriptions develop and whether the app runs stably. For this there is our own usage statistics system without a third-party SDK. It is off until you agree.</p>
 
-      <p><strong>How we ask:</strong> on iOS, on the same onboarding consent screen as the age confirmation and AI consent, as a third, optional checkbox for usage statistics, before the first photo; declining restricts no feature, and you can change it later in Me > Privacy. On Android, during onboarding after the age confirmation and before the first photo, on a separate screen "Help improve Skinmetrics" with the equally sized buttons "Allow" and "No thanks". If you haven't decided yet, you see the same question as a card on the "Today" screen until you answer. Declining restricts no feature.</p>
+      <p><strong>How we ask:</strong> on the same onboarding consent screen as the age confirmation and AI consent, as a third, optional checkbox for usage statistics, before the first photo. If you haven't decided yet (for example after an app update), you see the question as a card on the "Today" screen with the equally sized buttons "Allow" and "No thanks" until you answer. Declining restricts no feature.</p>
 
       <p><strong>Change and delete:</strong> in the Me tab under "Privacy": the "Analytics" toggle to switch it on and off, the "Analytics ID" row with the first eight characters of your installation ID (long-press offers to copy the full ID) and "Delete analytics data". Deleting removes the records of this installation stored by us and replaces the ID with a new one; if you are offline, the app does it later. Switching off deletes events not yet sent.</p>
 
