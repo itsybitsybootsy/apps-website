@@ -106,7 +106,7 @@
     "Hvor gemmes mine billeder?",
     "Din gemte billedhistorik bliver på din iPhone. En iPhone-sikkerhedskopi kan også indeholde disse appdata. Til AI-analysen sendes en mindre kopi af billedet gennem vores relay-tjeneste til AI-modeller.",
     "Hvilke data sendes til AI'en?",
-    "Sammen med billedet sendes relevante profiloplysninger til AI-analysen. Det omfatter hudtype, hudmål og bekymringer, aldersgruppe og rutineprodukter samt allergier og graviditet eller amning, men kun hvis du har oplyst dem. Svar om kroniske hudsygdomme sendes ikke.",
+    "Sammen med billedet sendes relevante profiloplysninger til AI-analysen. Det omfatter hudtype, hudmål og bekymringer, aldersgruppe og rutineprodukter samt allergier, men kun hvis du har oplyst dem. Svar om kroniske hudsygdomme sendes ikke.",
     "Mere om privatliv.",
     "Synkroniseres mine data på tværs af enheder?",
     "Der er i øjeblikket ingen iCloud- eller CloudKit-synkronisering. En iPhone-sikkerhedskopi er noget andet: den kan sikkerhedskopiere appens lokale data.",
