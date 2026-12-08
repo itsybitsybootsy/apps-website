@@ -19,9 +19,12 @@ Output: /ratgeber/<slug>/index.html (de) and /en/guides/<slug>/index.html (en), 
 page per language. build_seo.py picks every generated page up for the sitemap.
 """
 from pathlib import Path
+import datetime
+import hashlib
 import html
 import json
 import re
+import subprocess
 import skin_check
 import routine_checklist
 
@@ -32,10 +35,43 @@ OG_IMAGE = SITE + '/assets/img/og.jpg'
 CSS = '/assets/css/legal.css?v=4'
 GUIDE_CSS = '/assets/css/guides.css?v=3'
 
+# Launch switch, shared with build_seo.py. Flip both when the App Store listing is live:
+#   STORE_URL = 'https://apps.apple.com/app/id<digits>'  and  LAUNCHED = True
+# That switches on the App Store badge in the guide CTA (with a per-page ct token), the
+# tool-page app line, the apple-itunes-app meta and the MobileApplication downloadUrl.
+# APP_FREE may only be set once the listing's price is confirmed (adds offers.price 0).
+# Never add aggregateRating.
+STORE_URL = None
+LAUNCHED = False
+APP_FREE = False
+
+# Thin pages kept online but out of the index: no sitemap entry, no hreflang, no internal links.
+NOINDEX_PATHS = {'/da/digital-hudanalyse/', '/pl/analiza-skory-online/'}
+
+TITLE_SUFFIX = ' | Skinmetrics'
+TITLE_MAX = 60
+STATE_FILE = ROOT / 'scripts' / 'guide-state.json'
+
+
+def store_link(token):
+    """App Store URL with a campaign token so App Store Connect can split installs by placement."""
+    return STORE_URL + ('&' if '?' in STORE_URL else '?') + 'ct=' + token
+
+
+def app_id():
+    m = re.search(r'/id(\d+)', STORE_URL or '')
+    return m.group(1) if LAUNCHED and m else None
+
+
+def check_title(title, where):
+    if len(title) > TITLE_MAX:
+        raise SystemExit(f'{where}: title is {len(title)} characters (max {TITLE_MAX}): {title}')
+    return title
+
 LANG = {
     'de': {
         'name': 'Deutsch', 'og': 'de_DE', 'breadcrumb': 'Brotkrumennavigation',
-        'base': '/ratgeber/', 'hub_title': 'Ratgeber: Hautanalyse, Hauttyp und Pflegeroutine | Skinmetrics',
+        'base': '/ratgeber/', 'hub_title': 'Ratgeber Hautpflege und Hautanalyse | Skinmetrics',
         'hub_h1': 'Ratgeber',
         'hub_desc': 'Hauttyp bestimmen, Pflegeroutine in der richtigen Reihenfolge, Fortschritt mit Fotos '
                     'dokumentieren: kurze Anleitungen vom Team hinter Skinmetrics.',
@@ -48,6 +84,7 @@ LANG = {
         'cta_h': 'Skinmetrics', 'cta_p': 'Ein Foto, ein Hautscore mit fünf Werten und deine Routine für '
                  'morgens und abends. So siehst du, was deine Pflege bringt. Bald im App Store.',
         'cta_a': 'App ansehen', 'cta_href': '/',
+        'soon': 'Bald im App Store.', 'cta_get': 'Im App Store laden',
         'legal': [('Datenschutz', '/legal/datenschutz.html'), ('Nutzungsbedingungen', '/legal/agb.html'),
                   ('Impressum', '/legal/impressum.html')],
         'legal_h': 'Rechtliches', 'contact_h': 'Kontakt', 'mail': 'Mail an uns',
@@ -57,7 +94,7 @@ LANG = {
     },
     'en': {
         'name': 'English', 'og': 'en_US', 'breadcrumb': 'Breadcrumb',
-        'base': '/en/guides/', 'hub_title': 'Guides: skin analysis, skin type and skincare routine | Skinmetrics',
+        'base': '/en/guides/', 'hub_title': 'Skincare and Skin Analysis Guides | Skinmetrics',
         'hub_h1': 'Guides',
         'hub_desc': 'Find your skin type, put your skincare routine in the right order and track progress '
                     'with photos: short guides from the team behind Skinmetrics.',
@@ -70,6 +107,7 @@ LANG = {
         'cta_h': 'Skinmetrics', 'cta_p': 'One photo, a skin score with five values and your morning and '
                  'evening routine, so you can see what your skincare is doing. Coming soon to the App Store.',
         'cta_a': 'See the app', 'cta_href': '/en/',
+        'soon': 'Coming soon to the App Store.', 'cta_get': 'Download on the App Store',
         'legal': [('Privacy', '/legal/privacy-en.html'), ('Terms', '/legal/terms-en.html'),
                   ('Imprint', '/legal/impressum.html')],
         'legal_h': 'Legal', 'contact_h': 'Contact', 'mail': 'Email us',
@@ -87,6 +125,7 @@ LANG = {
         'cta_h': 'Skinmetrics', 'cta_p': 'En iPhone-app för att dokumentera hudens utseende med foton, '
                  'följa dina hudpoäng och hålla ordning på din hudvårdsrutin. Kommer snart till App Store.',
         'cta_a': 'Läs om appen',
+        'soon': 'Kommer snart till App Store.', 'cta_get': 'Hämta i App Store',
         'legal': [('Integritetspolicy (engelska)', '/legal/privacy-en.html'), ('Villkor (engelska)', '/legal/terms-en.html'),
                   ('Företagsuppgifter (tyska)', '/legal/impressum.html')],
         'legal_h': 'Juridiskt', 'contact_h': 'Kontakt', 'mail': 'Mejla oss',
@@ -104,6 +143,7 @@ LANG = {
         'cta_h': 'Skinmetrics', 'cta_p': 'Aplikacja na iPhone’a do śledzenia wyglądu skóry na zdjęciach, '
                  'porównywania wyników i organizowania pielęgnacji. Wkrótce w App Store.',
         'cta_a': 'Zobacz aplikację',
+        'soon': 'Wkrótce w App Store.', 'cta_get': 'Pobierz w App Store',
         'legal': [('Prywatność (po angielsku)', '/legal/privacy-en.html'), ('Regulamin (po angielsku)', '/legal/terms-en.html'),
                   ('Dane firmy (po niemiecku)', '/legal/impressum.html')],
         'legal_h': 'Informacje prawne', 'contact_h': 'Kontakt', 'mail': 'Napisz do nas',
@@ -120,6 +160,7 @@ LANG = {
         'disclaimer': 'Guiden giver generel information. Kontakt din læge, hvis hudgenerne fortsætter, forværres eller bekymrer dig.',
         'cta_h': 'Skinmetrics', 'cta_p': 'En iPhone-app til at følge hudens udseende over tid og holde styr på din hudplejerutine. Kommer snart i App Store.',
         'cta_a': 'Læs om appen',
+        'soon': 'Kommer snart i App Store.', 'cta_get': 'Hent i App Store',
         'legal': [('Privatlivspolitik (engelsk)', '/legal/privacy-en.html'), ('Brugsvilkår (engelsk)', '/legal/terms-en.html'),
                   ('Virksomhedsoplysninger (tysk)', '/legal/impressum.html')],
         'legal_h': 'Juridisk', 'contact_h': 'Kontakt', 'mail': 'Skriv til os',
@@ -132,6 +173,9 @@ LANG = {
 PHOTO_COMPARE = {
     'de': {
         'path': '/ratgeber/hautfotos-vergleichen/',
+        'about': 'Wähle ein früheres und ein neueres Foto. Das Werkzeug zeigt beide nebeneinander. Mit der Überlagerung legst du das neuere Foto halbtransparent über das frühere und siehst, ob Kopfhaltung und Ausschnitt passen. Die Dateien werden nur im Browser gelesen und nicht hochgeladen.',
+        'app_soon': 'Skinmetrics für das iPhone kommt in den App Store.',
+        'app_live': 'Skinmetrics für das iPhone gibt es im App Store.',
         'title': 'Hautfotos vergleichen – Vorher und Nachher',
         'description': 'Vergleiche zwei Hautfotos nebeneinander oder übereinander. Richte das neuere Foto aus und speichere den Vergleich als PNG. Die Bilder bleiben auf deinem Gerät.',
         'labels': ('Früheres Foto', 'Neueres Foto'),
@@ -156,6 +200,9 @@ PHOTO_COMPARE = {
     },
     'en': {
         'path': '/en/guides/compare-skin-photos/',
+        'about': 'Choose an earlier and a later photo and the tool shows them side by side. The overlay lays the later photo over the earlier one at lower opacity, so you can check whether head position and framing match. The files are read in your browser and are not uploaded.',
+        'app_soon': 'Skinmetrics for iPhone is coming to the App Store.',
+        'app_live': 'Skinmetrics for iPhone is on the App Store.',
         'title': 'Compare Skin Progress Photos Side by Side',
         'description': 'Compare two skin progress photos side by side or overlay them. Align the later photo and save the comparison as a PNG. Photos stay on your device.',
         'labels': ('Earlier photo', 'Later photo'),
@@ -180,6 +227,9 @@ PHOTO_COMPARE = {
     },
     'sv': {
         'path': '/sv/jamfor-hudfoton/',
+        'about': 'Välj ett tidigare och ett nyare foto, så visar verktyget dem sida vid sida. Med överlagringen läggs det nyare fotot över det tidigare med lägre opacitet, så att du ser om huvudets läge och bildutsnittet stämmer. Filerna läses i webbläsaren och laddas inte upp.',
+        'app_soon': 'Skinmetrics för iPhone kommer till App Store.',
+        'app_live': 'Skinmetrics för iPhone finns i App Store.',
         'title': 'Jämför hudfoton före och efter',
         'description': 'Jämför två hudfoton sida vid sida eller ovanpå varandra. Passa in det nyare fotot och spara jämförelsen som PNG. Bilderna stannar på din enhet.',
         'labels': ('Tidigare foto', 'Nyare foto'),
@@ -204,6 +254,9 @@ PHOTO_COMPARE = {
     },
     'pl': {
         'path': '/pl/porownaj-zdjecia-skory/',
+        'about': 'Wybierz wcześniejsze i nowsze zdjęcie, a narzędzie pokaże je obok siebie. Nakładka kładzie nowsze zdjęcie na wcześniejsze z mniejszym kryciem, więc widać, czy ustawienie głowy i kadr się zgadzają. Pliki są odczytywane w przeglądarce i nie są wysyłane.',
+        'app_soon': 'Skinmetrics na iPhone’a pojawi się w App Store.',
+        'app_live': 'Skinmetrics na iPhone’a jest dostępne w App Store.',
         'title': 'Porównaj zdjęcia skóry przed i po',
         'description': 'Porównaj zdjęcia skóry obok siebie lub nałóż je na siebie. Dopasuj nowsze zdjęcie i zapisz porównanie jako PNG. Zdjęcia zostają na Twoim urządzeniu.',
         'labels': ('Wcześniejsze zdjęcie', 'Nowsze zdjęcie'),
@@ -229,7 +282,62 @@ PHOTO_COMPARE = {
 }
 
 
-def parse(path):
+def _digest(*parts):
+    h = hashlib.sha256()
+    for part in parts:
+        h.update(part.encode())
+        h.update(b'\0')
+    return h.hexdigest()[:16]
+
+
+def fragment_hash(text):
+    """Hash of header (without its manual 'updated' date) and body, plus the launch switch."""
+    m = re.match(r'\s*<!--(.*?)-->\s*', text, re.S)
+    meta = json.loads(m.group(1))
+    meta.pop('updated', None)
+    return _digest(json.dumps(meta, sort_keys=True, ensure_ascii=False), text[m.end():].strip(),
+                   f'{LAUNCHED}|{STORE_URL}')
+
+
+def load_state():
+    try:
+        return json.loads(STATE_FILE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def committed_hash(path):
+    """Fragment hash at HEAD, used to seed a missing state entry."""
+    try:
+        out = subprocess.run(['git', 'show', 'HEAD:' + str(path.relative_to(ROOT))], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout
+        return fragment_hash(out)
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return None
+
+
+def modified_date(state, new_state, key, path, digest, floor, baseline=None):
+    """dateModified of a page: it moves only when the page's own source hash changes."""
+    today = datetime.date.today().isoformat()
+    rec = state.get(key)
+    if rec is None:
+        modified = floor if floor and baseline == digest else today
+    elif rec['hash'] != digest:
+        modified = today
+    else:
+        modified = rec['modified']
+    if floor and floor > modified:
+        modified = floor
+    new_state[key] = {'hash': digest, 'modified': modified, 'path': path}
+    return modified
+
+
+def page_dates():
+    """{'<dir>/index.html': 'YYYY-MM-DD'} for every generated guide page, from guide-state.json."""
+    return {rec['path'].strip('/') + '/index.html': rec['modified'] for rec in load_state().values()}
+
+
+def parse(path, state=None, new_state=None):
     text = path.read_text()
     m = re.match(r'\s*<!--(.*?)-->\s*', text, re.S)
     if not m:
@@ -243,6 +351,14 @@ def parse(path):
     meta['lang'] = path.parent.name
     meta['slug'] = path.stem
     meta['path'] = LANG[meta['lang']]['base'] + meta['slug'] + '/'
+    meta['noindex'] = meta['path'] in NOINDEX_PATHS
+    if not meta['title'].endswith(TITLE_SUFFIX) and len(meta['title'] + TITLE_SUFFIX) <= TITLE_MAX:
+        meta['title'] += TITLE_SUFFIX
+    check_title(meta['title'], str(path))
+    if state is not None:
+        meta['updated'] = modified_date(
+            state, new_state, str(path.relative_to(ROOT)), meta['path'], fragment_hash(text),
+            meta['updated'], committed_hash(path))
     return meta
 
 
@@ -263,15 +379,19 @@ def ld_json(data):
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-def head(lang, title, description, path, alternates, ld, *, photo_tool=False, with_skin_check=False, with_routine=False):
+def head(lang, title, description, path, alternates, ld, *, photo_tool=False, with_skin_check=False, with_routine=False,
+         noindex=False):
     lines = [
         '<!DOCTYPE html>', f'<html lang="{lang}">', '<head>', '<meta charset="UTF-8" />',
         '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
         f'<title>{esc(title)}</title>',
         f'<meta name="description" content="{esc(description)}" />',
-        '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />',
+        '<meta name="robots" content="noindex,follow" />' if noindex
+        else '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />',
         f'<link rel="canonical" href="{SITE}{path}" />',
     ]
+    if app_id():
+        lines.append(f'<meta name="apple-itunes-app" content="app-id={app_id()}" />')
     if photo_tool:
         lines.append('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
                      'script-src \'self\'; style-src \'self\'; img-src \'self\' blob:; '
@@ -396,13 +516,23 @@ def article_contents(body, label):
     return f'<details class="guide-contents"><summary>{esc(label)}</summary><ul>{links}</ul></details>'
 
 
+def cta_markup(lang, t, slug):
+    if LAUNCHED and STORE_URL:
+        p = t['cta_p'].removesuffix(' ' + t['soon'])
+        badge = f'/assets/img/badges/app-store-{lang}.svg'
+        return (f'<h2>{t["cta_h"]}</h2><p>{p}</p><a href="{esc(store_link("guide-" + slug))}">'
+                f'<img src="{badge}" height="44" alt="{esc(t["cta_get"])}"></a>')
+    return (f'<h2>{t["cta_h"]}</h2><p>{t["cta_p"]}</p>'
+            f'<a class="guide-cta-btn" href="{t["cta_href"]}">{t["cta_a"]}</a>')
+
+
 def article_page(a, siblings, pairs):
     lang, t = a['lang'], LANG[a['lang']]
     with_skin_check = a['pair'] == 'skin-type' and lang in skin_check.COPY
     with_routine = a['pair'] == 'routine-order' and lang in routine_checklist.COPY
     check_markup = skin_check.markup(lang) + '\n' if with_skin_check else ''
     routine_markup = routine_checklist.markup(lang) + '\n' if with_routine else ''
-    alternates = [(x['lang'], x['path']) for x in pairs.get(a['pair'], [])]
+    alternates = [] if a['noindex'] else [(x['lang'], x['path']) for x in pairs.get(a['pair'], [])]
     preferred = 'de' if lang == 'en' else 'en'
     alternatives = [alt for alt in alternates if alt[0] != lang]
     other = next((alt for alt in alternatives if alt[0] == preferred), alternatives[0] if alternatives else None)
@@ -418,7 +548,7 @@ def article_page(a, siblings, pairs):
          'author': {'@type': 'Organization', 'name': 'Skinmetrics', 'url': SITE + '/'},
          'publisher': {'@id': SITE + '/#org'}, 'about': {'@id': SITE + '/#app'}},
         breadcrumb_ld(lang, crumbs)]}
-    related = [s for s in siblings if s['slug'] != a['slug']][:3]
+    related = [s for s in siblings if s['slug'] != a['slug'] and not s['noindex']][:3]
     related_html = ''.join(
         f'<a class="card" href="{s["path"]}"><h3>{esc(s["h1"])}</h3><p>{esc(s["lede"])}</p>'
         f'<p><span class="link">{t["read"]}</span></p></a>' for s in related)
@@ -435,7 +565,7 @@ def article_page(a, siblings, pairs):
             for s in a['sources']) + '</ul>')
     return '\n'.join([
         head(lang, a['title'], a['description'], a['path'], alternates, ld,
-             with_skin_check=with_skin_check, with_routine=with_routine),
+             with_skin_check=with_skin_check, with_routine=with_routine, noindex=a['noindex']),
         header(lang, other),
         f'''<main id="main">
   <article>
@@ -453,7 +583,7 @@ def article_page(a, siblings, pairs):
 {a["body"]}
       <aside class="guide-cta">
         <img src="/assets/img/app-icon.png" width="56" height="56" alt="">
-        <div><h2>{t["cta_h"]}</h2><p>{t["cta_p"]}</p><a class="guide-cta-btn" href="{t["cta_href"]}">{t["cta_a"]}</a></div>
+        <div>{cta_markup(lang, t, a['slug'])}</div>
       </aside>
       {sources}
       <p class="guide-disclaimer">{t["disclaimer"]}</p>
@@ -466,6 +596,7 @@ def article_page(a, siblings, pairs):
 
 
 def hub_page(lang, articles, has_other):
+    check_title(LANG[lang]['hub_title'], f'hub {lang}')
     t = LANG[lang]
     other_lang = 'en' if lang == 'de' else 'de'
     alternates = [(lang, t['base'])] + ([(other_lang, LANG[other_lang]['base'])] if has_other else [])
@@ -502,6 +633,14 @@ def hub_page(lang, articles, has_other):
         footer(lang)])
 
 
+def tool_app_line(lang, t, tool):
+    if LAUNCHED and STORE_URL:
+        href, text, label = store_link('guide-' + tool['path'].strip('/').split('/')[-1]), tool['app_live'], t['cta_get']
+    else:
+        href, text, label = t['cta_href'], tool['app_soon'], t['cta_a']
+    return f'<p>{esc(text)} <a href="{esc(href)}">{esc(label)}</a></p>'
+
+
 def photo_compare_page(lang):
     t, tool = LANG[lang], PHOTO_COMPARE[lang]
     path = tool['path']
@@ -523,7 +662,8 @@ def photo_compare_page(lang):
           <p class="compare-error" role="status"></p>
         </div>''' for i, label in enumerate(tool['labels'], 1))
     return '\n'.join([
-        head(lang, tool['title'] + ' | Skinmetrics', tool['description'], path, alternates, ld, photo_tool=True),
+        head(lang, check_title(tool['title'] + TITLE_SUFFIX, f'tool {lang}'), tool['description'], path,
+             alternates, ld, photo_tool=True),
         header(lang, (other_lang, PHOTO_COMPARE[other_lang]['path'])),
         f'''<main id="main">
   <section class="legal-hero">
@@ -565,7 +705,9 @@ def photo_compare_page(lang):
       </form>
       <h2>{esc(tool["tip_title"])}</h2>
       <p>{esc(tool["tip"])}</p>
+      <p>{esc(tool["about"])}</p>
       <p><a href="{tool["article"]}">{esc(tool["read"])}</a></p>
+      {tool_app_line(lang, t, tool)}
     </div>
   </section>
 </main>''',
@@ -573,16 +715,23 @@ def photo_compare_page(lang):
 
 
 def main():
-    articles = [parse(p) for p in sorted(SRC.glob('*/*.html'))]
+    state, new_state = load_state(), {}
+    articles = [parse(p, state, new_state) for p in sorted(SRC.glob('*/*.html'))]
     order = json.loads((SRC / 'order.json').read_text()) if (SRC / 'order.json').exists() else []
     rank = {pair: i for i, pair in enumerate(order)}
     articles.sort(key=lambda a: (rank.get(a['pair'], 99), a['slug']))
     pairs = {}
     for a in articles:
-        pairs.setdefault(a['pair'], []).append(a)
+        if not a['noindex']:  # noindex pages stay out of every hreflang cluster
+            pairs.setdefault(a['pair'], []).append(a)
     by_lang = {}
     for a in articles:
         by_lang.setdefault(a['lang'], []).append(a)
+    for lang, tool in PHOTO_COMPARE.items():
+        t = LANG[lang]
+        modified_date(state, new_state, 'tool:' + lang, tool['path'], _digest(
+            json.dumps(tool, sort_keys=True, ensure_ascii=False), t['cta_a'], t['cta_href'], t['cta_get'],
+            f'{LAUNCHED}|{STORE_URL}'), None)
     for lang, items in by_lang.items():
         for a in items:
             out = ROOT / a['path'].strip('/') / 'index.html'
@@ -593,11 +742,17 @@ def main():
         hub = ROOT / LANG[lang]['base'].strip('/') / 'index.html'
         hub.parent.mkdir(parents=True, exist_ok=True)
         other_lang = 'en' if lang == 'de' else 'de'
-        hub.write_text(hub_page(lang, items, other_lang in by_lang))
+        listed = [a for a in items if not a['noindex']]
+        modified_date(state, new_state, 'hub:' + lang, LANG[lang]['base'], _digest(
+            LANG[lang]['hub_title'], LANG[lang]['hub_desc'], LANG[lang]['hub_lede'], LANG[lang]['hub_h1'],
+            *(a['path'] for a in listed)), max([a['updated'] for a in listed] + (
+                [new_state['tool:' + lang]['modified']] if 'tool:' + lang in new_state else [])))
+        hub.write_text(hub_page(lang, listed, other_lang in by_lang))
     for lang, tool in PHOTO_COMPARE.items():
         photo_tool = ROOT / tool['path'].strip('/') / 'index.html'
         photo_tool.parent.mkdir(parents=True, exist_ok=True)
         photo_tool.write_text(photo_compare_page(lang))
+    STATE_FILE.write_text(json.dumps(new_state, indent=1, sort_keys=True) + '\n')
     print(f'{len(articles)} articles across {len(by_lang)} languages and {len(PHOTO_COMPARE)} photo comparison tools')
 
 

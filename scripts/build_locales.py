@@ -2,7 +2,7 @@
 """Bundle the authored catalogues; the published site needs no build or server API."""
 from pathlib import Path
 import json
-from build_guides import LANG as GUIDE_LOCALES, PHOTO_COMPARE, SRC as GUIDE_SOURCE, parse
+from build_guides import LANG as GUIDE_LOCALES, NOINDEX_PATHS, PHOTO_COMPARE, SRC as GUIDE_SOURCE, parse
 from routine_checklist import COPY as ROUTINE_COPY
 from skin_check import COPY as SKIN_CHECK_COPY
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,7 +38,7 @@ for fragment in GUIDE_SOURCE.glob('*/*.html'):
   skin_checks[code] = {'href': article['path'], 'label': SKIN_CHECK_COPY[code]['title']}
  if article['pair'] == 'routine-order' and code in ROUTINE_COPY:
   routine_guides[code] = {'href': article['path'] + '#weekly-routine', 'label': ROUTINE_COPY[code]['title']}
- if article['pair'] == 'ai-skin-analysis' and code in analysis_labels:
+ if article['pair'] == 'ai-skin-analysis' and code in analysis_labels and article['path'] not in NOINDEX_PATHS:
   analysis_guides[code] = {'href': article['path'], 'label': analysis_labels[code]}
 for code,name,apple,play in registry:
  path=SOURCE / (code+'.json')

@@ -8,7 +8,7 @@
 //  - visit: a view with seq = 1 (entry view of a tab session).
 //  - bounce: a (day, vid) pair with exactly one view and visible time < 10 s;
 //    bounce rate = bounced pairs / all (day, vid) pairs.
-//  - conversion = a mailto click (column `contact`). Rate in tables: converting views / views. KPI: visitors with
+//  - conversion = a mailto or App Store click (column `contact`). Rate in tables: converting views / views. KPI: visitors with
 //    contact=1 / visitors.
 //  - homepage = `/` and the language landing pages (`/en/`, `/fr/` ...), column is_home.
 //
@@ -246,7 +246,7 @@ function render(agg: Agg, days: number, since: string, path: string | null): str
     ${tile("Visits", fInt(k.visits), "views with seq = 1")}
     ${tile("Visible time", fSec(k.avgVisibleMs), `median ${fSec(k.medianVisibleMs)}`)}
     ${tile("Bounce", fPct(k.bouncePct), "1 view / visitor-day, < 10 s visible")}
-    ${tile("Conversions", fInt(k.contacts), "mailto click")}
+    ${tile("Conversions", fInt(k.contacts), "mailto or App Store click")}
     ${tile("Conversion rate", fPct(k.conversionPctPerVisitor, 2), `${fInt(k.contactVisitors)} of ${fInt(k.visitors)} visitors`)}
     ${tile("Time to conversion", fSec(k.medianTimeToContactMs), "median")}
     ${tile("404 hits", fInt(k.notFoundHits))}
@@ -319,7 +319,7 @@ function render(agg: Agg, days: number, since: string, path: string | null): str
 ${section("kpis", "Overview", kpiHtml)}
 ${section("daily", "Daily trend", daily)}
 ${section("pages", "Pages", pages)}
-${section("acq", "Acquisition: what source converts", acquisition, "Conv. = share of views with a mailto click.")}
+${section("acq", "Acquisition: what source converts", acquisition, "Conv. = share of views with a mailto or App Store click.")}
 ${section("geo", "Geography", geography)}
 ${section("tech", "Tech", tech)}
 ${section("time", "Time", time)}

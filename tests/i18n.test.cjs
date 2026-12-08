@@ -92,13 +92,13 @@ function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/
   t.api.select('pl', true);
   assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.pl, guidePaths.pl]);
   assert.equal(t.toolsSection.hidden,false);
-  assert.equal(t.analysisLink.href,'/pl/analiza-skory-online/');
+  assert.equal(t.analysisSection.hidden,true);
   assert.equal(t.toolHeading.textContent,'Bezpłatne narzędzia do pielęgnacji');
   assert(t.toolLinks.every(link=>link.href.startsWith('/pl/')));
   t.api.select('da', true);
   assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.da, guidePaths.da]);
   assert.equal(t.guideLinks[0].label,'Hurtig hudtypetest');
-  assert.equal(t.analysisLink.href,'/da/digital-hudanalyse/');
+  assert.equal(t.analysisSection.hidden,true);
   assert.equal(t.toolsSection.hidden,true);
   t.api.select('es', true);
   assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.en, guidePaths.en]);

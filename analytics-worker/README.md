@@ -71,6 +71,18 @@ A **conversion** (column `contact`) is a mailto click (`contact_ms` = time to th
 
 **No banner needed:** no cookies, no persistent ID, nothing in storage except the visitor's own opt-out flag (`skinmetrics-analytics-opt-out`, set only when they press the button on the privacy pages). GPC and Do Not Track switch tracking off; the tracker is also off when framed, with `?hm=1`, and on localhost. The opt-out buttons (`<button data-sm-optout>`) are wired by `analytics.js`, which is why it is also loaded on the two privacy pages. The privacy text must stay in sync with this list.
 
+## Pages with and without the beacon
+
+The beacon (`analytics.js`) is on the home pages, guides, privacy pages, `legal/support.html` and `404.html`. `404.html` needs `<main class="missing">`: the tracker sets the 404 flag from that selector.
+
+The four photo-compare tool pages (`en/guides/compare-skin-photos/`, `ratgeber/hautfotos-vergleichen/`, `pl/porownaj-zdjecia-skory/`, `sv/jamfor-hudfoton/`) are beacon-free **on purpose**. They are self-contained, handle the visitor's photos in the browser and ship a CSP with `connect-src 'none'; script-src 'self'`. Do not add the script there. `tests/analytics-beacon.test.cjs` asserts this list.
+
+## Conversions
+
+`ingest.ts` (rule in `src/conversion.ts`) stores the first conversion of a view in `contact` / `contact_kind` / `contact_ms`: `mailto` for an email link, `store` for an outbound click to `apps.apple.com` (the tracker records outbound links as host + path, so campaign tokens such as `?ct=` never reach the Worker). The dashboard counts both. Test: `tests/analytics-conversion.test.cjs` (`node --test tests/`).
+
+The engagement fields scroll depth, Web Vitals and viewport are NULL on purpose (EDPB data minimisation, migration 0002). Do not re-add them.
+
 ## Quota (Cloudflare free plan)
 
 A page view costs about one Worker request and one D1 row write. The beacon is re-sent only if something changed (another 5 s of visible time or a new click), at most 6 times, and pages that were never visible send nothing. The free plan allows 100k requests and 100k row writes per day. Dashboard loads read roughly 15-20 times the rows in the selected range (5M reads per day free). Optionally add a free WAF rate-limiting rule on `/api/e` (e.g. 20 requests per 10 s per IP) against quota abuse.

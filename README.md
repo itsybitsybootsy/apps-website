@@ -5,11 +5,32 @@ zur KI-Hautanalyse, Hautpflege und Dokumentation von Hautveränderungen.
 Die Website läuft auf GitHub Pages.
 HTML, CSS und JavaScript ohne Build-Schritt, externe Schriften oder Bibliotheken.
 
-Die Website bietet kostenlose Werkzeuge, die direkt im Browser laufen:
+Kostenlose Browser-Werkzeuge (Hauttyp-Selbstcheck, Hautfotos vergleichen, Wochen-Checkliste) stehen im [Ratgeber](https://skinmetrics.app/ratgeber/) und unter [/en/guides/](https://skinmetrics.app/en/guides/).
 
-- [Hauttyp-Test ohne Foto](https://skinmetrics.app/ratgeber/hauttyp-bestimmen/) · [English](https://skinmetrics.app/en/guides/find-your-skin-type/)
-- [Hautfotos vergleichen und ausrichten](https://skinmetrics.app/ratgeber/hautfotos-vergleichen/) · [English](https://skinmetrics.app/en/guides/compare-skin-photos/)
-- [Hautpflege-Checkliste für die Woche](https://skinmetrics.app/ratgeber/skincare-routine-reihenfolge/#weekly-routine) · [English](https://skinmetrics.app/en/guides/skincare-routine-order/#weekly-routine)
+## Suchbegriffe pro Seite
+
+Pro Seite eine Hauptanfrage, sie steht in Titel, H1 und den ersten 100 Wörtern. Titel: `Hauptbegriff | Skinmetrics`, höchstens 60 Zeichen (der Build bricht sonst ab).
+
+| Anfrage | Seite |
+|---|---|
+| skincare routine order | `/en/guides/skincare-routine-order/` |
+| how long does retinol take | `/en/guides/how-long-skincare-takes-to-work/` |
+| skin progress photos | `/en/guides/skin-progress-photos/` |
+| ai skin analysis app | `/en/guides/ai-skin-analysis-app/` |
+| hautpflege reihenfolge | `/ratgeber/skincare-routine-reihenfolge/` |
+| wie lange braucht retinol | `/ratgeber/wie-lange-wirkt-hautpflege/` |
+| hautfortschritt fotos | `/ratgeber/hautfortschritt-fotos/` |
+| hautanalyse app | `/ratgeber/ki-hautanalyse/` und Startseite `/` |
+| hauttyp bestimmen | `/ratgeber/hauttyp-bestimmen/` |
+
+## URL-Schema
+
+- Deutsch liegt auf `/` und unter `/ratgeber/`; `/de/` ist nur eine Weiterleitung. Alle anderen Sprachen haben `/<code>/` (`/pt-br/` kleingeschrieben), Englisch zusätzlich `/en/guides/`.
+- sv, da und pl haben Ratgeber direkt unter `/sv/`, `/da/`, `/pl/` und keine Hubseite.
+- Seiten mit `noindex` (`/da/digital-hudanalyse/`, `/pl/analiza-skory-online/`, Liste `NOINDEX_PATHS` in `scripts/build_guides.py`) bleiben online, stehen aber weder in `sitemap.xml` noch in hreflang-Gruppen und werden nicht intern verlinkt.
+- Rechtstexte und `support.html` sind `index,follow`, aber nicht in der Sitemap.
+- Slugs nicht umbenennen: GitHub Pages kann keine 301-Weiterleitung senden.
+- `lastmod` und `dateModified` kommen nur aus der eigenen Quelle der Seite (Fragment oder `assets/i18n/<code>.json`). `scripts/guide-state.json` merkt sich den Hash je Fragment; das Datum ändert sich nur, wenn sich der Hash ändert. Die Datei mit committen.
 
 ## Aktive Dateien
 
@@ -87,6 +108,12 @@ python3 -m http.server 8080
 Vorschau: http://localhost:8080/
 
 ## Vor der Veröffentlichung
+
+Launch-Schalter: In `scripts/build_guides.py` `STORE_URL` auf die echte App-Store-URL setzen und `LAUNCHED = True`
+(`APP_FREE = True` erst, wenn der Preis bestätigt ist), danach `build_guides.py` und `build_seo.py` ausführen.
+Das schaltet den App-Store-Badge im Ratgeber-Kasten (mit `ct=guide-<slug>`), die App-Zeile der Vergleichsseiten,
+`downloadUrl` (und `offers`) im MobileApplication-Markup und das Meta `apple-itunes-app` ein.
+`aggregateRating` wird nie ausgegeben.
 
 Der App-Store-Badge verwendet weiterhin die bestehende Platzhalteradresse
 `https://apps.apple.com/app/id0000000000`. Diese durch die echte App-Store-URL ersetzen.
