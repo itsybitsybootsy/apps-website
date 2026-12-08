@@ -9,6 +9,11 @@
   var cleanup = null;
   // Keep this across breakpoint / reduced-motion remounts, but reset on reload.
   var entryUsed = false;
+  var screenshots = [
+    ['today', 'Startseite mit Hautscore, Pflegeroutine und Serie'],
+    ['routine', 'Routine: Hautpflege für morgens und abends'],
+    ['progress', 'Fortschritt: Hautscore und Entwicklung im Verlauf']
+  ];
 
   function mount() {
     if (!media.matches || story) return;
@@ -16,12 +21,17 @@
     story.className = 'mobile-story';
     story.setAttribute('aria-label', 'Skinmetrics: Heute, Routine und Verlauf');
     story.setAttribute('data-i18n-aria-label', 'story.label');
+    var phoneImages = screenshots.map(function (screenshot) {
+      var name = screenshot[0];
+      var image = '/assets/img/product/' + name + '-iphone17';
+      return '<figure class="ms-phone"><img srcset="' + image + '-720.webp 720w, ' + image + '.webp 1080w"'
+        + ' sizes="min(76vw, 350px)" src="' + image + '.webp" width="1080" height="2229"'
+        + ' data-i18n-alt="story.' + name + 'Alt" alt="' + screenshot[1] + '" decoding="async"></figure>';
+    }).join('');
     story.innerHTML = '<div class="ms-sticky">'
       + '<div class="ms-heading" aria-hidden="true"><div class="ms-count"><b>01</b><span> / 03</span></div></div>'
       + '<div class="ms-window">'
-      + '<figure class="ms-phone"><img src="/assets/img/product/today-iphone17.webp" width="1080" height="2229" data-i18n-alt="story.todayAlt" alt="Startseite mit Hautscore, Pflegeroutine und Serie" decoding="async"></figure>'
-      + '<figure class="ms-phone"><img src="/assets/img/product/routine-iphone17.webp" width="1080" height="2229" data-i18n-alt="story.routineAlt" alt="Routine: Hautpflege für morgens und abends" decoding="async"></figure>'
-      + '<figure class="ms-phone"><img src="/assets/img/product/progress-iphone17.webp" width="1080" height="2229" data-i18n-alt="story.progressAlt" alt="Fortschritt: Hautscore und Entwicklung im Verlauf" decoding="async"></figure>'
+      + phoneImages
       + '</div>'
       + '<div class="ms-footer"><p class="ms-label" data-i18n="features.today" aria-hidden="true">Heute</p>'
       + '<div class="ms-steps" role="group" data-i18n-aria-label="story.choose" aria-label="App-Ansicht wählen">'
