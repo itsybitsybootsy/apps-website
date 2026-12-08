@@ -9,10 +9,17 @@ const page = fs.readFileSync(path.join(root,'index.html'),'utf8');
 const container = {window:{}};
 vm.runInNewContext(catalogSource,container);
 const catalog=container.window.SkinmetricsCatalog;
+const schema=JSON.parse(fs.readFileSync(path.join(root,'assets/i18n/schema.json'),'utf8'));
 const keys=Object.keys(catalog.locales.en).sort();
 for(const language of catalog.languages){
   assert.deepEqual(Object.keys(catalog.locales[language.code]).sort(),keys,language.code);
   for(const value of Object.values(catalog.locales[language.code]))assert(value.trim());
+  const locale=JSON.parse(fs.readFileSync(path.join(root,'assets/i18n',`${language.code}.json`),'utf8'));
+  for (const [section,names] of Object.entries(schema)) {
+    for (const [index,name] of names.entries()) {
+      assert.equal(catalog.locales[language.code][`${section}.${name}`],locale[section][index],`${language.code}: rebuild locales.js after copy changes`);
+    }
+  }
   for(const badge of [language.apple,language.play].filter(Boolean))assert(fs.existsSync(path.join(root,badge)),badge);
 }
 for(const [,key] of page.matchAll(/data-i18n(?:-aria-label|-alt|-content|-placeholder)?="([^"]+)"/g))assert(keys.includes(key),key);
