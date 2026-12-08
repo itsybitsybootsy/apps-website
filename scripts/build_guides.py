@@ -304,8 +304,6 @@ def head(lang, title, description, path, alternates, ld, *, photo_tool=False, wi
     if photo_tool:
         lines += ['<link rel="stylesheet" href="/assets/css/photo-compare.css?v=4" />',
                   '<script src="/assets/js/photo-compare.js?v=4" defer></script>']
-    else:
-        lines += ['<script src="/assets/js/analytics.js?v=9" defer></script>']
     if with_skin_check:
         lines += ['<link rel="stylesheet" href="/assets/css/skin-check.css?v=1" />',
                   '<script src="/assets/js/skin-check.js?v=1" defer></script>']

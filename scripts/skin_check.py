@@ -111,7 +111,7 @@ def markup(lang):
         f'<span data-pattern="{key}" hidden>{escape(text)}</span>'
         for key, text in copy['results'].items()
     )
-    return f'''<section class="skin-check" data-analytics-private aria-labelledby="skin-check-title" hidden>
+    return f'''<section class="skin-check" aria-labelledby="skin-check-title" hidden>
   <h2 id="skin-check-title">{escape(copy["title"])}</h2>
   <p>{escape(copy["intro"])}</p>
   <form>

@@ -35,7 +35,7 @@ LEGAL_PAGES = ['legal/datenschutz.html', 'legal/privacy-en.html', 'legal/agb.htm
 GUIDE_DIRS = {locale['base'].strip('/') for locale in GUIDE_LOCALES.values() if locale['base'] != locale['cta_href']}
 GUIDE_DIRS.update(tool['path'].strip('/') for tool in PHOTO_COMPARE.values())
 # Repo folders GitHub Pages also serves but that are not part of the site.
-PRIVATE_DIRS = ['/scripts/', '/tests/', '/tools/', '/analytics-worker/']
+PRIVATE_DIRS = ['/scripts/', '/tests/', '/tools/']
 START, END = '<!-- seo:start -->', '<!-- seo:end -->'
 LANGUAGE_LINKS_START = '<!-- language-links:start -->'
 LANGUAGE_LINKS_END = '<!-- language-links:end -->'

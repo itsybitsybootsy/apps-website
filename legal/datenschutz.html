@@ -32,7 +32,7 @@
     <div class="legal">
       <span class="eyebrow">Rechtliches</span>
       <h1 class="display">Datenschutz&shy;erklärung</h1>
-      <p class="meta">Stand: 7. Dezember 2026 (Version 2026-12) &middot; Gilt für die Website skinmetrics.app und die App <strong>Skinmetrics</strong> für iOS und Android.</p>
+      <p class="meta">Stand: 8. Dezember 2026 (Version 2026-12) &middot; Gilt für die Website skinmetrics.app und die App <strong>Skinmetrics</strong> für iOS und Android.</p>
 
       <div class="legalnav">
         <a href="datenschutz.html" class="on">Datenschutzerklärung</a>
@@ -90,7 +90,7 @@
         <li><strong>KI-Analyse nur mit deiner ausdrücklichen Einwilligung.</strong> Für eine Analyse schickt die App deine Fotos und ausgewählte Profilangaben, darunter Gesundheitsangaben, über unseren Vermittlungsdienst bei Cloudflare an OpenRouter, das sie an gehostete KI-Modelle (Meta Llama 4, Google Gemma 4, Alibaba Qwen3-VL) weiterleitet. Diese Empfänger sitzen in den USA. Wir speichern die Inhalte nicht.</li>
         <li><strong>Nutzungsstatistik nur, wenn du sie erlaubst.</strong> Dann sendet die App Ereignisse wie „Bildschirm aufgerufen“ mit einer zufälligen Installations-ID an einen eigenen Dienst mit Datenspeicherung in der EU. Fotos, Scan-Ergebnisse und Gesundheitsangaben sind nie dabei.</li>
         <li><strong>Keine Werbung, kein Tracking, kein Verkauf von Daten.</strong> Keine Werbe-, Tracking-, Crash- oder Analytics-SDKs von Drittanbietern.</li>
-        <li><strong>Website ohne Cookies.</strong> Eine eigene, schlanke Reichweitenmessung ohne Cookies und ohne Gerätekennung; du kannst ihr widersprechen.</li>
+        <li><strong>Website ohne Cookies und ohne Messung.</strong> Die Website setzt keine Cookies und erhebt keine Statistiken über Besucherinnen und Besucher.</li>
         <li><strong>Du hast die Kontrolle.</strong> In der App kannst du deine Daten jederzeit kostenlos exportieren, löschen und Einwilligungen widerrufen.</li>
       </ul>
 
@@ -117,37 +117,12 @@
         </thead>
         <tbody>
           <tr><td><code>skinmetrics.language</code> (Local Storage)</td><td>die von dir gewählte Sprache, damit die Seite in dieser Sprache erscheint</td><td>erst, wenn du im Sprachmenü eine Sprache wählst; bis du „Automatisch“ wählst oder die Websitedaten löschst</td></tr>
-          <tr><td><code>skinmetrics-analytics-opt-out</code> (Local Storage)</td><td>dein Widerspruch gegen die Reichweitenmessung</td><td>erst, wenn du unten auf „deaktivieren“ tippst; bis du die Messung wieder aktivierst oder die Websitedaten löschst</td></tr>
+          <tr><td><code>skinmetrics.routineChecklist</code> (Local Storage)</td><td>welche Schritte du in der Wochen-Checkliste im Ratgeber abgehakt hast, damit sie beim nächsten Besuch noch abgehakt sind</td><td>erst, wenn du einen Schritt abhakst; bis zur nächsten Woche (dann wird die Liste geleert) oder bis du die Websitedaten löschst</td></tr>
           <tr><td><code>sm-g</code> (Session Storage)</td><td>welche Variante des Titelbilds auf der Startseite gezeigt wird, damit sie beim Zurückkehren nicht wechselt</td><td>beim Aufruf der Startseite; bis du den Tab schließt</td></tr>
         </tbody>
       </table>
 
-      <p>Diese Einträge dienen nur der Darstellung oder der Beachtung deines Widerspruchs, werden nicht an uns übertragen und enthalten keine Kennung. Sie sind deshalb nach <span class="lawtag">§ 165 (3) TKG 2021</span> ohne Einwilligung zulässig.</p>
-
-      <h3 id="reichweitenmessung">Eigene Reichweitenmessung ohne Cookies</h3>
-
-      <p>Wir möchten wissen, welche Seiten gelesen werden und woher Besucherinnen und Besucher kommen, um die Website zu verbessern. Dazu sendet ein Skript dieser Website beim Verlassen einer Seite einen kurzen Bericht an einen von uns betriebenen Dienst auf Cloudflare Workers (<code>skinmetrics-site.contact-qsystems.workers.dev</code>). Die Messung läuft auf der Startseite, den Sprachversionen und dieser Datenschutzerklärung. Es werden keine Cookies gesetzt, keine Kennungen auf deinem Gerät gespeichert, keine Geräte- oder Browsermerkmale ausgelesen und keine Profile über mehrere Tage gebildet.</p>
-
-      <p><strong>Was der Bericht enthält:</strong></p>
-      <ul>
-        <li>aufgerufene Seite und Sprachversion, die zuvor aufgerufene Seite dieser Website, die verweisende Website (Adresse ohne Parameter) und Kampagnenparameter (<code>utm_*</code>); bei Werbeklicks nur den Namen des Klickparameters (z.&nbsp;B. „gclid“), nicht seinen Wert</li>
-        <li>Verweildauer auf der Seite (gesamt und davon sichtbar)</li>
-        <li>Klicks auf Links und Schaltflächen dieser Website, bezeichnet durch eine feste Beschriftung oder das Linkziel, ohne Klickposition; ob und nach welcher Zeit ein E-Mail-Link genutzt wurde</li>
-        <li>eine zufällige Kennung dieses einen Seitenaufrufs (nur im Arbeitsspeicher, nicht auf deinem Gerät gespeichert) und den Zeitpunkt, auf die Minute gerundet</li>
-      </ul>
-
-      <p><strong>Was der Dienst aus der Anfrage ableitet:</strong> aus der IP-Adresse Land, Region, Kontinent, EU-Zugehörigkeit und Zeitzone (daraus Uhrzeit und Wochentag); aus der Browserkennung Browser mit Hauptversion, Betriebssystem und Geräteklasse (Smartphone, Tablet oder Computer). Um Besucherinnen und Besucher eines Tages zählen zu können, bildet der Dienst aus IP-Adresse, Browserkennung und einem täglich neu erzeugten Zufallswert einen gekürzten Hashwert. Der Zufallswert wird am Folgetag kurz nach Mitternacht (UTC) gelöscht; danach lässt sich der Hashwert niemandem mehr zuordnen und Besuche an verschiedenen Tagen nicht mehr verknüpfen. <strong>IP-Adresse und vollständige Browserkennung werden nicht gespeichert.</strong></p>
-
-      <p><strong>Speicherung:</strong> in einer Cloudflare-D1-Datenbank mit Speicherort in der EU (Jurisdiktion „EU“), automatische Löschung nach 25 Monaten. Auswerten können nur wir, über einen passwortgeschützten Zugang. Cloudflare ist unser Auftragsverarbeiter (siehe <a href="#empfaenger">Kapitel 6</a>).</p>
-
-      <p><strong>Rechtsgrundlage:</strong> unser berechtigtes Interesse an der Verbesserung der Website, <span class="lawtag">Art. 6 (1) f DSGVO</span>. Die Messung speichert nichts auf deinem Gerät und liest keine Merkmale deines Geräts oder Browsers aus; übertragen werden nur Angaben zum Seitenaufruf selbst. Nach unserer Einschätzung ist deshalb keine Einwilligung nach <span class="lawtag">§ 165 (3) TKG 2021</span> erforderlich.</p>
-
-      <p><strong>Widerspruch</strong> (<span class="lawtag">Art. 21 DSGVO</span>): jederzeit, auch per E-Mail an <a href="mailto:support@skinmetrics.app">support@skinmetrics.app</a>. Sendet dein Browser „Global Privacy Control“ oder „Do Not Track“, findet keine Messung statt. Ohne JavaScript ebenfalls nicht. Oder du deaktivierst sie hier für diesen Browser:</p>
-
-      <p class="optout" data-sm-optout-wrap hidden>
-        <button type="button" data-sm-optout data-label-off="Reichweitenmessung in diesem Browser deaktivieren" data-label-on="Reichweitenmessung wieder aktivieren"></button>
-        <span role="status" data-sm-optout-status data-text-on="Die Messung ist aktiv." data-text-off="Die Messung ist deaktiviert. Dafür ist ein einzelner Eintrag ohne Kennung im lokalen Speicher deines Browsers abgelegt." data-text-signal="Die Messung ist aus, weil dein Browser „Global Privacy Control“ oder „Do Not Track“ sendet."></span>
-      </p>
+      <p>Diese Einträge dienen nur der Darstellung, werden nicht an uns übertragen und enthalten keine Kennung. Sie sind deshalb nach <span class="lawtag">§ 165 (3) TKG 2021</span> ohne Einwilligung zulässig.</p>
 
       <h3>Externe Links</h3>
 
@@ -333,12 +308,12 @@
 
       <p>Wir verkaufen keine Daten und geben keine Daten für Werbung oder für eigene Zwecke Dritter weiter. Es gibt nur die folgenden Empfänger.</p>
 
-      <h3>Cloudflare: Vermittlungsdienst, Nutzungsstatistik und Reichweitenmessung</h3>
+      <h3>Cloudflare: Vermittlungsdienst und Nutzungsstatistik</h3>
       <ul>
-        <li><strong>Wer:</strong> Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, als Infrastruktur für unsere Dienste <code>skinmetrics-ai</code> (KI-Vermittlung), <code>skinmetrics-analytics</code> (Nutzungsstatistik der App) und <code>skinmetrics-site</code> (Reichweitenmessung der Website) in unserem Cloudflare-Konto.</li>
-        <li><strong>Daten:</strong> siehe <a href="#ki">5.2</a>, <a href="#nutzungsstatistik">5.4</a> und <a href="#reichweitenmessung">Kapitel 3</a>.</li>
+        <li><strong>Wer:</strong> Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, als Infrastruktur für unsere Dienste <code>skinmetrics-ai</code> (KI-Vermittlung) und <code>skinmetrics-analytics</code> (Nutzungsstatistik der App) in unserem Cloudflare-Konto.</li>
+        <li><strong>Daten:</strong> siehe <a href="#ki">5.2</a> und <a href="#nutzungsstatistik">5.4</a>.</li>
         <li><strong>Rolle:</strong> Auftragsverarbeiter, <span class="lawtag">Art. 28 DSGVO</span>, auf Grundlage des Data Processing Addendum von Cloudflare, das Teil der Self-Serve-Vereinbarung ist.</li>
-        <li><strong>Drittland:</strong> Die Datenbanken der Nutzungsstatistik und der Reichweitenmessung liegen in der EU; der KI-Vermittlungsdienst läuft im weltweiten Netz von Cloudflare. Ein Zugriff von Cloudflare, Inc. aus den USA ist möglich. Grundlage: Cloudflare ist unter dem EU-U.S. Data Privacy Framework zertifiziert, <span class="lawtag">Art. 45 DSGVO</span>; ergänzend Standardvertragsklauseln im Data Processing Addendum, <span class="lawtag">Art. 46 (2) c DSGVO</span>.</li>
+        <li><strong>Drittland:</strong> Die Datenbank der Nutzungsstatistik liegt in der EU; der KI-Vermittlungsdienst läuft im weltweiten Netz von Cloudflare. Ein Zugriff von Cloudflare, Inc. aus den USA ist möglich. Grundlage: Cloudflare ist unter dem EU-U.S. Data Privacy Framework zertifiziert, <span class="lawtag">Art. 45 DSGVO</span>; ergänzend Standardvertragsklauseln im Data Processing Addendum, <span class="lawtag">Art. 46 (2) c DSGVO</span>.</li>
       </ul>
 
       <h3>OpenRouter: Vermittlung an KI-Modelle</h3>
@@ -402,7 +377,6 @@
           <tr><td>App-Attest-Eintrag (iOS)</td><td>Vermittlungsdienst</td><td>180 Tage nach der letzten Nutzung</td></tr>
           <tr><td>Kontingentzähler mit Installations-ID bzw. IP-Hash</td><td>Vermittlungsdienst</td><td>bis Tagesende (UTC), danach bei der nächsten Bereinigung gelöscht, in der Regel innerhalb eines Tages</td></tr>
           <tr><td>Nutzungsstatistik</td><td>Cloudflare D1, EU</td><td>14 Monate, oder bis du sie löschst</td></tr>
-          <tr><td>Reichweitenmessung der Website</td><td>Cloudflare D1, EU</td><td>25 Monate; täglicher Zufallswert bis kurz nach Mitternacht (UTC) des Folgetags</td></tr>
           <tr><td>E-Mails</td><td>Postfach</td><td>bis 12 Monate nach Abschluss, länger nur bei gesetzlicher Pflicht (siehe <a href="#kontakt">Kapitel 4</a>)</td></tr>
           <tr><td>Weiterleitungsprotokolle</td><td>ImprovMX</td><td>7 Tage</td></tr>
           <tr><td>Server-Protokolle der Website</td><td>GitHub</td><td>von GitHub nicht veröffentlicht</td></tr>
@@ -504,6 +478,5 @@
   </div>
 </footer>
 
-<script src="/assets/js/analytics.js?v=9" defer></script>
 </body>
 </html>
