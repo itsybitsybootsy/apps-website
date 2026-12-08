@@ -133,7 +133,7 @@ PHOTO_COMPARE = {
     'de': {
         'path': '/ratgeber/hautfotos-vergleichen/',
         'title': 'Hautfotos vergleichen – Vorher und Nachher',
-        'description': 'Vergleiche zwei Hautfotos nebeneinander oder übereinander. Richte das neuere Foto aus, um Details zu vergleichen. Beide Fotos bleiben im Browser.',
+        'description': 'Vergleiche zwei Hautfotos nebeneinander oder übereinander. Richte das neuere Foto aus und speichere den Vergleich als PNG. Die Bilder bleiben auf deinem Gerät.',
         'labels': ('Früheres Foto', 'Neueres Foto'),
         'empty': 'Noch kein Foto ausgewählt',
         'sample': 'Mit Beispielbildern testen',
@@ -145,6 +145,8 @@ PHOTO_COMPARE = {
         'position': ('Waagerecht verschieben', 'Senkrecht verschieben', 'Größe des neueren Fotos'),
         'reset_alignment': 'Ausrichtung zurücksetzen',
         'reset': 'Fotos entfernen',
+        'download': ('Vergleich als PNG speichern', 'Überlagerung als PNG speichern'),
+        'download_error': 'Das PNG konnte nicht erstellt werden. Versuche es erneut.',
         'error': 'Dieses Bild lässt sich hier nicht öffnen. Verwende ein JPEG-, PNG- oder WebP-Bild.',
         'tip_title': 'So werden die Aufnahmen vergleichbar',
         'tip': 'Nimm beide Fotos mit derselben Kamera, bei gleichem Licht und aus demselben Abstand und Winkel auf. Eine andere Beleuchtung kann Hautfarbe und Struktur verändern. Der Vergleich hilft dir beim Beobachten und ersetzt keine medizinische Untersuchung.',
@@ -155,7 +157,7 @@ PHOTO_COMPARE = {
     'en': {
         'path': '/en/guides/compare-skin-photos/',
         'title': 'Compare Skin Progress Photos Side by Side',
-        'description': 'Compare two skin progress photos side by side or overlay them. Move or resize the later photo to line up details. Both photos stay in your browser.',
+        'description': 'Compare two skin progress photos side by side or overlay them. Align the later photo and save the comparison as a PNG. Photos stay on your device.',
         'labels': ('Earlier photo', 'Later photo'),
         'empty': 'No photo selected',
         'sample': 'Try sample photos',
@@ -167,6 +169,8 @@ PHOTO_COMPARE = {
         'position': ('Move left or right', 'Move up or down', 'Later photo size'),
         'reset_alignment': 'Reset alignment',
         'reset': 'Remove photos',
+        'download': ('Save comparison as PNG', 'Save overlay as PNG'),
+        'download_error': 'The PNG could not be created. Try again.',
         'error': 'This image could not be opened here. Try a JPEG, PNG, or WebP image.',
         'tip_title': 'Take photos you can compare',
         'tip': 'Use the same camera, lighting, distance, and angle for both photos. A change in lighting can make skin color or texture look different. This tool is for visual comparison and does not provide a medical assessment.',
@@ -177,7 +181,7 @@ PHOTO_COMPARE = {
     'sv': {
         'path': '/sv/jamfor-hudfoton/',
         'title': 'Jämför hudfoton före och efter',
-        'description': 'Jämför två hudfoton sida vid sida eller ovanpå varandra. Flytta och ändra storleken på det nyare fotot. Bilderna stannar i webbläsaren.',
+        'description': 'Jämför två hudfoton sida vid sida eller ovanpå varandra. Passa in det nyare fotot och spara jämförelsen som PNG. Bilderna stannar på din enhet.',
         'labels': ('Tidigare foto', 'Nyare foto'),
         'empty': 'Inget foto har valts',
         'sample': 'Prova med exempelbilder',
@@ -189,6 +193,8 @@ PHOTO_COMPARE = {
         'position': ('Flytta åt vänster eller höger', 'Flytta uppåt eller nedåt', 'Det nyare fotots storlek'),
         'reset_alignment': 'Återställ passningen',
         'reset': 'Ta bort fotona',
+        'download': ('Spara jämförelsen som PNG', 'Spara överlagringen som PNG'),
+        'download_error': 'Det gick inte att skapa PNG-filen. Försök igen.',
         'error': 'Bilden gick inte att öppna. Prova en bild i JPEG-, PNG- eller WebP-format.',
         'tip_title': 'Så tar du bilder som är lätta att jämföra',
         'tip': 'Använd samma kamera och ljus vid båda tillfällena. Håll kameran på samma avstånd och i samma vinkel. Annat ljus kan få hudens färg och struktur att se annorlunda ut. Verktyget hjälper dig att jämföra bilder och ger ingen medicinsk bedömning.',
@@ -199,7 +205,7 @@ PHOTO_COMPARE = {
     'pl': {
         'path': '/pl/porownaj-zdjecia-skory/',
         'title': 'Porównaj zdjęcia skóry przed i po',
-        'description': 'Porównaj zdjęcia skóry obok siebie lub nałóż je na siebie. Przesuń i przeskaluj nowsze zdjęcie. Oba ujęcia pozostają w przeglądarce.',
+        'description': 'Porównaj zdjęcia skóry obok siebie lub nałóż je na siebie. Dopasuj nowsze zdjęcie i zapisz porównanie jako PNG. Zdjęcia zostają na Twoim urządzeniu.',
         'labels': ('Wcześniejsze zdjęcie', 'Nowsze zdjęcie'),
         'empty': 'Nie wybrano zdjęcia',
         'sample': 'Wypróbuj przykładowe zdjęcia',
@@ -211,6 +217,8 @@ PHOTO_COMPARE = {
         'position': ('Przesuń w lewo lub w prawo', 'Przesuń w górę lub w dół', 'Rozmiar nowszego zdjęcia'),
         'reset_alignment': 'Przywróć ustawienia kadru',
         'reset': 'Usuń zdjęcia',
+        'download': ('Zapisz porównanie jako PNG', 'Zapisz nałożone zdjęcia jako PNG'),
+        'download_error': 'Nie udało się utworzyć pliku PNG. Spróbuj ponownie.',
         'error': 'Nie udało się otworzyć tego zdjęcia. Spróbuj użyć pliku JPEG, PNG lub WebP.',
         'tip_title': 'Jak zrobić zdjęcia, które łatwo porównać?',
         'tip': 'Zrób zdjęcia tym samym aparatem, przy takim samym oświetleniu, z tej samej odległości i pod tym samym kątem. Zmiana światła może wpłynąć na wygląd koloru i tekstury skóry. Narzędzie służy do wizualnego porównania zdjęć i nie zastępuje konsultacji lekarskiej.',
@@ -294,8 +302,8 @@ def head(lang, title, description, path, alternates, ld, *, photo_tool=False, wi
         f'<script type="application/ld+json">{ld_json(ld)}</script>',
     ]
     if photo_tool:
-        lines += ['<link rel="stylesheet" href="/assets/css/photo-compare.css?v=3" />',
-                  '<script src="/assets/js/photo-compare.js?v=3" defer></script>']
+        lines += ['<link rel="stylesheet" href="/assets/css/photo-compare.css?v=4" />',
+                  '<script src="/assets/js/photo-compare.js?v=4" defer></script>']
     else:
         lines += ['<script src="/assets/js/analytics.js?v=9" defer></script>']
     if with_skin_check:
@@ -539,8 +547,10 @@ def photo_compare_page(lang):
         <div class="compare-options">
           <label><input id="photo-overlay" type="checkbox" disabled /> {esc(tool["overlay"])}</label>
           <label hidden>{esc(tool["blend"])} <input id="photo-blend" type="range" min="0" max="100" value="50" /></label>
+          <button type="button" data-download-png data-label-comparison="{esc(tool['download'][0])}" data-label-overlay="{esc(tool['download'][1])}" hidden disabled>{esc(tool['download'][0])}</button>
           <button type="reset">{esc(tool["reset"])}</button>
         </div>
+        <p class="compare-download-status" role="status" data-download-error="{esc(tool['download_error'])}"></p>
         <details class="compare-align" hidden>
           <summary>{esc(tool["align"])}</summary>
           <p>{esc(tool["align_help"])}</p>

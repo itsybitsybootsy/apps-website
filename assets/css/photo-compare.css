@@ -15,6 +15,7 @@
 .compare-options { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; margin-top:16px; }
 .compare-options label { display:inline-flex; align-items:center; gap:8px; min-height:44px; }
 .compare-options [hidden] { display:none; }
+.compare-download-status:empty { margin:0; }
 .photo-compare button { min-height:44px; padding:0 12px; color:var(--ink); background:var(--paper); border:1px solid var(--line2); border-radius:8px; font:inherit; cursor:pointer; }
 .photo-compare button:disabled { opacity:.55; cursor:default; }
 .compare-grid.is-overlay .compare-slot { grid-row:1; grid-column:1 / -1; align-self:start; }
