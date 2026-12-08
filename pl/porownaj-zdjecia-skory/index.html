@@ -28,8 +28,8 @@
 <link rel="icon" href="/assets/img/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Porównaj zdjęcia skóry przed i po","url":"https://skinmetrics.app/pl/porownaj-zdjecia-skory/","description":"Porównaj zdjęcia skóry obok siebie lub nałóż je na siebie. Przesuń i przeskaluj nowsze zdjęcie. Oba ujęcia pozostają w przeglądarce.","inLanguage":"pl","isAccessibleForFree":true,"publisher":{"@id":"https://skinmetrics.app/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://skinmetrics.app/pl/"},{"@type":"ListItem","position":2,"name":"Porównaj zdjęcia skóry przed i po","item":"https://skinmetrics.app/pl/porownaj-zdjecia-skory/"}]}]}</script>
-<link rel="stylesheet" href="/assets/css/photo-compare.css?v=2" />
-<script src="/assets/js/photo-compare.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/css/photo-compare.css?v=3" />
+<script src="/assets/js/photo-compare.js?v=3" defer></script>
 </head>
 <body class="legal-doc guide-doc">
 <a class="skip" href="#main">Przejdź do treści</a>
@@ -57,6 +57,10 @@
     <div class="legal">
       <form class="photo-compare" data-error="Nie udało się otworzyć tego zdjęcia. Spróbuj użyć pliku JPEG, PNG lub WebP.">
         <noscript><p>Włącz JavaScript, aby porównać zdjęcia bezpośrednio w przeglądarce.</p></noscript>
+        <div class="compare-demo" hidden>
+          <button type="button" data-load-samples>Wypróbuj przykładowe zdjęcia</button>
+          <p role="status" data-sample-notice="Przykładowe obrazy wygenerowane przez AI do wypróbowania narzędzia."></p>
+        </div>
         <div class="compare-grid">
         <div class="compare-slot">
           <label for="photo-1">Wcześniejsze zdjęcie</label>

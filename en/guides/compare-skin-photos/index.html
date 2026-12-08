@@ -28,8 +28,8 @@
 <link rel="icon" href="/assets/img/favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Compare Skin Progress Photos Side by Side","url":"https://skinmetrics.app/en/guides/compare-skin-photos/","description":"Compare two skin progress photos side by side or overlay them. Move or resize the later photo to line up details. Both photos stay in your browser.","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@id":"https://skinmetrics.app/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://skinmetrics.app/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://skinmetrics.app/en/guides/"},{"@type":"ListItem","position":3,"name":"Compare Skin Progress Photos Side by Side","item":"https://skinmetrics.app/en/guides/compare-skin-photos/"}]}]}</script>
-<link rel="stylesheet" href="/assets/css/photo-compare.css?v=2" />
-<script src="/assets/js/photo-compare.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/css/photo-compare.css?v=3" />
+<script src="/assets/js/photo-compare.js?v=3" defer></script>
 </head>
 <body class="legal-doc guide-doc">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,6 +58,10 @@
     <div class="legal">
       <form class="photo-compare" data-error="This image could not be opened here. Try a JPEG, PNG, or WebP image.">
         <noscript><p>Enable JavaScript to compare photos directly in your browser.</p></noscript>
+        <div class="compare-demo" hidden>
+          <button type="button" data-load-samples>Try sample photos</button>
+          <p role="status" data-sample-notice="AI-generated examples for trying the comparison tool."></p>
+        </div>
         <div class="compare-grid">
         <div class="compare-slot">
           <label for="photo-1">Earlier photo</label>

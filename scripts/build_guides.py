@@ -136,6 +136,8 @@ PHOTO_COMPARE = {
         'description': 'Vergleiche zwei Hautfotos nebeneinander oder übereinander. Richte das neuere Foto aus, um Details zu vergleichen. Beide Fotos bleiben im Browser.',
         'labels': ('Früheres Foto', 'Neueres Foto'),
         'empty': 'Noch kein Foto ausgewählt',
+        'sample': 'Mit Beispielbildern testen',
+        'sample_notice': 'KI-generierte Beispielbilder zur Bedienung des Werkzeugs.',
         'overlay': 'Fotos übereinanderlegen',
         'blend': 'Deckkraft des neueren Fotos',
         'align': 'Neueres Foto ausrichten',
@@ -156,6 +158,8 @@ PHOTO_COMPARE = {
         'description': 'Compare two skin progress photos side by side or overlay them. Move or resize the later photo to line up details. Both photos stay in your browser.',
         'labels': ('Earlier photo', 'Later photo'),
         'empty': 'No photo selected',
+        'sample': 'Try sample photos',
+        'sample_notice': 'AI-generated examples for trying the comparison tool.',
         'overlay': 'Overlay photos',
         'blend': 'Later photo opacity',
         'align': 'Align the later photo',
@@ -176,6 +180,8 @@ PHOTO_COMPARE = {
         'description': 'Jämför två hudfoton sida vid sida eller ovanpå varandra. Flytta och ändra storleken på det nyare fotot. Bilderna stannar i webbläsaren.',
         'labels': ('Tidigare foto', 'Nyare foto'),
         'empty': 'Inget foto har valts',
+        'sample': 'Prova med exempelbilder',
+        'sample_notice': 'AI-genererade exempelbilder för att prova verktyget.',
         'overlay': 'Lägg bilderna ovanpå varandra',
         'blend': 'Det nyare fotots opacitet',
         'align': 'Passa in det nyare fotot',
@@ -196,6 +202,8 @@ PHOTO_COMPARE = {
         'description': 'Porównaj zdjęcia skóry obok siebie lub nałóż je na siebie. Przesuń i przeskaluj nowsze zdjęcie. Oba ujęcia pozostają w przeglądarce.',
         'labels': ('Wcześniejsze zdjęcie', 'Nowsze zdjęcie'),
         'empty': 'Nie wybrano zdjęcia',
+        'sample': 'Wypróbuj przykładowe zdjęcia',
+        'sample_notice': 'Przykładowe obrazy wygenerowane przez AI do wypróbowania narzędzia.',
         'overlay': 'Nałóż zdjęcia na siebie',
         'blend': 'Krycie nowszego zdjęcia',
         'align': 'Dopasuj nowsze zdjęcie',
@@ -286,8 +294,8 @@ def head(lang, title, description, path, alternates, ld, *, photo_tool=False, wi
         f'<script type="application/ld+json">{ld_json(ld)}</script>',
     ]
     if photo_tool:
-        lines += ['<link rel="stylesheet" href="/assets/css/photo-compare.css?v=2" />',
-                  '<script src="/assets/js/photo-compare.js?v=2" defer></script>']
+        lines += ['<link rel="stylesheet" href="/assets/css/photo-compare.css?v=3" />',
+                  '<script src="/assets/js/photo-compare.js?v=3" defer></script>']
     else:
         lines += ['<script src="/assets/js/analytics.js?v=9" defer></script>']
     if with_skin_check:
@@ -520,6 +528,10 @@ def photo_compare_page(lang):
     <div class="legal">
       <form class="photo-compare" data-error="{esc(tool["error"])}">
         <noscript><p>{esc(tool["no_script"])}</p></noscript>
+        <div class="compare-demo" hidden>
+          <button type="button" data-load-samples>{esc(tool["sample"])}</button>
+          <p role="status" data-sample-notice="{esc(tool["sample_notice"])}"></p>
+        </div>
         <div class="compare-grid">
 {slots}
         </div>
