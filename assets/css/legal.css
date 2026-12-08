@@ -170,6 +170,8 @@ main{display:block}
   .nav-links a{padding:8px 10px;font-size:.875rem}
   .toc ol{columns:1}
   .legalnav{gap:8px}
+  .legal th,.legal td{padding-inline:8px;overflow-wrap:anywhere}
+  .legal .lawtag{max-width:100%;white-space:normal;overflow-wrap:anywhere}
   .foot-grid{grid-template-columns:1fr 1fr;gap:28px 20px}
   .foot-grid>div:first-child{grid-column:1/-1}
   .foot-bottom{flex-direction:column}

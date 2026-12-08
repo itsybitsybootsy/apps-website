@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'scripts' / 'guides'
 SITE = 'https://skinmetrics.app'
 OG_IMAGE = SITE + '/assets/img/og.jpg'
-CSS = '/assets/css/legal.css?v=2'
+CSS = '/assets/css/legal.css?v=4'
 GUIDE_CSS = '/assets/css/guides.css?v=3'
 
 LANG = {
@@ -335,6 +335,7 @@ def header(lang, alternative):
 def footer(lang):
     t = LANG[lang]
     legal = ''.join(f'<li><a href="{href}">{label}</a></li>' for label, href in t['legal'])
+    support_fragment = '' if lang == 'de' else '#english'
     return f'''<footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
@@ -351,7 +352,7 @@ def footer(lang):
       </div>
       <div>
         <h3>{t["contact_h"]}</h3>
-        <ul><li><a href="mailto:support@skinmetrics.app">{t["mail"]}</a></li><li><a href="/support">Support</a></li></ul>
+        <ul><li><a href="mailto:support@skinmetrics.app">{t["mail"]}</a></li><li><a href="/legal/support.html{support_fragment}">Support</a></li></ul>
       </div>
     </div>
     <div class="foot-bottom"><span>© 2026 QSYS GmbH</span></div>

@@ -74,6 +74,10 @@
     apply(document);
     document.querySelectorAll('[data-language-current]').forEach(function (label) { label.textContent = language.name; });
     document.querySelectorAll('[data-language-short]').forEach(function (label) { label.textContent = localeShort(choice); });
+    var legalLocale = locale === 'de' ? 'de' : 'en';
+    document.querySelectorAll('a[data-legal-de][data-legal-en]').forEach(function (link) {
+      link.href = link.getAttribute('data-legal-' + legalLocale);
+    });
     document.querySelectorAll('[data-guides-link]').forEach(function (link) {
       var check = link.hasAttribute('data-skin-check-link') && language.skinCheck;
       var guide = language.guideHref;

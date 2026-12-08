@@ -43,6 +43,11 @@ for (const [locale, href] of languagePaths) {
   const guides = [...html.matchAll(/<a\b[^>]*\bdata-guides-link\b[^>]*>/g)].map(([tag]) => tag.match(/\bhref="([^"]+)"/)?.[1]);
   const guide = guidePaths[locale] || guidePaths.en;
   assert.deepEqual(guides, [skinCheckPaths[locale] || guide, guide], `${href} links to its available test and guide in the initial HTML`);
+  const legalLinks = [...html.matchAll(/<a\b[^>]*\bdata-legal-de="[^"]+"[^>]*>/g)].map(([tag]) => tag.match(/\shref="([^"]+)"/)?.[1]);
+  const privacy = locale === 'de' ? '/legal/datenschutz.html' : '/legal/privacy-en.html';
+  const terms = locale === 'de' ? '/legal/agb.html' : '/legal/terms-en.html';
+  const support = locale === 'de' ? '/legal/support.html' : '/legal/support.html#english';
+  assert.deepEqual(legalLinks, [privacy, privacy, terms, privacy, privacy+'#ki', support, privacy, terms]);
   if (!guidePaths[locale]) assert(html.includes('<span lang="en">(English)</span>'), `${href} identifies the English fallback`);
   const {analysisGuide, browserTools:tools} = catalog.languages.find(language => language.code === locale);
   const analysisPath = html.match(/<p id="analysis-guide-link"><a href="([^"]+)"/)?.[1];
@@ -69,14 +74,15 @@ function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/
   const toolHeading={},toolLinks=[{},{},{}];
   const toolsSection={querySelector(){return toolHeading;},querySelectorAll(){return toolLinks;}};
   const analysisLink={},analysisSection={querySelector(){return analysisLink;}};
+  const legalLink={getAttribute(name){return name==='data-legal-de'?'/legal/datenschutz.html#ki':'/legal/privacy-en.html#ki';}};
   const document={documentElement:{classList:{add(){}},lang:'de',dir:'ltr',getAttribute(n){return n==='data-static-locale'?(pinned||null):null;}},createElement:()=>({}),
     getElementById(id){return {'browser-tools':toolsSection,'analysis-guide-link':analysisSection}[id] || null;},
-    querySelectorAll(s){return s==='[data-language-current]'?currentLabels:s==='[data-guides-link]'?guideLinks:s==='.store-badge img'?images:s==='.play-store-badge img'?play:[labelled,aria];},dispatchEvent(e){this.lastEvent=e;}};
+    querySelectorAll(s){return s==='[data-language-current]'?currentLabels:s==='[data-guides-link]'?guideLinks:s==='a[data-legal-de][data-legal-en]'?[legalLink]:s==='.store-badge img'?images:s==='.play-store-badge img'?play:[labelled,aria];},dispatchEvent(e){this.lastEvent=e;}};
   const window={SkinmetricsCatalog:catalog,location:{href:url},history:{replaceState(a,b,u){window.location.href=u;}},addEventListener:(n,f)=>events.set(n,f)};
   const navigator={languages,language:languages[0],userAgent};
   const localStorage={getItem(k){if(blocked)throw Error('blocked');return store.get(k)||null;},setItem(k,v){if(blocked)throw Error('blocked');store.set(k,v);},removeItem(k){if(blocked)throw Error('blocked');store.delete(k);}};
   vm.runInNewContext(runtime,{window,document,navigator,localStorage,URL,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}}});
-  return {window,document,navigator,store,currentLabels,guideLinks,events,images,play,text,icon,labelled,aria,analysisSection,analysisLink,toolsSection,toolHeading,toolLinks,api:window.SkinmetricsI18n};
+  return {window,document,navigator,store,currentLabels,guideLinks,events,images,play,text,icon,labelled,aria,analysisSection,analysisLink,legalLink,toolsSection,toolHeading,toolLinks,api:window.SkinmetricsI18n};
 }
 {
   const t=setup({languages:['sv-SE']});
@@ -103,6 +109,9 @@ function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/
   assert.equal(t.guideLinks[0].label,'Quick skin type self-check');
   assert.equal(t.analysisSection.hidden,false);
   assert.equal(t.analysisLink.href,'/en/guides/ai-skin-analysis-app/');
+  assert.equal(t.legalLink.href,'/legal/privacy-en.html#ki');
+  t.api.select('de', true);
+  assert.equal(t.legalLink.href,'/legal/datenschutz.html#ki');
   console.log('PASS language changes show the local test and guide or identify the English fallback');
 }
 {

@@ -188,6 +188,9 @@ def translate(soup, strings, language):
             key = el.get('data-i18n-' + attr)
             if key:
                 el[attr] = t(key)
+    legal_locale = 'de' if language['code'] == 'de' else 'en'
+    for link in soup.select('a[data-legal-de][data-legal-en]'):
+        link['href'] = link[f'data-legal-{legal_locale}']
     for el in soup.select('[data-guides-link]'):
         code = language['code']
         check = language.get('skinCheck') if el.has_attr('data-skin-check-link') else None

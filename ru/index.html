@@ -89,7 +89,7 @@
 <nav aria-label="Основная навигация" class="desktop-controls desktop-version" data-i18n-aria-label="nav.main">
 <a aria-label="Главная Skinmetrics" class="desktop-home" data-i18n-aria-label="nav.home" href="#top"><img alt="" height="48" src="/assets/img/app-icon.png" width="48"/></a>
 <button aria-controls="desktop-menu" aria-expanded="false" class="desktop-menu-trigger" data-desktop-menu-trigger="" type="button"><span aria-hidden="true" class="desktop-menu-icon"></span><span class="desktop-menu-trigger-label" data-i18n="nav.menu">Меню</span></button>
-<a class="desktop-legal" data-i18n="nav.privacy" href="/legal/datenschutz.html">Конфиденциальность <span aria-hidden="true">↗</span></a>
+<a class="desktop-legal" data-i18n="nav.privacy" data-legal-de="/legal/datenschutz.html" data-legal-en="/legal/privacy-en.html" href="/legal/privacy-en.html">Конфиденциальность <span aria-hidden="true">↗</span></a>
 </nav>
 <div class="desktop-menu-popover desktop-version" data-state="closed" id="desktop-menu" popover="manual">
 <div class="desktop-menu-shell">
@@ -97,7 +97,7 @@
 <nav aria-label="Меню Skinmetrics" class="desktop-menu-content" data-i18n-aria-label="nav.menuLabel">
 <div class="desktop-menu-columns">
 <div class="desktop-menu-column"><p class="desktop-menu-caption" data-i18n="nav.app">Приложение</p><a class="desktop-menu-primary" data-i18n="nav.overview" href="#top">Обзор</a><a class="desktop-menu-primary" data-i18n="nav.features" href="#funktionen">Функции</a><button aria-controls="language-dialog" aria-haspopup="dialog" class="desktop-menu-primary language-menu-link" data-language-open="" type="button"><span data-i18n="language.label">Язык</span><svg aria-hidden="true" height="14" viewbox="0 0 16 16" width="14"><path d="m6 3 5 5-5 5"></path></svg></button></div>
-<div class="desktop-menu-column"><p class="desktop-menu-caption" data-i18n="nav.goodToKnow">Полезно знать</p><a class="desktop-menu-primary" data-i18n="nav.data" href="#datenschutz">Твои данные</a><a class="desktop-menu-secondary" data-i18n="nav.faq" href="#fragen">Вопросы и ответы</a><a class="desktop-menu-secondary" data-i18n="nav.privacy" href="/legal/datenschutz.html">Конфиденциальность</a><a class="desktop-menu-secondary" data-i18n="nav.terms" href="/legal/agb.html">Условия использования</a><a class="desktop-menu-secondary" data-i18n="nav.imprint" href="/legal/impressum.html">Выходные данные</a></div>
+<div class="desktop-menu-column"><p class="desktop-menu-caption" data-i18n="nav.goodToKnow">Полезно знать</p><a class="desktop-menu-primary" data-i18n="nav.data" href="#datenschutz">Твои данные</a><a class="desktop-menu-secondary" data-i18n="nav.faq" href="#fragen">Вопросы и ответы</a><a class="desktop-menu-secondary" data-i18n="nav.privacy" data-legal-de="/legal/datenschutz.html" data-legal-en="/legal/privacy-en.html" href="/legal/privacy-en.html">Конфиденциальность</a><a class="desktop-menu-secondary" data-i18n="nav.terms" data-legal-de="/legal/agb.html" data-legal-en="/legal/terms-en.html" href="/legal/terms-en.html">Условия использования</a><a class="desktop-menu-secondary" data-i18n="nav.imprint" href="/legal/impressum.html">Выходные данные</a></div>
 </div>
 <div class="desktop-menu-footer"><div class="desktop-menu-contact"><p class="desktop-menu-caption" data-i18n="nav.contact">Контакты</p><a href="mailto:support@skinmetrics.app">support@skinmetrics.app</a></div><a data-i18n="nav.iphone" href="#laden">Для iPhone <span aria-hidden="true">↗</span></a></div>
 </nav>
@@ -271,7 +271,7 @@
 <p data-i18n="privacy.adsBody">Без рекламных трекеров. Мы не продаём твои данные.</p>
 </div>
 </div>
-<div class="section-cta" style="margin-top:40px"><a class="link" data-i18n="privacy.full" href="/legal/datenschutz.html" style="font-size:19px">Полная политика конфиденциальности</a></div>
+<div class="section-cta" style="margin-top:40px"><a class="link" data-i18n="privacy.full" data-legal-de="/legal/datenschutz.html" data-legal-en="/legal/privacy-en.html" href="/legal/privacy-en.html" style="font-size:19px">Полная политика конфиденциальности</a></div>
 </div>
 </div>
 </section>
@@ -286,7 +286,7 @@
 <div id="faq-rest">
 <details class="faq-extra"><summary data-i18n="faq.internetQ">Мне нужен интернет? <span aria-hidden="true">+</span></summary><p data-i18n="faq.internetA">Да, для нового ИИ-анализа: фото отправляется через наш сервис-посредник моделям ИИ в США. Сохранённая история и сохранённый уход хранятся на твоём iPhone.</p></details>
 <details class="faq-extra desktop-version"><summary data-i18n="faq.storageQ">Где хранятся мои фото? <span aria-hidden="true">+</span></summary><p data-i18n="faq.storageA">Сохранённая история фото остаётся на твоём iPhone. Резервная копия iPhone тоже может включать эти данные приложения. Для ИИ-анализа уменьшенная копия фото отправляется через наш сервис-посредник моделям ИИ.</p></details>
-<details class="faq-extra"><summary data-i18n="faq.googleQ">Какие данные отправляются ИИ? <span aria-hidden="true">+</span></summary><p data-i18n="faq.googleA">Вместе с фото для ИИ-анализа отправляются нужные данные профиля. Это тип кожи, цели и проблемы кожи, возрастная группа и средства из рутины, а также аллергии, но только если они указаны в профиле. Ответы о хронических заболеваниях кожи не отправляются. <a data-i18n="faq.privacyLink" href="/legal/datenschutz.html#ds-skinmetrics">Подробнее о конфиденциальности.</a></p></details>
+<details class="faq-extra"><summary data-i18n="faq.googleQ">Какие данные отправляются ИИ? <span aria-hidden="true">+</span></summary><p data-i18n="faq.googleA">Вместе с фото для ИИ-анализа отправляются нужные данные профиля. Это тип кожи, цели и проблемы кожи, возрастная группа и средства из рутины, а также аллергии, но только если они указаны в профиле. Ответы о хронических заболеваниях кожи не отправляются. <a data-i18n="faq.privacyLink" data-legal-de="/legal/datenschutz.html#ki" data-legal-en="/legal/privacy-en.html#ki" href="/legal/privacy-en.html#ki">Подробнее о конфиденциальности.</a></p></details>
 <details class="faq-extra desktop-version"><summary data-i18n="faq.syncQ">Мои данные синхронизируются между устройствами? <span aria-hidden="true">+</span></summary><p data-i18n="faq.syncA">Синхронизации через iCloud или CloudKit сейчас нет. Резервная копия iPhone — другое: она может сохранить то, что приложение хранит локально.</p></details>
 <details class="faq-extra"><summary data-i18n="faq.exportQ">Можно экспортировать или удалить мои данные? <span aria-hidden="true">+</span></summary><p data-i18n="faq.exportA">В настройках приложения ты можешь в любой момент удалить свои данные. Экспорт бесплатный и полный: ты получаешь ZIP-файл с данными в формате JSON, понятной сводкой и фото в формате JPEG.</p></details>
 <details class="faq-extra desktop-version"><summary data-i18n="faq.routineQ">Что я могу делать со своим уходом? <span aria-hidden="true">+</span></summary><p data-i18n="faq.routineA">Собери средства и шаги ухода на утро и вечер и отмечай каждый шаг, когда он выполнен.</p></details>
@@ -309,7 +309,7 @@
 <footer class="closing-footer">
 <div class="closing-footer-inner">
 <div class="closing-footer-top"><a class="closing-brand" href="#top"><img alt="" height="30" src="/assets/img/app-icon.png" width="30"/>Skinmetrics</a>
-<div class="closing-links"><nav aria-label="Продукт" data-i18n-aria-label="footer.product"><h3 data-i18n="nav.app">Приложение</h3><a data-i18n="nav.features" href="#funktionen">Функции</a><a data-i18n="nav.iphone" href="#laden">Для iPhone</a><a data-guides-link="" data-i18n="nav.guides" href="/en/guides/" hreflang="en">Статьи <span lang="en">(English)</span></a></nav><nav aria-label="Контакты" data-i18n-aria-label="nav.contact"><h3 data-i18n="nav.contact">Контакты</h3><a data-i18n="footer.writeUs" href="mailto:support@skinmetrics.app">Напиши нам</a><a href="/support">Support</a></nav><nav aria-label="Правовая информация" data-i18n-aria-label="footer.legal"><h3 data-i18n="footer.legal">Правовая информация</h3><a data-i18n="nav.privacy" href="/legal/datenschutz.html">Конфиденциальность</a><a data-i18n="nav.terms" href="/legal/agb.html">Условия использования</a><a data-i18n="nav.imprint" href="/legal/impressum.html">Выходные данные</a></nav></div>
+<div class="closing-links"><nav aria-label="Продукт" data-i18n-aria-label="footer.product"><h3 data-i18n="nav.app">Приложение</h3><a data-i18n="nav.features" href="#funktionen">Функции</a><a data-i18n="nav.iphone" href="#laden">Для iPhone</a><a data-guides-link="" data-i18n="nav.guides" href="/en/guides/" hreflang="en">Статьи <span lang="en">(English)</span></a></nav><nav aria-label="Контакты" data-i18n-aria-label="nav.contact"><h3 data-i18n="nav.contact">Контакты</h3><a data-i18n="footer.writeUs" href="mailto:support@skinmetrics.app">Напиши нам</a><a data-legal-de="/legal/support.html" data-legal-en="/legal/support.html#english" href="/legal/support.html#english">Support</a></nav><nav aria-label="Правовая информация" data-i18n-aria-label="footer.legal"><h3 data-i18n="footer.legal">Правовая информация</h3><a data-i18n="nav.privacy" data-legal-de="/legal/datenschutz.html" data-legal-en="/legal/privacy-en.html" href="/legal/privacy-en.html">Конфиденциальность</a><a data-i18n="nav.terms" data-legal-de="/legal/agb.html" data-legal-en="/legal/terms-en.html" href="/legal/terms-en.html">Условия использования</a><a data-i18n="nav.imprint" href="/legal/impressum.html">Выходные данные</a></nav></div>
 </div>
 <div aria-hidden="true" class="closing-wordmark">Skinmetrics</div>
 <div class="closing-footer-bottom"><span>© 2026 QSYS GmbH, Wien</span><button aria-controls="language-dialog" aria-haspopup="dialog" aria-label="Язык" class="language-trigger footer-language-trigger" data-i18n-aria-label="language.label" data-language-open="" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"></path></svg><span data-language-current="">Русский</span></button><a data-i18n="footer.backTop" href="#top">Наверх ↑</a></div>
@@ -348,7 +348,7 @@
 </div>
 </dialog>
 <script src="/assets/js/locales.js?v=77"></script>
-<script src="/assets/js/i18n.js?v=70"></script>
+<script src="/assets/js/i18n.js?v=71"></script>
 <script src="/assets/js/language-menu.js?v=63"></script>
 <script src="/assets/js/desktop-nav.js?v=61"></script>
 <script src="/assets/js/landing.js?v=62"></script>
