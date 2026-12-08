@@ -1,7 +1,7 @@
 {
   "meta": [
     "Skinmetrics: app di analisi della pelle con IA e skincare",
-    "Analisi della pelle da una foto: l'IA di Skinmetrics ti dà un punteggio con 5 valori, organizza la tua routine skincare e segue i progressi. Senza account."
+    "Analisi della pelle da una foto: l'IA di Skinmetrics ti dà un punteggio con 5 indicatori, organizza la tua routine skincare e segue i progressi. Senza account."
   ],
   "nav": [
     "Vai al contenuto",
@@ -18,7 +18,7 @@
     "I tuoi dati",
     "Domande e risposte",
     "Privacy",
-    "Condizioni d’uso",
+    "Termini di servizio",
     "Note legali",
     "Contatti",
     "Per iPhone",
@@ -55,7 +55,7 @@
     "Da vicino",
     "Vedi la pelle dietro il punteggio.",
     "La tua pelle, in numeri.",
-    "Ogni controllo ti dà il punteggio della pelle e il dettaglio di chiarezza, texture, idratazione, rossore e uniformità.",
+    "Ogni check-in ti dà il punteggio della pelle e il dettaglio di chiarezza, texture, idratazione, rossore e uniformità.",
     "Un punteggio della pelle e cinque indicatori a ogni scansione.",
     "Skinmetrics: analisi dettagliata con punteggio della pelle, indicatori e zone della pelle",
     "Skincare su misura per te",
@@ -67,7 +67,7 @@
     "I tuoi progressi",
     "Il punteggio della pelle, sempre sott’occhio.",
     "Vedi cosa cambia.",
-    "Il punteggio della pelle, gli indicatori e il grafico radar ti aiutano a vedere come cambia la tua pelle. Confronta i controlli e individua le tendenze nel tempo.",
+    "Il punteggio della pelle, gli indicatori e il grafico radar ti aiutano a vedere come cambia la tua pelle. Confronta i check-in e individua le tendenze nel tempo.",
     "Confronta le tue scansioni di settimana in settimana.",
     "Skinmetrics: schermata dei progressi con punteggio della pelle e indicatori",
     "Oggi",
@@ -126,7 +126,7 @@
     "Legale",
     "Torna in alto ↑",
     "Provala gratis!",
-    "Presto su App Store."
+    "Presto sull’App Store."
   ],
   "story": [
     "Skinmetrics: Oggi, Routine, Progressi",
@@ -155,6 +155,6 @@
     "La skincare che fa per te.",
     "Ottieni la routine di mattina e di sera, e spunta ogni passaggio.",
     "Continua. Vedi il cambiamento.",
-    "Confronta i controlli e vedi come cambia la tua pelle nel tempo."
+    "Confronta i check-in e vedi come cambia la tua pelle nel tempo."
   ]
 }
