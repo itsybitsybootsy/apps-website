@@ -19,7 +19,7 @@
     "Spørgsmål og svar",
     "Privatliv",
     "Brugsvilkår",
-    "Kolofon",
+    "Juridisk information",
     "Kontakt",
     "Til iPhone",
     "Navigation",
@@ -43,7 +43,7 @@
   "statement": [
     "Forstå din hud.",
     "Gør hver dag til en bedre dag for din hud.",
-    "Tag et billede, få en AI-analyse og følg forandringerne uge for uge."
+    "Tag et foto, få en AI-analyse og følg forandringerne uge for uge."
   ],
   "features": [
     "Én app. Hele din rutine.",
@@ -55,7 +55,7 @@
     "Tættere på",
     "Se huden bag hudscoren.",
     "Din hud i tal.",
-    "Hvert tjek giver dig en hudscore og en opdeling i klarhed, tekstur, fugt, rødme og jævnhed.",
+    "Hvert check-in giver dig en hudscore og en opdeling i klarhed, tekstur, fugt, rødme og jævnhed.",
     "En hudscore og fem indikatorer ved hver scanning.",
     "Skinmetrics: detaljeret analyse med hudscore, indikatorer og hudzoner",
     "Hudpleje, der passer til dig",
@@ -67,16 +67,16 @@
     "Dine fremskridt",
     "Hold øje med din hudscore.",
     "Se, hvad der ændrer sig.",
-    "Din hudscore, indikatorer og radardiagram hjælper dig med at se, hvordan din hud ændrer sig. Sammenlign dine tjek, og få øje på tendenser over tid.",
+    "Din hudscore, indikatorer og radardiagram hjælper dig med at se, hvordan din hud ændrer sig. Sammenlign dine check-ins, og få øje på tendenser over tid.",
     "Sammenlign dine scanninger uge for uge.",
     "Skinmetrics: visning af fremskridt med hudscore og indikatorer",
     "I dag",
     "I dag",
     "Din hud i dag. Med ét blik.",
     "Din hud i dag. Med ét blik.",
-    "Din hudscore, næste rutine og streak. Alt, du skal bruge i dag, lige på din forside.",
-    "Din hudscore, næste rutine og streak. Alt, du skal bruge i dag, lige på din forside.",
-    "Skinmetrics: forside med hudscore, hudplejerutine og streak"
+    "Din hudscore, næste rutine og stribe. Alt, du skal bruge i dag, lige på din forside.",
+    "Din hudscore, næste rutine og stribe. Alt, du skal bruge i dag, lige på din forside.",
+    "Skinmetrics: forside med hudscore, hudplejerutine og stribe"
   ],
   "privacy": [
     "Din hud. Dine data.",
@@ -84,9 +84,9 @@
     "Krypteret på din iPhone",
     "Din historik og rutine ligger krypteret på din iPhone. Du behøver ingen konto.",
     "Kun med din tilladelse",
-    "Med din tilladelse sendes dit billede og relevante profiloplysninger gennem vores relay-tjeneste til AI-modeller i USA til AI-analysen.",
+    "Med din tilladelse sendes dit foto og relevante profiloplysninger gennem vores relay-tjeneste til AI-modeller i USA til AI-analysen.",
     "Du har styringen",
-    "Du kan når som helst slette dine data i appen og eksportere dem gratis, som en fil med dine data og billeder.",
+    "Du kan når som helst slette dine data i appen og eksportere dem gratis som en fil med dine data og fotos.",
     "Ingen reklamer",
     "Ingen reklametrackere. Vi sælger ikke dine data.",
     "Læs hele privatlivspolitikken"
@@ -96,22 +96,22 @@
     "Skal jeg have en konto?",
     "Nej. Du kan bruge Skinmetrics uden at oprette en konto eller logge ind.",
     "Hvordan virker hudanalysen?",
-    "Tag et billede af din hud. Med din tilladelse sendes billedet og relevante profiloplysninger gennem vores relay-tjeneste, hvor AI-modeller analyserer dem. Derefter kan du se resultaterne i appen.",
+    "Tag et foto af din hud. Med din tilladelse sendes fotoet og relevante profiloplysninger gennem vores relay-tjeneste, hvor AI-modeller analyserer dem. Derefter kan du se resultaterne i appen.",
     "Hvad fortæller hudscoren mig?",
     "Hudscoren opsummerer AI'ens vurdering af din hud. De enkelte indikatorer og din historik hjælper dig med at sammenligne resultater. Vurderingen kan være unøjagtig og er ikke en medicinsk måling.",
-    "Hvordan tager jeg billeder, jeg kan sammenligne?",
+    "Hvordan tager jeg fotos, jeg kan sammenligne?",
     "Prøv at bruge lignende lys, afstand og vinkler hver gang. Undgå filtre, hårde skygger og stærkt modlys. Forskellige forhold kan påvirke resultaterne.",
     "Skal jeg have internet?",
-    "Ja, til en ny AI-analyse: dit billede sendes gennem vores relay-tjeneste til AI-modeller i USA. Din gemte historik og rutine ligger på din iPhone.",
-    "Hvor gemmes mine billeder?",
-    "Din gemte billedhistorik bliver på din iPhone. En iPhone-sikkerhedskopi kan også indeholde disse appdata. Til AI-analysen sendes en mindre kopi af billedet gennem vores relay-tjeneste til AI-modeller.",
+    "Ja, til en ny AI-analyse: dit foto sendes gennem vores relay-tjeneste til AI-modeller i USA. Din gemte historik og rutine ligger på din iPhone.",
+    "Hvor gemmes mine fotos?",
+    "Din gemte fotohistorik bliver på din iPhone. En iPhone-sikkerhedskopi kan også indeholde disse appdata. Til AI-analysen sendes en mindre kopi af fotoet gennem vores relay-tjeneste til AI-modeller.",
     "Hvilke data sendes til AI'en?",
-    "Sammen med billedet sendes relevante profiloplysninger til AI-analysen. Det omfatter hudtype, hudmål og bekymringer, aldersgruppe og rutineprodukter samt allergier, men kun hvis du har oplyst dem. Svar om kroniske hudsygdomme sendes ikke.",
+    "Det omfatter hudtype, hudmål og hudproblemer, aldersgruppe",
     "Mere om privatliv.",
     "Synkroniseres mine data på tværs af enheder?",
     "Der er i øjeblikket ingen iCloud- eller CloudKit-synkronisering. En iPhone-sikkerhedskopi er noget andet: den kan sikkerhedskopiere appens lokale data.",
     "Kan jeg eksportere eller slette mine data?",
-    "I appens indstillinger kan du når som helst slette dine data. Eksporten er gratis og komplet: Du får en ZIP-fil med dine data som JSON, en læsbar oversigt og dine billeder som JPEG.",
+    "I appens indstillinger kan du når som helst slette dine data. Eksporten er gratis og komplet: Du får en ZIP-fil med dine data som JSON, en læsbar oversigt og dine fotos som JPEG.",
     "Hvad kan jeg gøre med min rutine?",
     "Organisér dine produkter og hudplejetrin til morgen og aften, og sæt flueben ved hvert trin, når du har klaret det.",
     "Er det en medicinsk diagnose?",
@@ -138,7 +138,7 @@
     "Rutine: hudpleje morgen og aften",
     "Fremskridt: hudscore og forandringer over tid",
     "Vis i dag",
-    "Skinmetrics: forside med hudscore, hudplejerutine og streak"
+    "Skinmetrics: forside med hudscore, hudplejerutine og stribe"
   ],
   "language": [
     "Sprog",
@@ -150,11 +150,11 @@
   "steps": [
     "SÅDAN VIRKER DET",
     "Din hud. En AI-hudplejeapp.",
-    "Ét billede. Dit første skridt.",
-    "Tag et billede. Hudpleje-AI giver dig en hudscore.",
+    "Ét foto. Dit første skridt.",
+    "Tag et foto. Hudpleje-AI giver dig en hudscore.",
     "Hudpleje, der passer til dig.",
     "Få en morgen- og aftenrutine, og sæt flueben ved hvert trin.",
     "Bliv ved. Se forandringen.",
-    "Sammenlign dine tjek, og se hvordan din hud ændrer sig over tid."
+    "Sammenlign dine check-ins, og se, hvordan din hud ændrer sig over tid."
   ]
 }

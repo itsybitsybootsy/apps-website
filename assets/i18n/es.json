@@ -1,7 +1,7 @@
 {
   "meta": [
     "Skinmetrics: app de análisis de piel con IA y rutina facial",
-    "Análisis de piel con una foto: la IA de Skinmetrics te da una puntuación con 5 valores, organiza tu rutina de cuidado y sigue tu progreso. Sin cuenta. iPhone."
+    "Análisis de piel con una foto: la IA de Skinmetrics te da una puntuación de piel con 5 indicadores, organiza tu rutina de cuidado y sigue tu progreso. Sin cuenta."
   ],
   "nav": [
     "Ir al contenido",
@@ -55,28 +55,28 @@
     "Más de cerca",
     "Mira la piel que hay detrás de la puntuación.",
     "Tu piel, en cifras.",
-    "Cada registro te da una puntuación de la piel y un desglose de claridad, textura, hidratación, rojeces y uniformidad.",
-    "Una puntuación de la piel y cinco indicadores con cada escaneo.",
-    "Skinmetrics: análisis detallado con puntuación de la piel, indicadores y zonas de la piel",
+    "Cada registro te da una puntuación de piel y un desglose de claridad, textura, hidratación, rojeces y uniformidad.",
+    "Una puntuación de piel y cinco indicadores con cada escaneo.",
+    "Skinmetrics: análisis detallado con puntuación de piel, indicadores y zonas de la piel",
     "Cuidado a tu medida",
-    "Una rutina que le funciona a tu piel.",
+    "Una rutina que funciona con tu piel.",
     "Tu rutina diaria.",
     "Limpiador, sérum, crema hidratante y protector solar: ten las rutinas de mañana y de noche en un solo sitio, y marca cada paso sobre la marcha.",
     "Tus productos. Tus pasos. Mañana y noche.",
     "Skinmetrics: rutina de cuidado personalizada, con pasos de mañana y de noche",
     "Tu progreso",
-    "Sigue de cerca tu puntuación de la piel.",
+    "Sigue de cerca tu puntuación de piel.",
     "Mira qué cambia.",
-    "La puntuación de la piel, los indicadores y el gráfico de radar te ayudan a ver cómo cambia tu piel. Compara los registros y detecta tendencias con el tiempo.",
+    "Tu puntuación de piel, los indicadores y el gráfico de radar te ayudan a ver cómo cambia tu piel. Compara los registros y detecta tendencias con el tiempo.",
     "Compara tus escaneos semana a semana.",
-    "Skinmetrics: vista de progreso con puntuación de la piel e indicadores",
+    "Skinmetrics: vista de progreso con puntuación de piel e indicadores",
     "Hoy",
     "Hoy",
     "Tu piel, hoy. De un vistazo.",
     "Tu piel, hoy. De un vistazo.",
-    "La puntuación de la piel, la próxima rutina y la racha. Todo lo que necesitas hoy, justo en la pantalla de inicio.",
-    "La puntuación de la piel, la próxima rutina y la racha. Todo lo que necesitas hoy, justo en la pantalla de inicio.",
-    "Skinmetrics: pantalla de inicio con puntuación de la piel, rutina de cuidado y racha"
+    "Tu puntuación de piel, tu próxima rutina y tu racha. Todo lo que necesitas hoy, justo en la pantalla de inicio.",
+    "Tu puntuación de piel, tu próxima rutina y tu racha. Todo lo que necesitas hoy, justo en la pantalla de inicio.",
+    "Skinmetrics: pantalla de inicio con puntuación de piel, rutina de cuidado y racha"
   ],
   "privacy": [
     "Tu piel. Tus datos.",
@@ -97,8 +97,8 @@
     "No. Puedes usar Skinmetrics sin registrarte ni iniciar sesión.",
     "¿Cómo funciona el análisis de la piel?",
     "Haz una foto de tu piel. Con tu permiso, la foto y los datos relevantes del perfil se envían a través de nuestro servicio de retransmisión, y los modelos de IA los analizan. Después puedes ver los resultados en la app.",
-    "¿Qué me dice la puntuación de la piel?",
-    "La puntuación de la piel resume la valoración que la IA hace de tu piel. Cada indicador y el historial te ayudan a comparar resultados. La valoración puede ser imprecisa y no es una medición médica.",
+    "¿Qué me dice la puntuación de piel?",
+    "La puntuación de piel resume la valoración que la IA hace de tu piel. Cada indicador y el historial te ayudan a comparar resultados. La valoración puede ser imprecisa y no es una medición médica.",
     "¿Cómo hago fotos que pueda comparar?",
     "Intenta que la luz, la distancia y los ángulos sean parecidos cada vez. Evita filtros, sombras duras y contraluz fuerte. Condiciones distintas pueden influir en los resultados.",
     "¿Necesito conexión a internet?",
@@ -134,11 +134,11 @@
     "Mostrar análisis",
     "Mostrar rutina",
     "Mostrar progreso",
-    "Análisis: puntuación de la piel, indicadores y zonas de la piel",
+    "Análisis: puntuación de piel, indicadores y zonas de la piel",
     "Rutina: cuidado de mañana y de noche",
-    "Progreso: puntuación de la piel y cambios con el tiempo",
+    "Progreso: puntuación de piel y cambios con el tiempo",
     "Mostrar hoy",
-    "Skinmetrics: pantalla de inicio con puntuación de la piel, rutina de cuidado y racha"
+    "Skinmetrics: pantalla de inicio con puntuación de piel, rutina de cuidado y racha"
   ],
   "language": [
     "Idioma",
@@ -151,7 +151,7 @@
     "CÓMO FUNCIONA",
     "Tu piel. Una app de cuidado con IA.",
     "Una foto. Tu primer paso.",
-    "Haz una foto. La IA de cuidado de la piel te da tu puntuación.",
+    "Haz una foto. La IA de cuidado de la piel te da tu puntuación de piel.",
     "Cuidado a tu medida.",
     "Consigue tu rutina de mañana y de noche, y marca cada paso.",
     "Sigue adelante. Mira el cambio.",

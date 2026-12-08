@@ -54,7 +54,7 @@ COPY = {
             'uneven': 'Du märker glans i bara ett område. Det kan passa in på blandhy. Titta igen en vanlig dag och lägg märke till om det andra området också känns torrt.',
             'dry': 'Du har sett tecken som kan höra ihop med torr hy. Upprepa testet en vanlig dag. Om huden stramar direkt efter tvätt kan det också bero på rengöringen.',
             'balanced': 'Dina observationer passar med balanserad hy. Inget område stramar eller blir tydligt blankt. Upprepa testet om det förändras.',
-            'unclear': 'Det är svårt att urskilja ett mönster än. Jämför samma två områden igen i jämnt ljus en vanlig dag.',
+            'unclear': 'Det finns inte tillräckligt med information för att se ett mönster ännu. Jämför samma två områden igen i jämnt ljus en vanlig dag.',
         },
     },
     'pl': {
@@ -111,7 +111,7 @@ def markup(lang):
         f'<span data-pattern="{key}" hidden>{escape(text)}</span>'
         for key, text in copy['results'].items()
     )
-    return f'''<section class="skin-check" data-analytics-private aria-labelledby="skin-check-title" hidden>
+    return f'''<section class="skin-check" aria-labelledby="skin-check-title" hidden>
   <h2 id="skin-check-title">{escape(copy["title"])}</h2>
   <p>{escape(copy["intro"])}</p>
   <form>

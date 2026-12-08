@@ -32,7 +32,7 @@
     <div class="legal">
       <span class="eyebrow">Legal</span>
       <h1 class="display">Privacy Policy</h1>
-      <p class="meta">Last updated: 7 December 2026 (version 2026-12) &middot; Applies to the website skinmetrics.app and the <strong>Skinmetrics</strong> app for iOS and Android.</p>
+      <p class="meta">Last updated: 8 December 2026 (version 2026-12) &middot; Applies to the website skinmetrics.app and the <strong>Skinmetrics</strong> app for iOS and Android.</p>
 
       <div class="note">
         <p>This is a convenience translation. Where the versions differ, the <a href="datenschutz.html" hreflang="de" lang="de">German version</a> is legally binding.</p>
@@ -94,7 +94,7 @@
         <li><strong>AI analysis only with your explicit consent.</strong> For an analysis, the app sends your photos and selected profile information, including health information, through our relay service at Cloudflare to OpenRouter, which forwards them to hosted AI models (Meta Llama 4, Google Gemma 4, Alibaba Qwen3-VL). These recipients are based in the USA. We do not store the content.</li>
         <li><strong>Usage statistics only if you allow them.</strong> The app then sends events such as "screen viewed" with a random installation ID to our own service, with data stored in the EU. Photos, scan results and health information are never included.</li>
         <li><strong>No advertising, no tracking, no sale of data.</strong> No third-party advertising, tracking, crash or analytics SDKs.</li>
-        <li><strong>Website without cookies.</strong> Our own lean audience measurement, without cookies or device identifiers; you can object to it.</li>
+        <li><strong>Website without cookies or measurement.</strong> The website sets no cookies and collects no visitor statistics.</li>
         <li><strong>You are in control.</strong> In the app you can export and delete your data free of charge at any time and withdraw consent.</li>
       </ul>
 
@@ -121,37 +121,12 @@
         </thead>
         <tbody>
           <tr><td><code>skinmetrics.language</code> (local storage)</td><td>the language you chose, so the site appears in that language</td><td>only once you pick a language in the language menu; until you choose "Automatic" or clear site data</td></tr>
-          <tr><td><code>skinmetrics-analytics-opt-out</code> (local storage)</td><td>your objection to audience measurement</td><td>only once you tap "disable" below; until you re-enable measurement or clear site data</td></tr>
+          <tr><td><code>skinmetrics.routineChecklist</code> (local storage)</td><td>which steps you ticked in the weekly checklist in the guides, so they stay ticked on your next visit</td><td>only once you tick a step; until the next week (the list is then cleared) or until you clear site data</td></tr>
           <tr><td><code>sm-g</code> (session storage)</td><td>which variant of the hero image the home page shows, so it doesn't change when you come back</td><td>when the home page loads; until you close the tab</td></tr>
         </tbody>
       </table>
 
-      <p>These entries serve only display purposes or respecting your objection, are not sent to us and contain no identifier. They are therefore permitted without consent under <span class="lawtag">§ 165(3) TKG 2021</span> (Austrian Telecommunications Act).</p>
-
-      <h3 id="reichweitenmessung">Our own audience measurement without cookies</h3>
-
-      <p>We want to know which pages are read and where visitors come from, so we can improve the website. To do so, a script on this website sends a short report when you leave a page to a service we operate on Cloudflare Workers (<code>skinmetrics-site.contact-qsystems.workers.dev</code>). Measurement runs on the home page, the language versions and this privacy policy. No cookies are set, no identifiers are stored on your device, no device or browser characteristics are read, and no profiles are built across days.</p>
-
-      <p><strong>What the report contains:</strong></p>
-      <ul>
-        <li>the page and language version visited, the previous page on this website, the referring website (address without parameters) and campaign parameters (<code>utm_*</code>); for ad clicks only the name of the click parameter (e.g. "gclid"), not its value</li>
-        <li>time spent on the page (total and visible)</li>
-        <li>clicks on links and buttons of this website, identified by a fixed label or the link target, without click position; whether and after how long an email link was used</li>
-        <li>a random ID for this single page view (held in memory only, not stored on your device) and the time, rounded to the minute</li>
-      </ul>
-
-      <p><strong>What the service derives from the request:</strong> from the IP address, country, region, continent, EU membership and time zone (and from that, time of day and weekday); from the browser identifier, browser with major version, operating system and device class (smartphone, tablet or computer). To count visitors per day, the service forms a truncated hash from the IP address, browser identifier and a random value generated anew each day. The random value is deleted shortly after midnight (UTC) the following day; after that the hash can no longer be linked to anyone, and visits on different days cannot be linked. <strong>The IP address and the full browser identifier are not stored.</strong></p>
-
-      <p><strong>Storage:</strong> in a Cloudflare D1 database located in the EU ("EU" jurisdiction), automatically deleted after 25 months. Only we can analyse the data, via password-protected access. Cloudflare is our processor (see <a href="#empfaenger">chapter 6</a>).</p>
-
-      <p><strong>Legal basis:</strong> our legitimate interest in improving the website, <span class="lawtag">Art. 6(1)(f) GDPR</span>. The measurement stores nothing on your device and reads no characteristics of your device or browser; only information about the page view itself is transmitted. In our assessment, consent under <span class="lawtag">§ 165(3) TKG 2021</span> is therefore not required.</p>
-
-      <p><strong>Objection</strong> (<span class="lawtag">Art. 21 GDPR</span>): at any time, including by email to <a href="mailto:support@skinmetrics.app">support@skinmetrics.app</a>. If your browser sends "Global Privacy Control" or "Do Not Track", no measurement takes place. Without JavaScript, none either. Or disable it here for this browser:</p>
-
-      <p class="optout" data-sm-optout-wrap hidden>
-        <button type="button" data-sm-optout data-label-off="Disable audience measurement in this browser" data-label-on="Re-enable audience measurement"></button>
-        <span role="status" data-sm-optout-status data-text-on="Measurement is active." data-text-off="Measurement is disabled. A single entry without an identifier is stored in your browser's local storage for this." data-text-signal="Measurement is off because your browser sends &quot;Global Privacy Control&quot; or &quot;Do Not Track&quot;."></span>
-      </p>
+      <p>These entries serve only display purposes, are not sent to us and contain no identifier. They are therefore permitted without consent under <span class="lawtag">§ 165(3) TKG 2021</span> (Austrian Telecommunications Act).</p>
 
       <h3>External links</h3>
 
@@ -337,12 +312,12 @@
 
       <p>We do not sell data and do not pass data on for advertising or for third parties' own purposes. These are the only recipients.</p>
 
-      <h3>Cloudflare: relay service, usage statistics and audience measurement</h3>
+      <h3>Cloudflare: relay service and usage statistics</h3>
       <ul>
-        <li><strong>Who:</strong> Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, as infrastructure for our services <code>skinmetrics-ai</code> (AI relay), <code>skinmetrics-analytics</code> (app usage statistics) and <code>skinmetrics-site</code> (website audience measurement) in our Cloudflare account.</li>
-        <li><strong>Data:</strong> see <a href="#ki">5.2</a>, <a href="#nutzungsstatistik">5.4</a> and <a href="#reichweitenmessung">chapter 3</a>.</li>
+        <li><strong>Who:</strong> Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, as infrastructure for our services <code>skinmetrics-ai</code> (AI relay) and <code>skinmetrics-analytics</code> (app usage statistics) in our Cloudflare account.</li>
+        <li><strong>Data:</strong> see <a href="#ki">5.2</a> and <a href="#nutzungsstatistik">5.4</a>.</li>
         <li><strong>Role:</strong> processor, <span class="lawtag">Art. 28 GDPR</span>, on the basis of Cloudflare's Data Processing Addendum, which forms part of the self-serve agreement.</li>
-        <li><strong>Third country:</strong> the databases for usage statistics and audience measurement are located in the EU; the AI relay runs on Cloudflare's global network. Access by Cloudflare, Inc. from the USA is possible. Basis: Cloudflare is certified under the EU-U.S. Data Privacy Framework, <span class="lawtag">Art. 45 GDPR</span>; additionally, standard contractual clauses in the Data Processing Addendum, <span class="lawtag">Art. 46(2)(c) GDPR</span>.</li>
+        <li><strong>Third country:</strong> the usage statistics database is located in the EU; the AI relay runs on Cloudflare's global network. Access by Cloudflare, Inc. from the USA is possible. Basis: Cloudflare is certified under the EU-U.S. Data Privacy Framework, <span class="lawtag">Art. 45 GDPR</span>; additionally, standard contractual clauses in the Data Processing Addendum, <span class="lawtag">Art. 46(2)(c) GDPR</span>.</li>
       </ul>
 
       <h3>OpenRouter: routing to AI models</h3>
@@ -406,7 +381,6 @@
           <tr><td>App Attest entry (iOS)</td><td>relay service</td><td>180 days after last use</td></tr>
           <tr><td>Quota counters with installation ID or IP hash</td><td>relay service</td><td>until end of day (UTC), then deleted at the next clean-up, usually within a day</td></tr>
           <tr><td>Usage statistics</td><td>Cloudflare D1, EU</td><td>14 months, or until you delete them</td></tr>
-          <tr><td>Website audience measurement</td><td>Cloudflare D1, EU</td><td>25 months; daily random value until shortly after midnight (UTC) the following day</td></tr>
           <tr><td>Emails</td><td>mailbox</td><td>up to 12 months after the enquiry is closed, longer only where legally required (see <a href="#kontakt">chapter 4</a>)</td></tr>
           <tr><td>Forwarding logs</td><td>ImprovMX</td><td>7 days</td></tr>
           <tr><td>Website server logs</td><td>GitHub</td><td>not published by GitHub</td></tr>
@@ -509,6 +483,5 @@
   </div>
 </footer>
 
-<script src="/assets/js/analytics.js?v=9" defer></script>
 </body>
 </html>

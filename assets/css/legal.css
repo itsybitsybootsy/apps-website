@@ -193,10 +193,3 @@ main{display:block}
   body{background:#fff}
 }
 
-/* Opt-out control for the audience measurement (privacy pages) */
-.optout{margin:18px 0}
-.optout button{font:inherit;font-weight:600;color:var(--sage-dd);background:var(--paper);border:1px solid var(--sage-d);border-radius:999px;padding:10px 20px;cursor:pointer}
-.optout button:hover{background:var(--sage-wash)}
-.optout button:focus-visible{outline:2px solid var(--sage-dd);outline-offset:2px}
-.optout [role=status]{display:block;margin-top:10px;color:var(--ink2)}
-.optout button[hidden]{display:none}
