@@ -44,7 +44,9 @@ for (const [locale, href] of languagePaths) {
   const guide = guidePaths[locale] || guidePaths.en;
   assert.deepEqual(guides, [skinCheckPaths[locale] || guide, guide], `${href} links to its available test and guide in the initial HTML`);
   if (!guidePaths[locale]) assert(html.includes('<span lang="en">(English)</span>'), `${href} identifies the English fallback`);
-  const tools = catalog.languages.find(language => language.code === locale).browserTools;
+  const {analysisGuide, browserTools:tools} = catalog.languages.find(language => language.code === locale);
+  const analysisPath = html.match(/<p id="analysis-guide-link"><a href="([^"]+)"/)?.[1];
+  assert.equal(analysisPath, analysisGuide?.href, `${href} links to its localized analysis example`);
   const toolSection = html.match(/<section\b[^>]*id="browser-tools"[\s\S]*?<\/section>/)?.[0];
   assert.equal(Boolean(toolSection), Boolean(tools), `${href} shows the tools available in its language`);
   if (tools) assert.deepEqual([...toolSection.matchAll(/<a href="([^"]+)"/g)].map(([,path])=>path),
@@ -66,34 +68,41 @@ function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/
   const images=[{},{}],play=[{}];
   const toolHeading={},toolLinks=[{},{},{}];
   const toolsSection={querySelector(){return toolHeading;},querySelectorAll(){return toolLinks;}};
+  const analysisLink={},analysisSection={querySelector(){return analysisLink;}};
   const document={documentElement:{classList:{add(){}},lang:'de',dir:'ltr',getAttribute(n){return n==='data-static-locale'?(pinned||null):null;}},createElement:()=>({}),
-    getElementById(id){return id==='browser-tools'?toolsSection:null;},
+    getElementById(id){return {'browser-tools':toolsSection,'analysis-guide-link':analysisSection}[id] || null;},
     querySelectorAll(s){return s==='[data-language-current]'?currentLabels:s==='[data-guides-link]'?guideLinks:s==='.store-badge img'?images:s==='.play-store-badge img'?play:[labelled,aria];},dispatchEvent(e){this.lastEvent=e;}};
   const window={SkinmetricsCatalog:catalog,location:{href:url},history:{replaceState(a,b,u){window.location.href=u;}},addEventListener:(n,f)=>events.set(n,f)};
   const navigator={languages,language:languages[0],userAgent};
   const localStorage={getItem(k){if(blocked)throw Error('blocked');return store.get(k)||null;},setItem(k,v){if(blocked)throw Error('blocked');store.set(k,v);},removeItem(k){if(blocked)throw Error('blocked');store.delete(k);}};
   vm.runInNewContext(runtime,{window,document,navigator,localStorage,URL,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}}});
-  return {window,document,navigator,store,currentLabels,guideLinks,events,images,play,text,icon,labelled,aria,toolsSection,toolHeading,toolLinks,api:window.SkinmetricsI18n};
+  return {window,document,navigator,store,currentLabels,guideLinks,events,images,play,text,icon,labelled,aria,analysisSection,analysisLink,toolsSection,toolHeading,toolLinks,api:window.SkinmetricsI18n};
 }
 {
   const t=setup({languages:['sv-SE']});
   assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.sv, guidePaths.sv]);
   assert.equal(t.guideLinks[0].label,'Snabbt hudtypstest');
+  assert.equal(t.analysisLink.href,'/sv/hudanalys-online/');
   t.api.select('pl', true);
   assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.pl, guidePaths.pl]);
   assert.equal(t.toolsSection.hidden,false);
+  assert.equal(t.analysisLink.href,'/pl/analiza-skory-online/');
   assert.equal(t.toolHeading.textContent,'Bezpłatne narzędzia do pielęgnacji');
   assert(t.toolLinks.every(link=>link.href.startsWith('/pl/')));
   t.api.select('da', true);
   assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.da, guidePaths.da]);
   assert.equal(t.guideLinks[0].label,'Hurtig hudtypetest');
+  assert.equal(t.analysisLink.href,'/da/digital-hudanalyse/');
   assert.equal(t.toolsSection.hidden,true);
   t.api.select('es', true);
   assert.deepEqual(t.guideLinks.map(link=>link.href), [guidePaths.en, guidePaths.en]);
   assert.equal(t.guideLinks[0].label,catalog.locales.es['nav.guides']+' (English)');
+  assert.equal(t.analysisSection.hidden,true);
   t.api.select('en', true);
   assert.deepEqual(t.guideLinks.map(link=>link.href), [skinCheckPaths.en, guidePaths.en]);
   assert.equal(t.guideLinks[0].label,'Quick skin type self-check');
+  assert.equal(t.analysisSection.hidden,false);
+  assert.equal(t.analysisLink.href,'/en/guides/ai-skin-analysis-app/');
   console.log('PASS language changes show the local test and guide or identify the English fallback');
 }
 {

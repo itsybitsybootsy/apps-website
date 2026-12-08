@@ -198,6 +198,13 @@ def translate(soup, strings, language):
             el.string = check['label']
         elif not guide_href:
             el.append(BeautifulSoup(' <span lang="en">(English)</span>', 'html.parser'))
+    analysis = soup.find(id='analysis-guide-link')
+    if analysis:
+        if guide := language.get('analysisGuide'):
+            analysis.a['href'] = guide['href']
+            analysis.a.string = guide['label']
+        else:
+            analysis.decompose()
     for el in soup.select('[data-language-current]'):
         el.string = language['name']
     for el in soup.select('.store-badge img'):

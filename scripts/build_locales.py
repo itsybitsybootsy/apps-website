@@ -25,6 +25,10 @@ registry = [
 catalog={'languages':[], 'locales':{}}
 skin_checks = {}
 routine_guides = {}
+analysis_guides = {}
+analysis_labels = {'de': 'Hautanalyse mit Beispiel ansehen', 'en': 'See a skin analysis example',
+                   'sv': 'Se ett exempel på hudanalys', 'pl': 'Zobacz przykładową analizę skóry',
+                   'da': 'Se et eksempel på en hudanalyse'}
 tool_headings = {'de': 'Kostenlose Hautpflege-Tools', 'en': 'Free skincare tools',
                  'sv': 'Gratis verktyg för hudvård', 'pl': 'Bezpłatne narzędzia do pielęgnacji'}
 for fragment in GUIDE_SOURCE.glob('*/*.html'):
@@ -34,6 +38,8 @@ for fragment in GUIDE_SOURCE.glob('*/*.html'):
   skin_checks[code] = {'href': article['path'], 'label': SKIN_CHECK_COPY[code]['title']}
  if article['pair'] == 'routine-order' and code in ROUTINE_COPY:
   routine_guides[code] = {'href': article['path'] + '#weekly-routine', 'label': ROUTINE_COPY[code]['title']}
+ if article['pair'] == 'ai-skin-analysis' and code in analysis_labels:
+  analysis_guides[code] = {'href': article['path'], 'label': analysis_labels[code]}
 for code,name,apple,play in registry:
  path=SOURCE / (code+'.json')
  if not path.exists():continue
@@ -48,6 +54,7 @@ for code,name,apple,play in registry:
    flattened[section+'.'+key]=value
  language={'code':code,'name':name,'dir':'rtl' if code in ('ar','he') else 'ltr'}
  if code in skin_checks:language['skinCheck']=skin_checks[code]
+ if code in analysis_guides:language['analysisGuide']=analysis_guides[code]
  if code in tool_headings and code in skin_checks and code in routine_guides and code in PHOTO_COMPARE:
   photo = PHOTO_COMPARE[code]
   language['browserTools'] = {'heading': tool_headings[code], 'links': [

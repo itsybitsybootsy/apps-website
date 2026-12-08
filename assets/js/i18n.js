@@ -87,6 +87,16 @@
         link.append(fallbackLabel);
       }
     });
+    var analysisSection = document.getElementById('analysis-guide-link');
+    if (analysisSection) {
+      var analysisGuide = language.analysisGuide;
+      analysisSection.hidden = !analysisGuide;
+      if (analysisGuide) {
+        var analysisLink = analysisSection.querySelector('a');
+        analysisLink.href = analysisGuide.href;
+        analysisLink.textContent = analysisGuide.label;
+      }
+    }
     var toolsSection = document.getElementById('browser-tools');
     if (toolsSection) {
       var tools = language.browserTools;
