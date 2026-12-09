@@ -18,7 +18,8 @@ import json
 import re
 import subprocess
 from bs4 import BeautifulSoup, NavigableString
-from build_guides import LANG as GUIDE_LOCALES, PHOTO_COMPARE, SRC as GUIDE_SOURCE, parse
+from build_guides import (LANG as GUIDE_LOCALES, REMOVED_PAGES, SRC as GUIDE_SOURCE, NOINDEX_PATHS,
+                          STORE_URL, LAUNCHED, APP_FREE, app_id, page_dates, parse)
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://skinmetrics.app'
@@ -28,12 +29,9 @@ ROOT_LOCALE = 'de'  # language of the hand-edited index.html served at /
 BRAND_ALIASES = ['Skin Metrics', 'SkinMetrics']  # how people actually type the brand
 SCREENSHOTS = [SITE + '/assets/img/product/' + name for name in
                ('today-iphone17.webp', 'routine-iphone17.webp', 'progress-iphone17.webp')]
-# Indexable pages besides the landing pages (sitemap only; no hreflang cluster).
-LEGAL_PAGES = ['legal/datenschutz.html', 'legal/privacy-en.html', 'legal/agb.html',
-               'legal/terms-en.html', 'legal/impressum.html', 'legal/support.html']
+# Legal pages and support.html stay index,follow but are not listed in the sitemap.
 # Only scan hub folders. Guides directly under a localized homepage are added from source below.
 GUIDE_DIRS = {locale['base'].strip('/') for locale in GUIDE_LOCALES.values() if locale['base'] != locale['cta_href']}
-GUIDE_DIRS.update(tool['path'].strip('/') for tool in PHOTO_COMPARE.values())
 # Repo folders GitHub Pages also serves but that are not part of the site.
 PRIVATE_DIRS = ['/scripts/', '/tests/', '/tools/', '/analytics-worker/']
 START, END = '<!-- seo:start -->', '<!-- seo:end -->'
@@ -61,7 +59,7 @@ def page_url(code):
 
 
 def lastmod(*paths):
-    """Date of the last commit touching any of the paths, so lastmod stays truthful."""
+    """Date of the last commit touching any of the paths (the page's own source files only)."""
     today = datetime.date.today().isoformat()
     try:
         def git(*args):
@@ -72,6 +70,11 @@ def lastmod(*paths):
         return git('log', '-1', '--format=%cs') or today
     except (OSError, subprocess.CalledProcessError):
         return today
+
+
+def sources_of(code):
+    """Files a landing page is generated from: its translation, plus index.html for the root page."""
+    return ['index.html', 'assets/i18n/de.json'] if code == ROOT_LOCALE else [f'assets/i18n/{code}.json']
 
 
 def esc(value):
@@ -112,14 +115,6 @@ def add_browser_tools(source, language):
     return re.sub(pattern, lambda _: TOOLS_START + block + TOOLS_END, source, count=1, flags=re.S)
 
 
-def faq_pairs(strings):
-    pairs = []
-    for key in strings:
-        if key.startswith('faq.') and key.endswith('Q') and key[:-1] + 'A' in strings:
-            pairs.append((strings[key], strings[key[:-1] + 'A']))
-    return pairs
-
-
 def seo_block(code, strings, canonical, codes):
     title, description = strings['meta.title'], strings['meta.description']
     graph = [
@@ -139,15 +134,17 @@ def seo_block(code, strings, canonical, codes):
          'image': OG_IMAGE, 'screenshot': SCREENSHOTS, 'url': canonical, 'inLanguage': code,
          'publisher': {'@id': SITE + '/#org'}},
     ]
-    pairs = faq_pairs(strings)
-    if pairs:
-        graph.append({'@type': 'FAQPage', 'inLanguage': code, 'mainEntity': [
-            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}
-            for q, a in pairs]})
+    if LAUNCHED and STORE_URL:  # never add aggregateRating
+        app = graph[-1]
+        app['downloadUrl'] = STORE_URL
+        if APP_FREE:
+            app['offers'] = {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}
     ld = json.dumps({'@context': 'https://schema.org', '@graph': graph},
                     ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     lines = [START, '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />',
              f'<link rel="canonical" href="{canonical}" />']
+    if app_id():
+        lines.append(f'<meta name="apple-itunes-app" content="app-id={app_id()}" />')
     for other in codes:
         lines.append(f'<link rel="alternate" hreflang="{other}" href="{page_url(other)}" />')
     lines.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}/" />')
@@ -200,10 +197,13 @@ def translate(soup, strings, language):
         if check:
             el.string = check['label']
         elif not guide_href:
+            if el.has_attr('data-skin-check-link'):  # hero pill: its source text is German
+                el.string = t('nav.guides')
             el.append(BeautifulSoup(' <span lang="en">(English)</span>', 'html.parser'))
     analysis = soup.find(id='analysis-guide-link')
     if analysis:
-        if guide := language.get('analysisGuide'):
+        guide = language.get('analysisGuide')
+        if guide and guide['href'] not in NOINDEX_PATHS:
             analysis.a['href'] = guide['href']
             analysis.a.string = guide['label']
         else:
@@ -265,20 +265,20 @@ def main():
     alternates = ''.join(
         f'<xhtml:link rel="alternate" hreflang="{c}" href="{page_url(c)}"/>' for c in codes
     ) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>'
-    shared = ['index.html', 'assets/img/product', 'assets/img/hero']
+    # lastmod comes from the page's own source only; shared CSS/JS/images never re-stamp every URL.
     body = ''.join(
-        f'<url><loc>{page_url(c)}</loc><lastmod>{lastmod(*shared, f"assets/i18n/{c}.json")}</lastmod>'
+        f'<url><loc>{page_url(c)}</loc><lastmod>{lastmod(*sources_of(c))}</lastmod>'
         f'{alternates}</url>\n' for c in codes)
     guide_pages = {str(p.relative_to(ROOT)) for d in GUIDE_DIRS for p in (ROOT / d).glob('**/index.html')}
     article_paths = {parse(fragment)['path'].strip('/') + '/index.html' for fragment in GUIDE_SOURCE.glob('*/*.html')}
     guide_pages.update(path for path in article_paths if (ROOT / path).is_file())
+    guide_pages = {path for path in guide_pages
+                   if '/' + path[:-len('index.html')] not in NOINDEX_PATHS | set(REMOVED_PAGES)}
+    dates = page_dates()  # written by build_guides.py: moves only when a page's own source changes
     body += ''.join(
         f'<url><loc>{SITE}/{path[:-len("index.html")]}</loc>'
-        f'<lastmod>{lastmod(path)}</lastmod></url>\n'
+        f'<lastmod>{dates.get(path) or lastmod(path)}</lastmod></url>\n'
         for path in sorted(guide_pages))
-    body += ''.join(
-        f'<url><loc>{SITE}/{path}</loc><lastmod>{lastmod(path)}</lastmod></url>\n'
-        for path in LEGAL_PAGES)
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '

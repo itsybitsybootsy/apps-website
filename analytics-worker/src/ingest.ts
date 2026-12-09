@@ -4,6 +4,7 @@ import { SCHEMA_VERSION, type Beacon, type Interaction } from "./payload";
 import { siteOrigin, type Env } from "./env";
 import { isBot, parseUA } from "./ua";
 import { randomHex, utcDay } from "./maintenance";
+import { findConversion } from "./conversion";
 
 export const MAX_BODY = 16_384;
 const DAY_MS = 86_400_000;
@@ -36,8 +37,8 @@ export async function ingest(request: Request, text: string, env: Env): Promise<
 
   const [ref_host, ref_path] = splitRef(b.ref);
   const { lang: pageLang, home } = pageInfo(b.path);
-  // Conversion: a mailto click.
-  const contact = b.ix.find((i) => i.k === "mailto");
+  // Conversion: a mailto click or an outbound click to the App Store (contact_kind 'mailto' | 'store').
+  const contact = findConversion(b.ix);
   const data = JSON.stringify({ ix: b.ix });
 
   await env.DB.prepare(
@@ -67,7 +68,7 @@ export async function ingest(request: Request, text: string, env: Env): Promise<
       str(cf.country, 2), str(cf.region, 80), str(cf.continent, 2), tz || null,
       cf.isEUCountry === "1" ? 1 : 0,
       u.browser, u.ver || null, u.os, u.device,
-      b.tTotal, b.tVisible, b.ix.length, contact ? 1 : 0, contact?.k ?? null, contact?.t ?? null,
+      b.tTotal, b.tVisible, b.ix.length, contact ? 1 : 0, contact?.kind ?? null, contact?.t ?? null,
       data,
     )
     .run();

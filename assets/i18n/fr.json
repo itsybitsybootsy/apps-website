@@ -1,7 +1,7 @@
 {
   "meta": [
-    "Skinmetrics : app d’analyse de peau par IA et routine de soins",
-    "Analyse de peau en une photo : l’IA de Skinmetrics te donne un score de peau avec 5 indicateurs, organise ta routine de soins et suit tes progrès. Sans compte."
+    "Skinmetrics : appli d'analyse de peau IA & routine skincare",
+    "Analyse de peau en une photo : l'IA de Skinmetrics te donne un score de peau sur 5 critères, organise ta routine et suit tes progrès. Sans compte. iPhone."
   ],
   "nav": [
     "Aller au contenu",
@@ -55,7 +55,7 @@
     "De plus près",
     "Vois la peau derrière le score.",
     "Ta peau, en chiffres.",
-    "Chaque check-in te donne un score de peau, plus le détail : clarté, texture, hydratation, rougeurs et uniformité.",
+    "Chaque bilan te donne un score de peau, plus le détail : clarté, texture, hydratation, rougeurs et uniformité.",
     "Un score de peau et cinq indicateurs à chaque scan.",
     "Skinmetrics : analyse détaillée avec un score de peau, des indicateurs et des zones de la peau",
     "Des soins qui te vont",
@@ -64,10 +64,10 @@
     "Nettoyant, sérum, crème hydratante et protection solaire : garde tes routines du matin et du soir au même endroit, et coche chaque étape au fur et à mesure.",
     "Tes produits. Tes étapes. Matin et soir.",
     "Skinmetrics : routine de soins personnalisée avec les étapes du matin et du soir",
-    "Tes progrès",
+    "Ton progrès",
     "Garde un œil sur ton score de peau.",
     "Vois ce qui change.",
-    "Ton score de peau, tes indicateurs et le graphique radar t’aident à voir comment ta peau change. Compare tes check-ins et repère les tendances au fil du temps.",
+    "Ton score de peau, tes indicateurs et le graphique radar t’aident à voir comment ta peau change. Compare tes bilans et repère les tendances au fil du temps.",
     "Compare tes scans de semaine en semaine.",
     "Skinmetrics : vue des progrès avec score de peau et indicateurs",
     "Aujourd’hui",
@@ -155,6 +155,6 @@
     "Des soins qui te vont.",
     "Reçois ta routine du matin et du soir, et coche chaque étape.",
     "Continue. Vois le changement.",
-    "Compare tes check-ins et vois comment ta peau change avec le temps."
+    "Compare tes bilans et vois comment ta peau change avec le temps."
   ]
 }

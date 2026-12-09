@@ -1,7 +1,7 @@
 {
   "meta": [
-    "Skinmetrics: app voor AI-huidanalyse & huidverzorgingsroutine",
-    "Huidanalyse met één foto: de AI van Skinmetrics geeft je een huidscore met 5 waarden, ordent je verzorgingsroutine en volgt je voortgang. Geen account."
+    "Skinmetrics: AI-huidanalyse-app & huidverzorgingsroutine",
+    "Huidanalyse met één foto: de AI van Skinmetrics geeft je een huidscore met 5 waarden, ordent je skincare-routine en volgt je voortgang. Geen account. iPhone."
   ],
   "nav": [
     "Naar de inhoud",
@@ -55,19 +55,19 @@
     "Van dichtbij",
     "Zie de huid achter de score.",
     "Je huid, in cijfers.",
-    "Elke check-in geeft je een huidscore, plus een uitsplitsing van helderheid, textuur, hydratatie, roodheid en gelijkmatigheid.",
+    "Elke check geeft je een huidscore, plus een uitsplitsing van helderheid, textuur, hydratatie, roodheid en gelijkmatigheid.",
     "Een huidscore en vijf waarden bij elke scan.",
     "Skinmetrics: gedetailleerde analyse met een huidscore, waarden en huidzones",
     "Verzorging die bij je past",
     "Een routine die werkt voor je huid.",
     "Je dagelijkse routine.",
-    "Reiniger, serum, moisturizer en zonnebrandcrème: houd je ochtend- en avondroutine op één plek en vink elke stap af terwijl je bezig bent.",
+    "Reiniger, serum, moisturizer en zonnebrand: houd je ochtend- en avondroutines op één plek, en vink elke stap af terwijl je bezig bent.",
     "Je producten. Je stappen. Ochtend en avond.",
     "Skinmetrics: een persoonlijke verzorgingsroutine met stappen voor ochtend en avond",
     "Je voortgang",
     "Houd je huidscore in de gaten.",
     "Zie wat er verandert.",
-    "Je huidscore, de waarden en de radargrafiek helpen je om te zien hoe je huid verandert. Vergelijk je check-ins en herken trends in de loop van de tijd.",
+    "Je huidscore, de waarden en de radargrafiek helpen je om te zien hoe je huid verandert. Vergelijk je checks en herken trends in de loop van de tijd.",
     "Vergelijk je scans van week tot week.",
     "Skinmetrics: voortgangsweergave met huidscore en waarden",
     "Vandaag",
@@ -106,7 +106,7 @@
     "Waar worden mijn foto’s bewaard?",
     "Je bewaarde fotogeschiedenis blijft op je iPhone. Een iPhone-back-up kan deze appgegevens ook bevatten. Voor de AI-analyse gaat een kleinere kopie van de foto via onze relayservice naar AI-modellen.",
     "Welke gegevens gaan naar de AI?",
-    "Dat zijn huidtype, huiddoelen en aandachtspunten, leeftijdscategorie en routineproducten, plus allergieën, maar alleen als je die hebt ingevuld.",
+    "Samen met de foto worden relevante profielgegevens voor de AI-analyse verstuurd. Dat zijn huidtype, huiddoelen en zorgen, leeftijdscategorie en routineproducten, plus allergieën, maar alleen als je die hebt ingevuld. Antwoorden over chronische huidaandoeningen worden niet verstuurd.",
     "Meer over privacy.",
     "Worden mijn gegevens tussen apparaten gesynchroniseerd?",
     "Er is op dit moment geen synchronisatie via iCloud of CloudKit. Een iPhone-back-up is iets anders: die kan een back-up maken van je lokaal bewaarde appgegevens.",
@@ -151,10 +151,10 @@
     "ZO WERKT HET",
     "Je huid. Een AI-skincare-app.",
     "Eén foto. Je eerste stap.",
-    "Maak een foto. Een AI geeft je een huidscore.",
+    "Maak een foto. Skincare-AI geeft je een huidscore.",
     "Verzorging die bij je past.",
     "Krijg een ochtend- en avondroutine en vink elke stap af.",
     "Houd vol. Zie de verandering.",
-    "Vergelijk je check-ins en zie hoe je huid in de loop van de tijd verandert."
+    "Vergelijk je checks en zie hoe je huid in de loop van de tijd verandert."
   ]
 }

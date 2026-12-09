@@ -108,8 +108,10 @@
       if (tools) {
         toolsSection.querySelector('h2').textContent = tools.heading;
         toolsSection.querySelectorAll('a').forEach(function (link, index) {
-          link.href = tools.links[index].href;
-          link.textContent = tools.links[index].label;
+          var tool = tools.links[index];
+          if (!tool) return;
+          link.href = tool.href;
+          link.textContent = tool.label;
         });
       }
     }

@@ -1,0 +1,102 @@
+{
+ "hub:de": {
+  "hash": "012f5f5f48dc100c",
+  "modified": "2026-12-09",
+  "path": "/ratgeber/"
+ },
+ "hub:en": {
+  "hash": "d9f3903f2d10442a",
+  "modified": "2026-12-09",
+  "path": "/en/guides/"
+ },
+ "scripts/guides/da/digital-hudanalyse.html": {
+  "hash": "2422974fcaa68cd8",
+  "modified": "2026-12-09",
+  "path": "/da/digital-hudanalyse/"
+ },
+ "scripts/guides/da/hudtypetest.html": {
+  "hash": "944fb6258ef5c230",
+  "modified": "2026-12-08",
+  "path": "/da/hudtypetest/"
+ },
+ "scripts/guides/de/hautfortschritt-fotos.html": {
+  "hash": "bf6b57d0bed0c747",
+  "modified": "2026-12-09",
+  "path": "/ratgeber/hautfortschritt-fotos/"
+ },
+ "scripts/guides/de/hauttyp-bestimmen.html": {
+  "hash": "9c436904783dd042",
+  "modified": "2026-12-08",
+  "path": "/ratgeber/hauttyp-bestimmen/"
+ },
+ "scripts/guides/de/ki-hautanalyse.html": {
+  "hash": "aadf75ba88836272",
+  "modified": "2026-12-09",
+  "path": "/ratgeber/ki-hautanalyse/"
+ },
+ "scripts/guides/de/skincare-routine-reihenfolge.html": {
+  "hash": "0061b4b0008f456c",
+  "modified": "2026-12-08",
+  "path": "/ratgeber/skincare-routine-reihenfolge/"
+ },
+ "scripts/guides/de/wie-lange-wirkt-hautpflege.html": {
+  "hash": "dcc19f92f33cd182",
+  "modified": "2026-12-09",
+  "path": "/ratgeber/wie-lange-wirkt-hautpflege/"
+ },
+ "scripts/guides/en/ai-skin-analysis-app.html": {
+  "hash": "959a61e115372d84",
+  "modified": "2026-12-09",
+  "path": "/en/guides/ai-skin-analysis-app/"
+ },
+ "scripts/guides/en/find-your-skin-type.html": {
+  "hash": "330ea1f0dd8f7970",
+  "modified": "2026-12-08",
+  "path": "/en/guides/find-your-skin-type/"
+ },
+ "scripts/guides/en/how-long-skincare-takes-to-work.html": {
+  "hash": "652230e5f310b33e",
+  "modified": "2026-12-09",
+  "path": "/en/guides/how-long-skincare-takes-to-work/"
+ },
+ "scripts/guides/en/skin-progress-photos.html": {
+  "hash": "ddc154b4bbafba90",
+  "modified": "2026-12-09",
+  "path": "/en/guides/skin-progress-photos/"
+ },
+ "scripts/guides/en/skincare-routine-order.html": {
+  "hash": "d9cc4e75be286035",
+  "modified": "2026-12-08",
+  "path": "/en/guides/skincare-routine-order/"
+ },
+ "scripts/guides/pl/analiza-skory-online.html": {
+  "hash": "c61d2ee9d47b6639",
+  "modified": "2026-12-09",
+  "path": "/pl/analiza-skory-online/"
+ },
+ "scripts/guides/pl/kolejnosc-pielegnacji-skory.html": {
+  "hash": "b8c9e3119dec7f31",
+  "modified": "2026-12-09",
+  "path": "/pl/kolejnosc-pielegnacji-skory/"
+ },
+ "scripts/guides/pl/test-typu-cery.html": {
+  "hash": "f44660098cdd3f6a",
+  "modified": "2026-12-09",
+  "path": "/pl/test-typu-cery/"
+ },
+ "scripts/guides/sv/hudanalys-online.html": {
+  "hash": "77d12d7cc4a6780b",
+  "modified": "2026-12-09",
+  "path": "/sv/hudanalys-online/"
+ },
+ "scripts/guides/sv/hudtypstest.html": {
+  "hash": "672ce8d5934b43c5",
+  "modified": "2026-12-09",
+  "path": "/sv/hudtypstest/"
+ },
+ "scripts/guides/sv/hudvardsrutin.html": {
+  "hash": "ad8247ba27e7360f",
+  "modified": "2026-12-09",
+  "path": "/sv/hudvardsrutin/"
+ }
+}

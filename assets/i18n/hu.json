@@ -1,7 +1,7 @@
 {
   "meta": [
     "Skinmetrics: MI-alapú bőrelemző app és bőrápolási rutin",
-    "Bőrelemzés egy fotóból: a Skinmetrics MI-je bőrpontszámot ad 5 mutatóval, rendezi a bőrápolási rutinodat és követi a haladásodat. Fiók nélkül. iPhone-ra."
+    "Bőrelemzés egy fotóból: a Skinmetrics MI-je bőrpontszámot ad 5 értékkel, rendezi a bőrápolási rutinodat és követi a fejlődésedet. Fiók nélkül. iPhone-ra."
   ],
   "nav": [
     "Ugrás a tartalomra",
@@ -55,7 +55,7 @@
     "Közelebbről",
     "Lásd a pontszám mögötti bőrt.",
     "A bőröd, számokban.",
-    "Minden check-innél kapsz egy bőrpontszámot, és külön látod a tisztaságot, a textúrát, a hidratáltságot, a bőrpírt és az egyenletességet.",
+    "Minden ellenőrzésnél kapsz egy bőrpontszámot, és külön látod a tisztaságot, a textúrát, a hidratáltságot, a bőrpírt és az egyenletességet.",
     "Bőrpontszám és öt mutató minden szkennelésnél.",
     "Skinmetrics: részletes elemzés bőrpontszámmal, mutatókkal és bőrzónákkal",
     "Hozzád illő bőrápolás",
@@ -67,7 +67,7 @@
     "A haladásod",
     "Tartsd szemmel a bőrpontszámodat.",
     "Lásd, mi változik.",
-    "A bőrpontszámod, a mutatók és a radardiagram segítenek látni, hogyan változik a bőröd. Hasonlítsd össze a check-ineket, és idővel észreveszed a trendeket.",
+    "A bőrpontszámod, a mutatók és a radardiagram segítenek látni, hogyan változik a bőröd. Hasonlítsd össze az ellenőrzéseket, és idővel észreveszed a trendeket.",
     "Hasonlítsd össze a szkenneléseidet hétről hétre.",
     "Skinmetrics: a haladás nézete bőrpontszámmal és mutatókkal",
     "Ma",
@@ -106,7 +106,7 @@
     "Hol tárolódnak a fotóim?",
     "A mentett fotóelőzményeid az iPhone-odon maradnak. Az iPhone biztonsági mentése ezeket az appadatokat is tartalmazhatja. MI-elemzéshez a fotó kisebb másolata a közvetítő szolgáltatásunkon keresztül az MI-modellekhez kerül.",
     "Milyen adatok kerülnek az MI-hez?",
-    "A fotóval együtt a profil releváns adatait is elküldjük az MI-elemzéshez. Ide tartozik a bőrtípus, a bőrcélok és bőrproblémák, a korcsoport és a rutin termékei, valamint az allergiák, de csak ha megadtad őket. A krónikus bőrbetegségekre adott válaszokat nem küldjük el.",
+    "A fotóval együtt a profil releváns adatait is elküldjük az AI-elemzéshez. Ide tartozik a bőrtípus, a bőrcélok és panaszok, a korcsoport és a rutin termékei, valamint az allergiák, de csak ha megadtad őket. A krónikus bőrbetegségekre adott válaszokat nem küldjük el.",
     "Bővebben az adatvédelemről.",
     "Szinkronizálódnak az adataim az eszközeim között?",
     "Jelenleg nincs iCloud- vagy CloudKit-szinkronizálás. Az iPhone biztonsági mentése más: lementheti a helyben tárolt appadataidat.",
@@ -155,6 +155,6 @@
     "Hozzád illő bőrápolás.",
     "Kapsz reggeli és esti rutint, és minden lépést kipipálsz.",
     "Folytasd. Lásd a változást.",
-    "Hasonlítsd össze a check-ineidet, és lásd, hogyan változik a bőröd idővel."
+    "Hasonlítsd össze az ellenőrzéseidet, és lásd, hogyan változik a bőröd idővel."
   ]
 }
