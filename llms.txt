@@ -6,13 +6,27 @@
 - [Skinmetrics (German)](https://skinmetrics.app/): product page
 - [Skinmetrics (English)](https://skinmetrics.app/en/): product page
 
-## Guides
-- [Find your skin type](https://skinmetrics.app/en/guides/find-your-skin-type/)
-- [Skincare routine order](https://skinmetrics.app/en/guides/skincare-routine-order/)
-- [Skin progress photos](https://skinmetrics.app/en/guides/skin-progress-photos/)
-- [How long skincare takes to work](https://skinmetrics.app/en/guides/how-long-skincare-takes-to-work/)
-- [What AI skin analysis apps can and can't do](https://skinmetrics.app/en/guides/ai-skin-analysis-app/)
-- [Ratgeber (Deutsch)](https://skinmetrics.app/ratgeber/)
+## Guides (English)
+- [Find your skin type](https://skinmetrics.app/en/guides/find-your-skin-type/): wash, wait an hour, blot and read the result; table for normal, dry, oily, combination and sensitive skin.
+- [Skincare routine order](https://skinmetrics.app/en/guides/skincare-routine-order/): morning and night order, thin to thick, sunscreen last; where retinol and acids fit and what not to layer.
+- [Skin progress photos](https://skinmetrics.app/en/guides/skin-progress-photos/): how to take comparable before and after photos (same light, distance and angle, weekly).
+- [How long skincare takes to work](https://skinmetrics.app/en/guides/how-long-skincare-takes-to-work/): realistic timelines for moisturizer, retinol, acne treatments and vitamin C; purging vs. breakouts.
+- [AI skin analysis apps](https://skinmetrics.app/en/guides/ai-skin-analysis-app/): what a photo-based skin score can and cannot tell you, with an example score.
+
+## Ratgeber (Deutsch)
+- [Hauttyp bestimmen](https://skinmetrics.app/ratgeber/hauttyp-bestimmen/): Test für zu Hause in einer Stunde, mit Tabelle zu trockener, fettiger und Mischhaut.
+- [Hautpflege-Reihenfolge](https://skinmetrics.app/ratgeber/skincare-routine-reihenfolge/): morgens und abends, von dünn nach dick, Sonnencreme zuletzt; wohin Retinol gehört.
+- [Hautfortschritt dokumentieren](https://skinmetrics.app/ratgeber/hautfortschritt-fotos/): vergleichbare Hautfotos mit gleichem Licht und Abstand, einmal pro Woche.
+- [Wie lange wirkt Hautpflege?](https://skinmetrics.app/ratgeber/wie-lange-wirkt-hautpflege/): realistische Zeiträume für Retinol, Feuchtigkeitscreme, Akne-Mittel und Vitamin C.
+- [KI-Hautanalyse per Foto](https://skinmetrics.app/ratgeber/ki-hautanalyse/): was ein Hautscore aus einem Foto zeigt und wie man die Einzelwerte liest.
+
+## Other languages
+- [Hudtypstest (svenska)](https://skinmetrics.app/sv/hudtypstest/)
+- [Hudvårdsrutin (svenska)](https://skinmetrics.app/sv/hudvardsrutin/)
+- [Hudanalys online (svenska)](https://skinmetrics.app/sv/hudanalys-online/)
+- [Hudtypetest (dansk)](https://skinmetrics.app/da/hudtypetest/)
+- [Test typu cery (polski)](https://skinmetrics.app/pl/test-typu-cery/)
+- [Kolejność pielęgnacji (polski)](https://skinmetrics.app/pl/kolejnosc-pielegnacji-skory/)
 
 ## Legal
 - [Privacy policy](https://skinmetrics.app/legal/privacy-en.html)
