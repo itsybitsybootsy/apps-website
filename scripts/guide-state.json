@@ -20,7 +20,7 @@
   "path": "/da/hudtypetest/"
  },
  "scripts/guides/de/hautfortschritt-fotos.html": {
-  "hash": "bf6b57d0bed0c747",
+  "hash": "5f4159c3dc17f084",
   "modified": "2026-12-09",
   "path": "/ratgeber/hautfortschritt-fotos/"
  },
@@ -30,13 +30,13 @@
   "path": "/ratgeber/hauttyp-bestimmen/"
  },
  "scripts/guides/de/ki-hautanalyse.html": {
-  "hash": "aadf75ba88836272",
+  "hash": "1d0c8b1fdeb941fe",
   "modified": "2026-12-09",
   "path": "/ratgeber/ki-hautanalyse/"
  },
  "scripts/guides/de/skincare-routine-reihenfolge.html": {
-  "hash": "0061b4b0008f456c",
-  "modified": "2026-12-08",
+  "hash": "c85e55258c78effc",
+  "modified": "2026-12-09",
   "path": "/ratgeber/skincare-routine-reihenfolge/"
  },
  "scripts/guides/de/wie-lange-wirkt-hautpflege.html": {
@@ -45,7 +45,7 @@
   "path": "/ratgeber/wie-lange-wirkt-hautpflege/"
  },
  "scripts/guides/en/ai-skin-analysis-app.html": {
-  "hash": "959a61e115372d84",
+  "hash": "0fd4f5359be4c6de",
   "modified": "2026-12-09",
   "path": "/en/guides/ai-skin-analysis-app/"
  },
@@ -60,13 +60,13 @@
   "path": "/en/guides/how-long-skincare-takes-to-work/"
  },
  "scripts/guides/en/skin-progress-photos.html": {
-  "hash": "ddc154b4bbafba90",
+  "hash": "718697cb249b9cab",
   "modified": "2026-12-09",
   "path": "/en/guides/skin-progress-photos/"
  },
  "scripts/guides/en/skincare-routine-order.html": {
-  "hash": "d9cc4e75be286035",
-  "modified": "2026-12-08",
+  "hash": "b1c2da86cb9bad9a",
+  "modified": "2026-12-09",
   "path": "/en/guides/skincare-routine-order/"
  },
  "scripts/guides/pl/analiza-skory-online.html": {
