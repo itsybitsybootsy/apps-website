@@ -2,7 +2,7 @@
 """Bundle the authored catalogues; the published site needs no build or server API."""
 from pathlib import Path
 import json
-from build_guides import LANG as GUIDE_LOCALES, NOINDEX_PATHS, PHOTO_COMPARE, SRC as GUIDE_SOURCE, parse
+from build_guides import LANG as GUIDE_LOCALES, NOINDEX_PATHS, SRC as GUIDE_SOURCE, parse
 from routine_checklist import COPY as ROUTINE_COPY
 from skin_check import COPY as SKIN_CHECK_COPY
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,10 +55,9 @@ for code,name,apple,play in registry:
  language={'code':code,'name':name,'dir':'rtl' if code in ('ar','he') else 'ltr'}
  if code in skin_checks:language['skinCheck']=skin_checks[code]
  if code in analysis_guides:language['analysisGuide']=analysis_guides[code]
- if code in tool_headings and code in skin_checks and code in routine_guides and code in PHOTO_COMPARE:
-  photo = PHOTO_COMPARE[code]
+ if code in tool_headings and code in skin_checks and code in routine_guides:
   language['browserTools'] = {'heading': tool_headings[code], 'links': [
-   skin_checks[code], {'href': photo['path'], 'label': photo['title']}, routine_guides[code]
+   skin_checks[code], routine_guides[code]
   ]}
  guide_locale=GUIDE_LOCALES.get(code)
  if guide_locale and guide_locale['base']!=guide_locale['cta_href']:

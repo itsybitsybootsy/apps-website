@@ -75,8 +75,6 @@ A **conversion** (column `contact`) is a mailto click (`contact_ms` = time to th
 
 The beacon (`analytics.js`) is on the home pages, guides, privacy pages, `legal/support.html` and `404.html`. `404.html` needs `<main class="missing">`: the tracker sets the 404 flag from that selector.
 
-The four photo-compare tool pages (`en/guides/compare-skin-photos/`, `ratgeber/hautfotos-vergleichen/`, `pl/porownaj-zdjecia-skory/`, `sv/jamfor-hudfoton/`) are beacon-free **on purpose**. They are self-contained, handle the visitor's photos in the browser and ship a CSP with `connect-src 'none'; script-src 'self'`. Do not add the script there. `tests/analytics-beacon.test.cjs` asserts this list.
-
 ## Conversions
 
 `ingest.ts` (rule in `src/conversion.ts`) stores the first conversion of a view in `contact` / `contact_kind` / `contact_ms`: `mailto` for an email link, `store` for an outbound click to `apps.apple.com` (the tracker records outbound links as host + path, so campaign tokens such as `?ct=` never reach the Worker). The dashboard counts both. Test: `tests/analytics-conversion.test.cjs` (`node --test tests/`).

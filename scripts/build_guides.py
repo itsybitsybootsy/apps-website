@@ -170,116 +170,6 @@ LANG = {
     },
 }
 
-PHOTO_COMPARE = {
-    'de': {
-        'path': '/ratgeber/hautfotos-vergleichen/',
-        'about': 'Wähle ein früheres und ein neueres Foto. Das Werkzeug zeigt beide nebeneinander. Mit der Überlagerung legst du das neuere Foto halbtransparent über das frühere und siehst, ob Kopfhaltung und Ausschnitt passen. Die Dateien werden nur im Browser gelesen und nicht hochgeladen.',
-        'app_soon': 'Skinmetrics für das iPhone kommt in den App Store.',
-        'app_live': 'Skinmetrics für das iPhone gibt es im App Store.',
-        'title': 'Hautfotos vergleichen – Vorher und Nachher',
-        'description': 'Vergleiche zwei Hautfotos nebeneinander oder übereinander. Richte das neuere Foto aus und speichere den Vergleich als PNG. Die Bilder bleiben auf deinem Gerät.',
-        'labels': ('Früheres Foto', 'Neueres Foto'),
-        'empty': 'Noch kein Foto ausgewählt',
-        'sample': 'Mit Beispielbildern testen',
-        'sample_notice': 'KI-generierte Beispielbilder zur Bedienung des Werkzeugs.',
-        'overlay': 'Fotos übereinanderlegen',
-        'blend': 'Deckkraft des neueren Fotos',
-        'align': 'Neueres Foto ausrichten',
-        'align_help': 'Verringere die Deckkraft. Verschiebe und skaliere das neuere Foto, bis ein Merkmal wie die Nasenspitze in beiden Bildern an derselben Stelle liegt.',
-        'position': ('Waagerecht verschieben', 'Senkrecht verschieben', 'Größe des neueren Fotos'),
-        'reset_alignment': 'Ausrichtung zurücksetzen',
-        'reset': 'Fotos entfernen',
-        'download': ('Vergleich als PNG speichern', 'Überlagerung als PNG speichern'),
-        'download_error': 'Das PNG konnte nicht erstellt werden. Versuche es erneut.',
-        'error': 'Dieses Bild lässt sich hier nicht öffnen. Verwende ein JPEG-, PNG- oder WebP-Bild.',
-        'tip_title': 'So werden die Aufnahmen vergleichbar',
-        'tip': 'Nimm beide Fotos mit derselben Kamera, bei gleichem Licht und aus demselben Abstand und Winkel auf. Eine andere Beleuchtung kann Hautfarbe und Struktur verändern. Der Vergleich hilft dir beim Beobachten und ersetzt keine medizinische Untersuchung.',
-        'read': 'Zur Checkliste für Hautfortschrittsfotos',
-        'article': '/ratgeber/hautfortschritt-fotos/',
-        'no_script': 'Aktiviere JavaScript, um die Fotos direkt im Browser zu vergleichen.',
-    },
-    'en': {
-        'path': '/en/guides/compare-skin-photos/',
-        'about': 'Choose an earlier and a later photo and the tool shows them side by side. The overlay lays the later photo over the earlier one at lower opacity, so you can check whether head position and framing match. The files are read in your browser and are not uploaded.',
-        'app_soon': 'Skinmetrics for iPhone is coming to the App Store.',
-        'app_live': 'Skinmetrics for iPhone is on the App Store.',
-        'title': 'Compare Skin Progress Photos Side by Side',
-        'description': 'Compare two skin progress photos side by side or overlay them. Align the later photo and save the comparison as a PNG. Photos stay on your device.',
-        'labels': ('Earlier photo', 'Later photo'),
-        'empty': 'No photo selected',
-        'sample': 'Try sample photos',
-        'sample_notice': 'AI-generated examples for trying the comparison tool.',
-        'overlay': 'Overlay photos',
-        'blend': 'Later photo opacity',
-        'align': 'Align the later photo',
-        'align_help': 'Lower the opacity, then move and resize the later photo until a landmark such as the tip of your nose lines up in both photos.',
-        'position': ('Move left or right', 'Move up or down', 'Later photo size'),
-        'reset_alignment': 'Reset alignment',
-        'reset': 'Remove photos',
-        'download': ('Save comparison as PNG', 'Save overlay as PNG'),
-        'download_error': 'The PNG could not be created. Try again.',
-        'error': 'This image could not be opened here. Try a JPEG, PNG, or WebP image.',
-        'tip_title': 'Take photos you can compare',
-        'tip': 'Use the same camera, lighting, distance, and angle for both photos. A change in lighting can make skin color or texture look different. This tool is for visual comparison and does not provide a medical assessment.',
-        'read': 'Read the skin progress photo checklist',
-        'article': '/en/guides/skin-progress-photos/',
-        'no_script': 'Enable JavaScript to compare photos directly in your browser.',
-    },
-    'sv': {
-        'path': '/sv/jamfor-hudfoton/',
-        'about': 'Välj ett tidigare och ett nyare foto, så visar verktyget dem sida vid sida. Med överlagringen läggs det nyare fotot över det tidigare med lägre opacitet, så att du ser om huvudets läge och bildutsnittet stämmer. Filerna läses i webbläsaren och laddas inte upp.',
-        'app_soon': 'Skinmetrics för iPhone kommer till App Store.',
-        'app_live': 'Skinmetrics för iPhone finns i App Store.',
-        'title': 'Jämför hudfoton före och efter',
-        'description': 'Jämför två hudfoton sida vid sida eller ovanpå varandra. Passa in det nyare fotot och spara jämförelsen som PNG. Bilderna stannar på din enhet.',
-        'labels': ('Tidigare foto', 'Nyare foto'),
-        'empty': 'Inget foto har valts',
-        'sample': 'Prova med exempelbilder',
-        'sample_notice': 'AI-genererade exempelbilder för att prova verktyget.',
-        'overlay': 'Lägg bilderna ovanpå varandra',
-        'blend': 'Det nyare fotots opacitet',
-        'align': 'Passa in det nyare fotot',
-        'align_help': 'Sänk opaciteten. Flytta bilden och ändra storleken tills exempelvis nästippen hamnar på samma plats i båda fotona.',
-        'position': ('Flytta åt vänster eller höger', 'Flytta uppåt eller nedåt', 'Det nyare fotots storlek'),
-        'reset_alignment': 'Återställ passningen',
-        'reset': 'Ta bort fotona',
-        'download': ('Spara jämförelsen som PNG', 'Spara överlagringen som PNG'),
-        'download_error': 'Det gick inte att skapa PNG-filen. Försök igen.',
-        'error': 'Bilden gick inte att öppna. Prova en bild i JPEG-, PNG- eller WebP-format.',
-        'tip_title': 'Så tar du bilder som är lätta att jämföra',
-        'tip': 'Använd samma kamera och ljus vid båda tillfällena. Håll kameran på samma avstånd och i samma vinkel. Annat ljus kan få hudens färg och struktur att se annorlunda ut. Verktyget hjälper dig att jämföra bilder och ger ingen medicinsk bedömning.',
-        'read': 'Gör hudtypstestet utan foto',
-        'article': '/sv/hudtypstest/',
-        'no_script': 'Aktivera JavaScript för att jämföra fotona direkt i webbläsaren.',
-    },
-    'pl': {
-        'path': '/pl/porownaj-zdjecia-skory/',
-        'about': 'Wybierz wcześniejsze i nowsze zdjęcie, a narzędzie pokaże je obok siebie. Nakładka kładzie nowsze zdjęcie na wcześniejsze z mniejszym kryciem, więc widać, czy ustawienie głowy i kadr się zgadzają. Pliki są odczytywane w przeglądarce i nie są wysyłane.',
-        'app_soon': 'Skinmetrics na iPhone’a pojawi się w App Store.',
-        'app_live': 'Skinmetrics na iPhone’a jest dostępne w App Store.',
-        'title': 'Porównaj zdjęcia skóry przed i po',
-        'description': 'Porównaj zdjęcia skóry obok siebie lub nałóż je na siebie. Dopasuj nowsze zdjęcie i zapisz porównanie jako PNG. Zdjęcia zostają na Twoim urządzeniu.',
-        'labels': ('Wcześniejsze zdjęcie', 'Nowsze zdjęcie'),
-        'empty': 'Nie wybrano zdjęcia',
-        'sample': 'Wypróbuj przykładowe zdjęcia',
-        'sample_notice': 'Przykładowe obrazy wygenerowane przez AI do wypróbowania narzędzia.',
-        'overlay': 'Nałóż zdjęcia na siebie',
-        'blend': 'Krycie nowszego zdjęcia',
-        'align': 'Dopasuj nowsze zdjęcie',
-        'align_help': 'Zmniejsz krycie. Przesuń i przeskaluj nowsze zdjęcie, aż wybrany punkt, na przykład czubek nosa, znajdzie się w tym samym miejscu na obu ujęciach.',
-        'position': ('Przesuń w lewo lub w prawo', 'Przesuń w górę lub w dół', 'Rozmiar nowszego zdjęcia'),
-        'reset_alignment': 'Przywróć ustawienia kadru',
-        'reset': 'Usuń zdjęcia',
-        'download': ('Zapisz porównanie jako PNG', 'Zapisz nałożone zdjęcia jako PNG'),
-        'download_error': 'Nie udało się utworzyć pliku PNG. Spróbuj ponownie.',
-        'error': 'Nie udało się otworzyć tego zdjęcia. Spróbuj użyć pliku JPEG, PNG lub WebP.',
-        'tip_title': 'Jak zrobić zdjęcia, które łatwo porównać?',
-        'tip': 'Zrób zdjęcia tym samym aparatem, przy takim samym oświetleniu, z tej samej odległości i pod tym samym kątem. Zmiana światła może wpłynąć na wygląd koloru i tekstury skóry. Narzędzie służy do wizualnego porównania zdjęć i nie zastępuje konsultacji lekarskiej.',
-        'read': 'Zrób test typu cery bez zdjęcia',
-        'article': '/pl/test-typu-cery/',
-        'no_script': 'Włącz JavaScript, aby porównać zdjęcia bezpośrednio w przeglądarce.',
-    },
-}
 
 
 def _digest(*parts):
@@ -379,7 +269,32 @@ def ld_json(data):
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-def head(lang, title, description, path, alternates, ld, *, photo_tool=False, with_skin_check=False, with_routine=False,
+# The photo comparison tool was removed. GitHub Pages can't send a 301, so its old URLs
+# get a small page that points Google and visitors to the closest guide.
+REMOVED_PAGES = {
+    '/ratgeber/hautfotos-vergleichen/': ('de', '/ratgeber/hautfortschritt-fotos/'),
+    '/en/guides/compare-skin-photos/': ('en', '/en/guides/skin-progress-photos/'),
+    '/sv/jamfor-hudfoton/': ('sv', '/sv/hudanalys-online/'),
+    '/pl/porownaj-zdjecia-skory/': ('pl', '/pl/'),
+}
+
+
+def moved_page(lang, target):
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex,follow" />
+<link rel="canonical" href="{SITE}{target}" />
+<meta http-equiv="refresh" content="0; url={target}" />
+<title>Skinmetrics</title>
+</head>
+<body><p><a href="{target}">Skinmetrics</a></p></body>
+</html>
+'''
+
+
+def head(lang, title, description, path, alternates, ld, *, with_skin_check=False, with_routine=False,
          noindex=False):
     lines = [
         '<!DOCTYPE html>', f'<html lang="{lang}">', '<head>', '<meta charset="UTF-8" />',
@@ -392,11 +307,7 @@ def head(lang, title, description, path, alternates, ld, *, photo_tool=False, wi
     ]
     if app_id():
         lines.append(f'<meta name="apple-itunes-app" content="app-id={app_id()}" />')
-    if photo_tool:
-        lines.append('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
-                     'script-src \'self\'; style-src \'self\'; img-src \'self\' blob:; '
-                     'font-src \'self\'; connect-src \'none\'; form-action \'none\'; base-uri \'none\'" />')
-    elif with_skin_check:
+    if with_skin_check:
         lines.append('<meta http-equiv="Content-Security-Policy" content="form-action \'none\'" />')
     for code, alt in alternates:
         lines.append(f'<link rel="alternate" hreflang="{code}" href="{SITE}{alt}" />')
@@ -404,7 +315,7 @@ def head(lang, title, description, path, alternates, ld, *, photo_tool=False, wi
         default = dict(alternates).get('en', alternates[0][1])
         lines.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{default}" />')
     lines += [
-        '<meta property="og:type" content="article" />' if path != LANG[lang]['base'] and not photo_tool
+        '<meta property="og:type" content="article" />' if path != LANG[lang]['base']
         else '<meta property="og:type" content="website" />',
         '<meta property="og:site_name" content="Skinmetrics" />',
         f'<meta property="og:title" content="{esc(title)}" />',
@@ -421,11 +332,7 @@ def head(lang, title, description, path, alternates, ld, *, photo_tool=False, wi
         '<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />',
         f'<script type="application/ld+json">{ld_json(ld)}</script>',
     ]
-    if photo_tool:
-        lines += ['<link rel="stylesheet" href="/assets/css/photo-compare.css?v=4" />',
-                  '<script src="/assets/js/photo-compare.js?v=4" defer></script>']
-    else:
-        lines += ['<script src="/assets/js/analytics.js?v=9" defer></script>']
+    lines += ['<script src="/assets/js/analytics.js?v=9" defer></script>']
     if with_skin_check:
         lines += ['<link rel="stylesheet" href="/assets/css/skin-check.css?v=1" />',
                   '<script src="/assets/js/skin-check.js?v=1" defer></script>']
@@ -610,9 +517,6 @@ def hub_page(lang, articles, has_other):
     cards = ''.join(
         f'<a class="card" href="{a["path"]}"><h2>{esc(a["h1"])}</h2><p>{esc(a["lede"])}</p>'
         f'<p><span class="link">{t["read"]}</span></p></a>' for a in articles)
-    if tool := PHOTO_COMPARE.get(lang):
-        cards = (f'<a class="card" href="{tool["path"]}"><h2>{esc(tool["title"])}</h2>'
-                 f'<p>{esc(tool["description"])}</p></a>' + cards)
     return '\n'.join([
         head(lang, t['hub_title'], t['hub_desc'], t['base'], alternates, ld),
         header(lang, (other_lang, LANG[other_lang]['base']) if has_other else None),
@@ -633,87 +537,6 @@ def hub_page(lang, articles, has_other):
         footer(lang)])
 
 
-def tool_app_line(lang, t, tool):
-    if LAUNCHED and STORE_URL:
-        href, text, label = store_link('guide-' + tool['path'].strip('/').split('/')[-1]), tool['app_live'], t['cta_get']
-    else:
-        href, text, label = t['cta_href'], tool['app_soon'], t['cta_a']
-    return f'<p>{esc(text)} <a href="{esc(href)}">{esc(label)}</a></p>'
-
-
-def photo_compare_page(lang):
-    t, tool = LANG[lang], PHOTO_COMPARE[lang]
-    path = tool['path']
-    alternates = [(code, copy['path']) for code, copy in PHOTO_COMPARE.items()]
-    other_lang = 'de' if lang == 'en' else 'en'
-    crumbs = [(t['home'], t['cta_href'])]
-    if t['base'] != t['cta_href']:
-        crumbs.append((t['hub_h1'], t['base']))
-    crumbs.append((tool['title'], path))
-    ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'WebApplication', 'name': tool['title'], 'url': SITE + path,
-         'description': tool['description'], 'inLanguage': lang, 'isAccessibleForFree': True,
-         'publisher': {'@id': SITE + '/#org'}},
-        breadcrumb_ld(lang, crumbs)]}
-    slots = '\n'.join(f'''        <div class="compare-slot">
-          <label for="photo-{i}">{esc(label)}</label>
-          <input id="photo-{i}" type="file" accept="image/*" />
-          <div class="compare-preview" data-alt="{esc(label)}"><p>{esc(tool["empty"])}</p></div>
-          <p class="compare-error" role="status"></p>
-        </div>''' for i, label in enumerate(tool['labels'], 1))
-    return '\n'.join([
-        head(lang, check_title(tool['title'] + TITLE_SUFFIX, f'tool {lang}'), tool['description'], path,
-             alternates, ld, photo_tool=True),
-        header(lang, (other_lang, PHOTO_COMPARE[other_lang]['path'])),
-        f'''<main id="main">
-  <section class="legal-hero">
-    <div class="legal">
-      {breadcrumb_html(crumbs, t["breadcrumb"])}
-      <h1 class="display">{esc(tool["title"])}</h1>
-      <p class="sub">{esc(tool["description"])}</p>
-    </div>
-  </section>
-  <section class="legal-body">
-    <div class="legal">
-      <form class="photo-compare" data-error="{esc(tool["error"])}">
-        <noscript><p>{esc(tool["no_script"])}</p></noscript>
-        <div class="compare-demo" hidden>
-          <button type="button" data-load-samples>{esc(tool["sample"])}</button>
-          <p role="status" data-sample-notice="{esc(tool["sample_notice"])}"></p>
-        </div>
-        <div class="compare-grid">
-{slots}
-        </div>
-        <div class="compare-options">
-          <label><input id="photo-overlay" type="checkbox" disabled /> {esc(tool["overlay"])}</label>
-          <label hidden>{esc(tool["blend"])} <input id="photo-blend" type="range" min="0" max="100" value="50" /></label>
-          <button type="button" data-download-png data-label-comparison="{esc(tool['download'][0])}" data-label-overlay="{esc(tool['download'][1])}" hidden disabled>{esc(tool['download'][0])}</button>
-          <button type="reset">{esc(tool["reset"])}</button>
-        </div>
-        <p class="compare-download-status" role="status" data-download-error="{esc(tool['download_error'])}"></p>
-        <details class="compare-align" hidden>
-          <summary>{esc(tool["align"])}</summary>
-          <p>{esc(tool["align_help"])}</p>
-          <label for="photo-offset-x">{esc(tool["position"][0])}</label>
-          <input id="photo-offset-x" type="range" min="-35" max="35" value="0" />
-          <label for="photo-offset-y">{esc(tool["position"][1])}</label>
-          <input id="photo-offset-y" type="range" min="-35" max="35" value="0" />
-          <label for="photo-size">{esc(tool["position"][2])}</label>
-          <input id="photo-size" type="range" min="60" max="180" value="100" />
-          <button type="button" data-reset-alignment>{esc(tool["reset_alignment"])}</button>
-        </details>
-      </form>
-      <h2>{esc(tool["tip_title"])}</h2>
-      <p>{esc(tool["tip"])}</p>
-      <p>{esc(tool["about"])}</p>
-      <p><a href="{tool["article"]}">{esc(tool["read"])}</a></p>
-      {tool_app_line(lang, t, tool)}
-    </div>
-  </section>
-</main>''',
-        footer(lang)])
-
-
 def main():
     state, new_state = load_state(), {}
     articles = [parse(p, state, new_state) for p in sorted(SRC.glob('*/*.html'))]
@@ -727,11 +550,6 @@ def main():
     by_lang = {}
     for a in articles:
         by_lang.setdefault(a['lang'], []).append(a)
-    for lang, tool in PHOTO_COMPARE.items():
-        t = LANG[lang]
-        modified_date(state, new_state, 'tool:' + lang, tool['path'], _digest(
-            json.dumps(tool, sort_keys=True, ensure_ascii=False), t['cta_a'], t['cta_href'], t['cta_get'],
-            f'{LAUNCHED}|{STORE_URL}'), None)
     for lang, items in by_lang.items():
         for a in items:
             out = ROOT / a['path'].strip('/') / 'index.html'
@@ -745,15 +563,12 @@ def main():
         listed = [a for a in items if not a['noindex']]
         modified_date(state, new_state, 'hub:' + lang, LANG[lang]['base'], _digest(
             LANG[lang]['hub_title'], LANG[lang]['hub_desc'], LANG[lang]['hub_lede'], LANG[lang]['hub_h1'],
-            *(a['path'] for a in listed)), max([a['updated'] for a in listed] + (
-                [new_state['tool:' + lang]['modified']] if 'tool:' + lang in new_state else [])))
+            *(a['path'] for a in listed)), max([a['updated'] for a in listed]))
         hub.write_text(hub_page(lang, listed, other_lang in by_lang))
-    for lang, tool in PHOTO_COMPARE.items():
-        photo_tool = ROOT / tool['path'].strip('/') / 'index.html'
-        photo_tool.parent.mkdir(parents=True, exist_ok=True)
-        photo_tool.write_text(photo_compare_page(lang))
+    for path, (lang, target) in REMOVED_PAGES.items():
+        (ROOT / path.strip('/') / 'index.html').write_text(moved_page(lang, target))
     STATE_FILE.write_text(json.dumps(new_state, indent=1, sort_keys=True) + '\n')
-    print(f'{len(articles)} articles across {len(by_lang)} languages and {len(PHOTO_COMPARE)} photo comparison tools')
+    print(f'{len(articles)} articles across {len(by_lang)} languages')
 
 
 if __name__ == '__main__':

@@ -71,7 +71,7 @@ function setup({languages=['en-US'],saved=null,url='https://skinmetrics.example/
   const labelled={childNodes:[text],children:[icon],getAttribute(n){return n==='data-i18n'?'nav.privacy':null;},setAttribute(){}};
   const aria={attrs:{'data-i18n-aria-label':'nav.closeMenu'},childNodes:[],children:[],getAttribute(n){return this.attrs[n]||null;},setAttribute(n,v){this.attrs[n]=v;}};
   const images=[{},{}],play=[{}];
-  const toolHeading={},toolLinks=[{},{},{}];
+  const toolHeading={},toolLinks=[{},{}];
   const toolsSection={querySelector(){return toolHeading;},querySelectorAll(){return toolLinks;}};
   const analysisLink={},analysisSection={querySelector(){return analysisLink;}};
   const legalLink={getAttribute(name){return name==='data-legal-de'?'/legal/datenschutz.html#ki':'/legal/privacy-en.html#ki';}};

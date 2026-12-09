@@ -18,7 +18,7 @@ import json
 import re
 import subprocess
 from bs4 import BeautifulSoup, NavigableString
-from build_guides import (LANG as GUIDE_LOCALES, PHOTO_COMPARE, SRC as GUIDE_SOURCE, NOINDEX_PATHS,
+from build_guides import (LANG as GUIDE_LOCALES, REMOVED_PAGES, SRC as GUIDE_SOURCE, NOINDEX_PATHS,
                           STORE_URL, LAUNCHED, APP_FREE, app_id, page_dates, parse)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +32,6 @@ SCREENSHOTS = [SITE + '/assets/img/product/' + name for name in
 # Legal pages and support.html stay index,follow but are not listed in the sitemap.
 # Only scan hub folders. Guides directly under a localized homepage are added from source below.
 GUIDE_DIRS = {locale['base'].strip('/') for locale in GUIDE_LOCALES.values() if locale['base'] != locale['cta_href']}
-GUIDE_DIRS.update(tool['path'].strip('/') for tool in PHOTO_COMPARE.values())
 # Repo folders GitHub Pages also serves but that are not part of the site.
 PRIVATE_DIRS = ['/scripts/', '/tests/', '/tools/', '/analytics-worker/']
 START, END = '<!-- seo:start -->', '<!-- seo:end -->'
@@ -273,7 +272,8 @@ def main():
     guide_pages = {str(p.relative_to(ROOT)) for d in GUIDE_DIRS for p in (ROOT / d).glob('**/index.html')}
     article_paths = {parse(fragment)['path'].strip('/') + '/index.html' for fragment in GUIDE_SOURCE.glob('*/*.html')}
     guide_pages.update(path for path in article_paths if (ROOT / path).is_file())
-    guide_pages = {path for path in guide_pages if '/' + path[:-len('index.html')] not in NOINDEX_PATHS}
+    guide_pages = {path for path in guide_pages
+                   if '/' + path[:-len('index.html')] not in NOINDEX_PATHS | set(REMOVED_PAGES)}
     dates = page_dates()  # written by build_guides.py: moves only when a page's own source changes
     body += ''.join(
         f'<url><loc>{SITE}/{path[:-len("index.html")]}</loc>'

@@ -1,17 +1,17 @@
 {
  "hub:de": {
   "hash": "012f5f5f48dc100c",
-  "modified": "2026-12-08",
+  "modified": "2026-12-09",
   "path": "/ratgeber/"
  },
  "hub:en": {
   "hash": "d9f3903f2d10442a",
-  "modified": "2026-12-08",
+  "modified": "2026-12-09",
   "path": "/en/guides/"
  },
  "scripts/guides/da/digital-hudanalyse.html": {
-  "hash": "3268722b8fe751af",
-  "modified": "2026-12-08",
+  "hash": "2422974fcaa68cd8",
+  "modified": "2026-12-09",
   "path": "/da/digital-hudanalyse/"
  },
  "scripts/guides/da/hudtypetest.html": {
@@ -20,8 +20,8 @@
   "path": "/da/hudtypetest/"
  },
  "scripts/guides/de/hautfortschritt-fotos.html": {
-  "hash": "fa2704d917dfe426",
-  "modified": "2026-12-08",
+  "hash": "bf6b57d0bed0c747",
+  "modified": "2026-12-09",
   "path": "/ratgeber/hautfortschritt-fotos/"
  },
  "scripts/guides/de/hauttyp-bestimmen.html": {
@@ -30,8 +30,8 @@
   "path": "/ratgeber/hauttyp-bestimmen/"
  },
  "scripts/guides/de/ki-hautanalyse.html": {
-  "hash": "f468043dff7d7cc9",
-  "modified": "2026-12-08",
+  "hash": "aadf75ba88836272",
+  "modified": "2026-12-09",
   "path": "/ratgeber/ki-hautanalyse/"
  },
  "scripts/guides/de/skincare-routine-reihenfolge.html": {
@@ -40,13 +40,13 @@
   "path": "/ratgeber/skincare-routine-reihenfolge/"
  },
  "scripts/guides/de/wie-lange-wirkt-hautpflege.html": {
-  "hash": "2c1e5b7084a50a2f",
-  "modified": "2026-12-08",
+  "hash": "dcc19f92f33cd182",
+  "modified": "2026-12-09",
   "path": "/ratgeber/wie-lange-wirkt-hautpflege/"
  },
  "scripts/guides/en/ai-skin-analysis-app.html": {
-  "hash": "6e3813b7e0410abc",
-  "modified": "2026-12-08",
+  "hash": "959a61e115372d84",
+  "modified": "2026-12-09",
   "path": "/en/guides/ai-skin-analysis-app/"
  },
  "scripts/guides/en/find-your-skin-type.html": {
@@ -55,13 +55,13 @@
   "path": "/en/guides/find-your-skin-type/"
  },
  "scripts/guides/en/how-long-skincare-takes-to-work.html": {
-  "hash": "ddec45300b6ced09",
-  "modified": "2026-12-08",
+  "hash": "652230e5f310b33e",
+  "modified": "2026-12-09",
   "path": "/en/guides/how-long-skincare-takes-to-work/"
  },
  "scripts/guides/en/skin-progress-photos.html": {
-  "hash": "941bd106d5340a06",
-  "modified": "2026-12-05",
+  "hash": "ddc154b4bbafba90",
+  "modified": "2026-12-09",
   "path": "/en/guides/skin-progress-photos/"
  },
  "scripts/guides/en/skincare-routine-order.html": {
@@ -70,53 +70,33 @@
   "path": "/en/guides/skincare-routine-order/"
  },
  "scripts/guides/pl/analiza-skory-online.html": {
-  "hash": "7370c45f2e5d4738",
-  "modified": "2026-12-08",
+  "hash": "c61d2ee9d47b6639",
+  "modified": "2026-12-09",
   "path": "/pl/analiza-skory-online/"
  },
  "scripts/guides/pl/kolejnosc-pielegnacji-skory.html": {
-  "hash": "7bac06eeb17c902c",
-  "modified": "2026-12-08",
+  "hash": "b8c9e3119dec7f31",
+  "modified": "2026-12-09",
   "path": "/pl/kolejnosc-pielegnacji-skory/"
  },
  "scripts/guides/pl/test-typu-cery.html": {
-  "hash": "d2f177458a4a7050",
-  "modified": "2026-12-08",
+  "hash": "f44660098cdd3f6a",
+  "modified": "2026-12-09",
   "path": "/pl/test-typu-cery/"
  },
  "scripts/guides/sv/hudanalys-online.html": {
-  "hash": "c4ef051e388ebffe",
-  "modified": "2026-12-08",
+  "hash": "77d12d7cc4a6780b",
+  "modified": "2026-12-09",
   "path": "/sv/hudanalys-online/"
  },
  "scripts/guides/sv/hudtypstest.html": {
-  "hash": "fc65bd58ae10e767",
-  "modified": "2026-12-08",
+  "hash": "672ce8d5934b43c5",
+  "modified": "2026-12-09",
   "path": "/sv/hudtypstest/"
  },
  "scripts/guides/sv/hudvardsrutin.html": {
-  "hash": "a0707029b6714273",
-  "modified": "2026-12-08",
+  "hash": "ad8247ba27e7360f",
+  "modified": "2026-12-09",
   "path": "/sv/hudvardsrutin/"
- },
- "tool:de": {
-  "hash": "e66b03c795e6f63e",
-  "modified": "2026-12-08",
-  "path": "/ratgeber/hautfotos-vergleichen/"
- },
- "tool:en": {
-  "hash": "8d14414f1247de94",
-  "modified": "2026-12-08",
-  "path": "/en/guides/compare-skin-photos/"
- },
- "tool:pl": {
-  "hash": "fdedd63fa24788fb",
-  "modified": "2026-12-08",
-  "path": "/pl/porownaj-zdjecia-skory/"
- },
- "tool:sv": {
-  "hash": "f6b17960892eb676",
-  "modified": "2026-12-08",
-  "path": "/sv/jamfor-hudfoton/"
  }
 }

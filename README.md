@@ -5,7 +5,7 @@ zur KI-Hautanalyse, Hautpflege und Dokumentation von Hautveränderungen.
 Die Website läuft auf GitHub Pages.
 HTML, CSS und JavaScript ohne Build-Schritt, externe Schriften oder Bibliotheken.
 
-Kostenlose Browser-Werkzeuge (Hauttyp-Selbstcheck, Hautfotos vergleichen, Wochen-Checkliste) stehen im [Ratgeber](https://skinmetrics.app/ratgeber/) und unter [/en/guides/](https://skinmetrics.app/en/guides/).
+Kostenlose Browser-Werkzeuge (Hauttyp-Selbstcheck, Wochen-Checkliste) stehen im [Ratgeber](https://skinmetrics.app/ratgeber/) und unter [/en/guides/](https://skinmetrics.app/en/guides/).
 
 ## Suchbegriffe pro Seite
 
