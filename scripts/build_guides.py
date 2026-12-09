@@ -332,7 +332,7 @@ def head(lang, title, description, path, alternates, ld, *, with_skin_check=Fals
         '<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />',
         f'<script type="application/ld+json">{ld_json(ld)}</script>',
     ]
-    lines += ['<script src="/assets/js/analytics.js?v=9" defer></script>']
+    lines += ['<script src="/assets/js/analytics.js?v=10" defer></script>']
     if with_skin_check:
         lines += ['<link rel="stylesheet" href="/assets/css/skin-check.css?v=1" />',
                   '<script src="/assets/js/skin-check.js?v=1" defer></script>']

@@ -25,6 +25,7 @@
 
   var SCHEMA_VERSION = 1;
   var MAX_SENDS = 6;
+  var EARLY_MS = 2000;
   var MAX_IX = 40;
   var AD_PARAMS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'li_fat_id', 'ttclid', 'twclid'];
   // Clicks are recorded only on links (identified by their target) and on elements with a
@@ -95,6 +96,10 @@
     if (view || !allowed()) return;
     view = current = new View();
     installGlobal();
+    // First report after EARLY_MS on the page, then updates on hide/close. In-app
+    // browsers (WhatsApp, Instagram) that get swiped away often never fire
+    // pagehide, so without this their visits were lost. Same payload, upserted by id.
+    setTimeout(function () { if (current && current.visible) current.flush(); }, EARLY_MS);
   }
 
   // ---- per-view measurement ----------------------------------------------------
