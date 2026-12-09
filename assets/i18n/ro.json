@@ -1,7 +1,7 @@
 {
   "meta": [
     "Skinmetrics: analiza pielii cu AI și rutina de îngrijire",
-    "îți dă un scor cu 5 indicatori"
+    "Analiza pielii dintr-o fotografie: AI-ul Skinmetrics îți dă un scor cu 5 valori, îți organizează rutina de îngrijire și îți urmărește progresul. Fără cont."
   ],
   "nav": [
     "Sari la conținut",
@@ -43,7 +43,7 @@
   "statement": [
     "Înțelege-ți pielea.",
     "Fă din fiecare zi o zi mai bună pentru pielea ta.",
-    "Fă o fotografie, primește o analiză AI"
+    "Fă o poză, primește o analiză AI și urmărește schimbările săptămână de săptămână."
   ],
   "features": [
     "O aplicație. Toată rutina ta.",
@@ -55,7 +55,7 @@
     "Mai de aproape",
     "Vezi pielea din spatele scorului.",
     "Pielea ta, în cifre.",
-    "La fiecare check-in primești",
+    "La fiecare verificare primești scorul pielii, plus claritatea, textura, hidratarea, roșeața și uniformitatea.",
     "Un scor al pielii și cinci indicatori la fiecare scanare.",
     "Skinmetrics: analiză detaliată cu scorul pielii, indicatori și zonele pielii",
     "Îngrijire pe măsura ta",
@@ -67,16 +67,16 @@
     "Progresul tău",
     "Fii cu ochii pe scorul pielii.",
     "Vezi ce se schimbă.",
-    "Compară check-in-urile și observă",
+    "Scorul pielii, indicatorii și graficul radar te ajută să vezi cum ți se schimbă pielea. Compară verificările și observă tendințele în timp.",
     "Compară scanările de la o săptămână la alta.",
     "Skinmetrics: ecran de progres cu scorul pielii și indicatorii",
     "Astăzi",
     "Astăzi",
     "Ziua pielii tale. Dintr-o privire.",
     "Ziua pielii tale. Dintr-o privire.",
-    "următoarea rutină și seria ta.",
-    "următoarea rutină și seria ta.",
-    "rutina de îngrijire și seria"
+    "Scorul pielii, următoarea rutină și zilele la rând. Tot ce-ți trebuie azi, chiar pe ecranul principal.",
+    "Scorul pielii, următoarea rutină și zilele la rând. Tot ce-ți trebuie azi, chiar pe ecranul principal.",
+    "Skinmetrics: ecran principal cu scorul pielii, rutina de îngrijire și zilele la rând"
   ],
   "privacy": [
     "Pielea ta. Datele tale.",
@@ -84,9 +84,9 @@
     "Criptate pe iPhone-ul tău",
     "Istoricul și rutina sunt stocate criptat pe iPhone-ul tău. Fără cont.",
     "Doar cu acordul tău",
-    "fotografia și detaliile",
+    "Cu acordul tău, poza și detaliile relevante din profil sunt trimise prin serviciul nostru de releu către modele AI din SUA, pentru analiza AI.",
     "Tu ai controlul",
-    "cu datele și fotografiile tale",
+    "Îți poți șterge datele din aplicație oricând și le poți exporta gratuit, ca fișier cu datele și pozele tale.",
     "Fără reclame",
     "Fără trackere publicitare. Nu îți vindem datele.",
     "Citește politica completă de confidențialitate"
@@ -96,22 +96,22 @@
     "Îmi trebuie cont?",
     "Nu. Poți folosi Skinmetrics fără să te înscrii și fără să te conectezi.",
     "Cum funcționează analiza pielii?",
-    "Fă o fotografie a pielii. Cu acordul tău, fotografia și detaliile",
+    "Fă o poză a pielii. Cu acordul tău, poza și detaliile relevante din profil sunt trimise prin serviciul nostru de releu, iar modele AI le analizează. Apoi poți vedea rezultatele în aplicație.",
     "Ce îmi spune scorul pielii?",
     "Scorul pielii rezumă evaluarea AI a pielii tale. Indicatorii și istoricul tău te ajută să compari rezultatele. Evaluarea poate fi inexactă și nu este o măsurătoare medicală.",
-    "Cum fac fotografii pe care le pot compara?",
+    "Cum fac poze pe care le pot compara?",
     "Încearcă ca lumina, distanța și unghiurile să fie asemănătoare de fiecare dată. Evită filtrele, umbrele dure și contralumina puternică. Condiții diferite pot influența rezultatele.",
     "Îmi trebuie conexiune la internet?",
-    "fotografia e trimisă",
-    "Unde sunt stocate fotografiile mele?",
-    "Istoricul de fotografii salvat rămâne pe iPhone-ul tău. O copie de siguranță a iPhone-ului poate include și datele acestei aplicații. Pentru analiza AI, o copie mai mică a fotografiei e trimisă",
+    "Da, pentru o analiză nouă cu AI: poza e trimisă prin serviciul nostru de releu către modele AI din SUA. Istoricul salvat și rutina sunt stocate pe iPhone-ul tău.",
+    "Unde sunt stocate pozele mele?",
+    "Istoricul de poze salvat rămâne pe iPhone-ul tău. O copie de siguranță a iPhone-ului poate include și datele acestei aplicații. Pentru analiza AI, o copie mai mică a pozei e trimisă prin serviciul nostru de releu către modele AI.",
     "Ce date sunt trimise către AI?",
-    "Împreună cu fotografia se trimit informații relevante din profil pentru analiza AI. Acestea includ tipul de piele,",
+    "Împreună cu poza se trimit informații relevante din profil pentru analiza AI. Acestea includ tipul de ten, obiectivele și problemele pielii, intervalul de vârstă și produsele din rutină, plus alergiile, doar dacă le-ai completat. Răspunsurile despre afecțiunile cronice ale pielii nu se trimit.",
     "Mai multe despre confidențialitate.",
     "Datele mele se sincronizează între dispozitive?",
     "Momentan nu există sincronizare prin iCloud sau CloudKit. Copia de siguranță a iPhone-ului e altceva: poate salva datele aplicației stocate local.",
     "Pot exporta sau șterge datele?",
-    "și fotografiile tale în format JPEG",
+    "Din setările aplicației îți poți șterge datele oricând. Exportul este gratuit și complet: primești un fișier ZIP cu datele tale în format JSON, un rezumat ușor de citit și pozele tale în format JPEG.",
     "Ce pot face cu rutina?",
     "Organizează-ți produsele și pașii de îngrijire pentru dimineață și seară și bifează fiecare pas când îl termini.",
     "E un diagnostic medical?",
@@ -138,7 +138,7 @@
     "Rutină: îngrijire dimineața și seara",
     "Progres: scorul pielii și schimbările în timp",
     "Arată astăzi",
-    "rutina de îngrijire și seria"
+    "Skinmetrics: ecran principal cu scorul pielii, rutina de îngrijire și zilele la rând"
   ],
   "language": [
     "Limbă",
@@ -150,11 +150,11 @@
   "steps": [
     "CUM FUNCȚIONEAZĂ",
     "Pielea ta. O aplicație AI de îngrijire.",
-    "O fotografie. Primul tău pas.",
-    "Fă o fotografie.",
+    "O poză. Primul tău pas.",
+    "Fă o poză. AI-ul de îngrijire îți dă scorul pielii.",
     "Îngrijire pe măsura ta.",
     "Primești o rutină de dimineață și de seară și bifezi fiecare pas.",
     "Continuă. Vezi schimbarea.",
-    "Compară check-in-urile și vezi"
+    "Compară verificările și vezi cum ți se schimbă pielea în timp."
   ]
 }

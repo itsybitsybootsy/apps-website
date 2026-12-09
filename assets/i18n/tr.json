@@ -1,7 +1,7 @@
 {
   "meta": [
     "Skinmetrics: yapay zekâ ile cilt analizi ve bakım rutini",
-    "Tek fotoğrafla cilt analizi: Skinmetrics yapay zekâsı 5 metrikle cilt skoru verir, cilt bakım rutinini düzenler ve ilerlemeni takip eder. Hesap gerekmez."
+    "Tek fotoğrafla cilt analizi: Skinmetrics yapay zekâsı 5 değerle cilt puanı verir, cilt bakım rutinini düzenler ve ilerlemeni takip eder. Hesap gerekmez."
   ],
   "nav": [
     "İçeriğe geç",
@@ -31,13 +31,13 @@
     "Glow-up.",
     "Skinmetrics cildini her gün takip eder, neyin değiştiğini görebilesin diye.",
     "Örnek görsel, yapay zekâyla üretildi",
-    "Sürümü seç",
-    "Kadın sürümü",
+    "Modeli seç",
+    "Kadın model",
     "Kadın",
-    "Erkek sürümü",
+    "Erkek model",
     "Erkek",
     "App Store’dan indir",
-    "Google Play’de henüz yok",
+    "Google Play henüz yok",
     "iPhone için yapay zekâ cilt analizi"
   ],
   "statement": [
@@ -53,11 +53,11 @@
     "Rutin",
     "İlerleme",
     "Daha yakından",
-    "Skorun arkasındaki cildi gör.",
+    "Puanın arkasındaki cildi gör.",
     "Rakamlarla cildin.",
-    "Her check-in’de bir cilt skoru alırsın. Yanında berraklık, doku, nem, kızarıklık ve ton homojenliği ayrı ayrı görünür.",
-    "Her taramada bir cilt skoru ve beş metrik.",
-    "Skinmetrics: ayrıntılı analizde cilt skoru, metrikler ve cilt bölgeleri",
+    "Her kontrolde bir cilt puanı alırsın. Yanında berraklık, doku, nem, kızarıklık ve ton homojenliği ayrı ayrı görünür.",
+    "Her taramada bir cilt puanı ve beş gösterge.",
+    "Skinmetrics: ayrıntılı analizde cilt puanı, göstergeler ve cilt bölgeleri",
     "Sana uygun cilt bakımı",
     "Cildine uyan bir rutin.",
     "Günlük rutinin.",
@@ -65,18 +65,18 @@
     "Ürünlerin. Adımların. Sabah ve akşam.",
     "Skinmetrics: sabah ve akşam adımlarıyla sana özel bakım rutini",
     "İlerlemen",
-    "Cilt skoruna göz kulak ol.",
+    "Cilt puanına göz kulak ol.",
     "Nelerin değiştiğini gör.",
-    "Cilt skoru, metrikler ve radar grafiği cildinin nasıl değiştiğini görmene yardım eder. Check-in’leri karşılaştır, zaman içindeki eğilimleri fark et.",
+    "Cilt puanı, göstergeler ve radar grafiği cildinin nasıl değiştiğini görmene yardım eder. Kontrolleri karşılaştır, zaman içindeki eğilimleri fark et.",
     "Taramalarını hafta hafta karşılaştır.",
-    "Skinmetrics: ilerleme ekranında cilt skoru ve metrikler",
+    "Skinmetrics: ilerleme ekranında cilt puanı ve göstergeler",
     "Bugün",
     "Bugün",
     "Bugünkü cildin. Bir bakışta.",
     "Bugünkü cildin. Bir bakışta.",
-    "Cilt skorun, sıradaki rutinin ve seri durumun. Bugün ihtiyacın olan her şey ana ekranında.",
-    "Cilt skorun, sıradaki rutinin ve seri durumun. Bugün ihtiyacın olan her şey ana ekranında.",
-    "Skinmetrics: ana ekranda cilt skoru, bakım rutini ve seri"
+    "Cilt puanın, sıradaki rutinin ve üst üste günlerin. Bugün ihtiyacın olan her şey ana ekranında.",
+    "Cilt puanın, sıradaki rutinin ve üst üste günlerin. Bugün ihtiyacın olan her şey ana ekranında.",
+    "Skinmetrics: ana ekranda cilt puanı, bakım rutini ve üst üste günler"
   ],
   "privacy": [
     "Cildin. Verilerin.",
@@ -86,7 +86,7 @@
     "Yalnızca izninle",
     "Fotoğrafın ve ilgili profil bilgilerin yalnızca izninle, yapay zekâ analizi için aracı hizmetimiz üzerinden ABD’deki yapay zekâ modellerine gönderilir.",
     "Kontrol sende",
-    "Verilerini uygulamada istediğin zaman silebilir, verilerini ve fotoğraflarını içeren bir dosyayla ücretsiz dışa aktarabilirsin.",
+    "Verilerini uygulamada istediğin zaman silebilir ve ücretsiz dışa aktarabilirsin, verilerini ve fotoğraflarını içeren bir dosya olarak.",
     "Reklam yok",
     "Reklam takip araçları yok. Verilerini satmayız.",
     "Gizlilik politikasının tamamını oku"
@@ -97,8 +97,8 @@
     "Hayır. Skinmetrics’i kayıt olmadan ve giriş yapmadan kullanabilirsin.",
     "Cilt analizi nasıl çalışıyor?",
     "Cildinin fotoğrafını çekersin. İzninle bu fotoğraf ve ilgili profil bilgilerin aracı hizmetimiz üzerinden gönderilir; yapay zekâ modelleri onları analiz eder. Sonuçları uygulamada görebilirsin.",
-    "Cilt skoru bana ne söylüyor?",
-    "Cilt skoru, yapay zekânın cildinle ilgili değerlendirmesini özetler. Ayrı metrikler ve geçmişin, sonuçları karşılaştırmana yardım eder. Değerlendirme isabetsiz olabilir ve tıbbi bir ölçüm değildir.",
+    "Cilt puanı bana ne söylüyor?",
+    "Cilt puanı, yapay zekânın cildinle ilgili değerlendirmesini özetler. Ayrı göstergeler ve geçmişin, sonuçları karşılaştırmana yardım eder. Değerlendirme isabetsiz olabilir ve tıbbi bir ölçüm değildir.",
     "Karşılaştırabileceğim fotoğrafları nasıl çekerim?",
     "Her seferinde benzer ışık, mesafe ve açı kullanmaya çalış. Filtrelerden, sert gölgelerden ve arkadan gelen güçlü ışıktan kaçın. Farklı koşullar sonuçları etkileyebilir.",
     "İnternet bağlantısına ihtiyacım var mı?",
@@ -134,11 +134,11 @@
     "Analizi göster",
     "Rutini göster",
     "İlerlemeyi göster",
-    "Analiz: cilt skoru, metrikler ve cilt bölgeleri",
+    "Analiz: cilt puanı, göstergeler ve cilt bölgeleri",
     "Rutin: sabah ve akşam cilt bakımı",
-    "İlerleme: cilt skoru ve zamanla değişimler",
+    "İlerleme: cilt puanı ve zamanla değişimler",
     "Bugünü göster",
-    "Skinmetrics: ana ekranda cilt skoru, bakım rutini ve seri"
+    "Skinmetrics: ana ekranda cilt puanı, bakım rutini ve üst üste günler"
   ],
   "language": [
     "Dil",
@@ -151,10 +151,10 @@
     "NASIL ÇALIŞIR",
     "Cildin. Yapay zekâlı cilt bakım uygulaması.",
     "Bir fotoğraf. İlk adımın.",
-    "Bir fotoğraf çek. Yapay zekâlı cilt bakımı sana cilt skorunu verir.",
+    "Bir fotoğraf çek. Yapay zekâlı cilt bakımı sana cilt puanını verir.",
     "Sana uygun cilt bakımı.",
     "Sabah ve akşam için bir rutin al, her adımı işaretle.",
     "Devam et. Değişimi gör.",
-    "Check-in’lerini karşılaştır, cildinin zamanla nasıl değiştiğini gör."
+    "Kontrollerini karşılaştır, cildinin zamanla nasıl değiştiğini gör."
   ]
 }

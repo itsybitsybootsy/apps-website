@@ -1,6 +1,6 @@
 {
   "meta": [
-    "Skinmetrics: AI-hudanalys och hudvårdsrutin",
+    "Skinmetrics: hudanalys med AI-app & hudvårdsrutin",
     "Hudanalys med ett foto: Skinmetrics AI ger dig en hudpoäng med 5 värden, ordnar din hudvårdsrutin och följer dina framsteg. Inget konto behövs. För iPhone."
   ],
   "nav": [
@@ -23,7 +23,7 @@
     "Kontakt",
     "För iPhone",
     "Navigering",
-    "Guider"
+    "Hudtypstest"
   ],
   "hero": [
     "Skinmetrics",
@@ -74,9 +74,9 @@
     "Idag",
     "Din huddag. I ett ögonkast.",
     "Din huddag. I ett ögonkast.",
-    "Din hudpoäng, nästa rutin och din svit. Allt du behöver idag, direkt på din startskärm.",
-    "Din hudpoäng, nästa rutin och din svit. Allt du behöver idag, direkt på din startskärm.",
-    "Skinmetrics: startskärm med hudpoäng, hudvårdsrutin och svit"
+    "Din hudpoäng, nästa rutin och din streak. Allt du behöver idag, direkt på din startskärm.",
+    "Din hudpoäng, nästa rutin och din streak. Allt du behöver idag, direkt på din startskärm.",
+    "Skinmetrics: startskärm med hudpoäng, hudvårdsrutin och streak"
   ],
   "privacy": [
     "Din hud. Dina uppgifter.",
@@ -106,7 +106,7 @@
     "Var sparas mina foton?",
     "Din sparade fotohistorik stannar på din iPhone. En iPhone-säkerhetskopia kan också innehålla de här appuppgifterna. För AI-analys skickas en mindre kopia av fotot via vår relätjänst till AI-modeller.",
     "Vilka uppgifter skickas till AI:n?",
-    "Tillsammans med fotot skickas relevanta profiluppgifter för AI-analysen. Hit hör hudtyp, hudmål och hudproblem, åldersintervall och rutinprodukter samt allergier, men bara om du har fyllt i dem. Svar om kroniska hudsjukdomar skickas inte.",
+    "Tillsammans med bilden skickas relevanta profiluppgifter för AI-analysen. Dit hör hudtyp, hudmål och besvär, åldersintervall och rutinprodukter samt allergier, men bara om du har fyllt i dem. Svar om kroniska hudsjukdomar skickas inte.",
     "Mer om integritet.",
     "Synkas mina uppgifter mellan enheter?",
     "Det finns just nu ingen iCloud- eller CloudKit-synk. En iPhone-säkerhetskopia är något annat: den kan säkerhetskopiera dina lokalt sparade appuppgifter.",
@@ -138,7 +138,7 @@
     "Rutin: hudvård morgon och kväll",
     "Framsteg: hudpoäng och förändringar över tid",
     "Visa idag",
-    "Skinmetrics: startskärm med hudpoäng, hudvårdsrutin och svit"
+    "Skinmetrics: startskärm med hudpoäng, hudvårdsrutin och streak"
   ],
   "language": [
     "Språk",

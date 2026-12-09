@@ -9,3 +9,6 @@ legal/**/*-quellen.txt
 __pycache__/
 
 # Analytics Worker (built and deployed by wrangler, not part of the Pages site)
+analytics-worker/node_modules/
+analytics-worker/.wrangler/
+analytics-worker/.dev.vars

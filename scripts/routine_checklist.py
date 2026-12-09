@@ -49,7 +49,7 @@ def markup(lang):
           <td><label><input type="checkbox" aria-labelledby="routine-day-{i} routine-am" autocomplete="off"></label></td>
           <td><label><input type="checkbox" aria-labelledby="routine-day-{i} routine-pm" autocomplete="off"></label></td>
         </tr>''' for i, day in enumerate(copy['days'], 1))
-    return f'''      <section class="routine-checklist" id="weekly-routine" aria-labelledby="routine-title">
+    return f'''      <section class="routine-checklist" id="weekly-routine" aria-labelledby="routine-title" data-analytics-private>
         <h2 id="routine-title">{escape(copy['title'])}</h2>
         <p class="routine-intro">{escape(copy['intro'])}</p>
         <dl class="routine-order">

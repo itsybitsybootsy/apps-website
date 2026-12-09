@@ -34,7 +34,7 @@ SCREENSHOTS = [SITE + '/assets/img/product/' + name for name in
 GUIDE_DIRS = {locale['base'].strip('/') for locale in GUIDE_LOCALES.values() if locale['base'] != locale['cta_href']}
 GUIDE_DIRS.update(tool['path'].strip('/') for tool in PHOTO_COMPARE.values())
 # Repo folders GitHub Pages also serves but that are not part of the site.
-PRIVATE_DIRS = ['/scripts/', '/tests/', '/tools/']
+PRIVATE_DIRS = ['/scripts/', '/tests/', '/tools/', '/analytics-worker/']
 START, END = '<!-- seo:start -->', '<!-- seo:end -->'
 LANGUAGE_LINKS_START = '<!-- language-links:start -->'
 LANGUAGE_LINKS_END = '<!-- language-links:end -->'
