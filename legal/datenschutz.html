@@ -178,9 +178,9 @@
 
       <p>Die App erhebt und speichert auf deinem Gerät:</p>
       <ul>
-        <li><strong>Fotos</strong> deines Gesichts und deiner Haut aus Scans und täglichen Check-ins sowie, wenn du die Funktion nutzt, ein Foto deiner Pflegeprodukte (nur für die Analyse im Onboarding, ohne Speicherung des Fotos);</li>
+        <li><strong>Fotos</strong> deines Gesichts und deiner Haut aus Scans und täglichen Check-ins sowie, wenn du die Funktion nutzt, Fotos deiner Pflegeprodukte (nur für die Analyse im Onboarding, ohne Speicherung der Fotos);</li>
         <li><strong>Profilangaben:</strong> Hauttyp und Preisklasse, deine Hautprobleme (aus den Scan-Ergebnissen, auch selbst formulierte) und deine Antwort auf die Frage nach dem Geschlecht, die nur bis zum Ende des Onboardings im Arbeitsspeicher bleibt. Dazu <strong>Gesundheitsangaben</strong>: Kosmetik-Allergien (samt deiner Beschreibung) sowie ob du eine chronische Hauterkrankung hast und ob du schon Hautkrebs hattest (jeweils nur Ja/Nein);</li>
-        <li><strong>Verlauf:</strong> KI-Ergebnisse (Skin-Score, Teilwerte, Beschreibung, gezählte Unreinheiten), Streaks, deine Morgen- und Abendroutine und deine Produkte samt eigener Produktnotizen. Ältere Versionen der App erlaubten auch Zyklusangaben, Kauf- und Ablaufdaten von Produkten und Notizen zu Check-ins; solche Angaben bleiben, falls vorhanden, auf deinem Gerät und sind im Export enthalten;</li>
+        <li><strong>Verlauf:</strong> KI-Ergebnisse (Skin-Score, Teilwerte, Beschreibung, gezählte Unreinheiten), Streaks, deine Morgen- und Abendroutine und deine Produkte samt eigener Produktnotizen. Ältere Versionen der App erlaubten auch Altersspanne, Hautziele, Region, Umgebungsfaktoren, Freitext-Angaben zu chronischen Hauterkrankungen und Hautkrebs, Hautkrebs in der Familie, Zyklusangaben, Kauf- und Ablaufdaten von Produkten und Notizen zu Check-ins; solche Angaben bleiben, falls vorhanden, auf deinem Gerät und sind im Export enthalten (Altersspanne und Hautziele gehen auch an die KI, siehe <a href="#ki">5.2</a>);</li>
         <li><strong>Einstellungen und Einwilligungen:</strong> Altersbestätigung, KI-Einwilligung (mit Version und Datum), Entscheidung zur Nutzungsstatistik, Erinnerungen, Sprache.</li>
       </ul>
 
@@ -190,7 +190,7 @@
 
       <p>Die App fragt nicht nach Schwangerschaft oder Stillzeit und ist nicht für die Anwendung in Schwangerschaft und Stillzeit gedacht. Wenn eines davon auf dich zutrifft, frage vor neuer Hautpflege deine Ärztin, deinen Arzt oder deine Apotheke.</p>
 
-      <p>Die App ermittelt keinen Standort und leitet aus deinen Fotos weder Geschlecht noch Alter ab. Für die Jahreszeit nutzt die App das Datum und die Regionseinstellung deines Geräts (Nord- oder Südhalbkugel). An die KI geht nur die Jahreszeit.</p>
+      <p>Die App ermittelt keinen Standort und leitet aus deinen Fotos weder Geschlecht noch Alter ab. Für die Jahreszeit nutzt die App das Datum und die Regionseinstellung deines Geräts (Nord- oder Südhalbkugel); hast du in einer älteren Version der iOS-App eine Region gewählt, gilt auf iOS weiterhin diese. An die KI geht nur die Jahreszeit.</p>
 
       <table>
         <thead>
@@ -200,7 +200,7 @@
           <tr><td>Speicherort</td><td>lokale App-Datenbank (SwiftData) im App-Container; große Fotos als Dateien daneben</td><td>lokale App-Datenbank (Room) und Fotodateien im internen App-Speicher</td></tr>
           <tr><td>Schutz auf dem Gerät</td><td>App-Sandbox; Datenschutzklasse „geschützt bis zur ersten Entsperrung“: nach einem Neustart verschlüsselt und unlesbar, bis du das Gerät einmal entsperrst</td><td>App-Sandbox; dateibasierte Verschlüsselung von Android: nach einem Neustart unlesbar, bis du das Gerät einmal entsperrst</td></tr>
           <tr><td>Synchronisation</td><td colspan="2">keine; kein iCloud/CloudKit, keine Google-Synchronisation, kein Server von uns</td></tr>
-          <tr><td>Backup</td><td colspan="2">Die App-Daten sind je nach deinen Einstellungen Teil deines Backups (iOS: iCloud- oder Computer-Backup; Android: Google-Sicherung und Übertragung auf ein neues Gerät), auch deine Antworten aus einem nicht abgeschlossenen Onboarding. Ausgenommen sind die Daten der Nutzungsstatistik und der Zwischenstand eines nicht abgeschlossenen Onboardings (Fotos, KI-Ergebnis, Routinevorschlag, erkannte Produkte); auf Android außerdem Einwilligungen, Altersbestätigung und die Installations-IDs, nach einer Wiederherstellung fragt die App dort erneut.</td></tr>
+          <tr><td>Backup</td><td colspan="2">Die App-Daten sind je nach deinen Einstellungen Teil deines Backups (iOS: iCloud- oder Computer-Backup; Android: Google-Sicherung und Übertragung auf ein neues Gerät), auch deine Antworten aus einem nicht abgeschlossenen Onboarding. Ausgenommen ist der Zwischenstand eines nicht abgeschlossenen Onboardings (Fotos, KI-Ergebnis, Routinevorschlag, erkannte Produkte); auf iOS außerdem die Warteschlange noch nicht gesendeter Ereignisse der Nutzungsstatistik, auf Android die Daten der Nutzungsstatistik, Einwilligungen, Altersbestätigung und die Installations-IDs, nach einer Wiederherstellung fragt die App dort erneut.</td></tr>
           <tr><td>Widgets</td><td>Ein Schnappschuss für die Widgets liegt im gemeinsamen Speicher von App und Widget; er enthält zusätzlich den letzten Skin-Score samt Teilwerten und Trend, die kein Widget anzeigt.</td><td>Die Widgets lesen bei jeder Aktualisierung direkt aus der App-Datenbank; eine eigene Kopie gibt es nicht.</td></tr>
           <tr><td>Widget-Inhalt</td><td colspan="2">Streak, Routinefortschritt und die Namen noch offener Routineprodukte; keine Fotos, keine Freitexte, keine Gesundheitsangaben. Widgets können je nach Gerät auf dem Start- oder Sperrbildschirm sichtbar sein.</td></tr>
         </tbody>
@@ -227,11 +227,11 @@
           <tr><td>Check-in und Scan (Hautbild, Skin-Score)</td><td>Google Gemma 4</td><td>die aktuellen Fotos (drei Blickwinkel) und zum Vergleich das Frontfoto deines vorherigen Check-ins; bei einem Check-in mit nur einem Foto stattdessen die KI-Kurzbeschreibung und der Skin-Score des vorherigen Check-ins; Profilangaben wie unten</td></tr>
           <tr><td>Zählen sichtbarer Unreinheiten</td><td>Meta Llama 4 Maverick</td><td>die aktuellen Fotos, in zwei unabhängigen Durchgängen</td></tr>
           <tr><td>Fotos deiner Pflegeprodukte</td><td>Alibaba Qwen3-VL</td><td>bis zu zehn Fotos je Scan (Kamera oder Fotomediathek), jedes in einer eigenen Anfrage, dazu eine Kurzfassung der Scan-Ergebnisse; erkennt die KI zunächst kein Produkt, wird dasselbe Foto ein zweites Mal gesendet</td></tr>
-          <tr><td>Prüfung deiner Routine</td><td>Meta Llama 4 Maverick</td><td>die Namen aller aktiven Routineprodukte (auch selbst eingegebener oder auf deinen Produktfotos erkannter) und Kategorie und Inhaltsstoffe der Produkte, die im Katalog der App stehen, kein Foto; beim Erstellen der Routine und beim Öffnen des Tabs Routine</td></tr>
+          <tr><td>Prüfung deiner Routine</td><td>Meta Llama 4 Maverick</td><td>die Namen aller aktiven Routineprodukte (auch selbst eingegebener oder auf deinen Produktfotos erkannter) und Kategorie und Inhaltsstoffe der Produkte, die im Katalog der App stehen, kein Foto; beim Erstellen der Routine und wenn sich ihre Produkte ändern</td></tr>
         </tbody>
       </table>
 
-      <p><strong>Profilangaben, die mitgehen:</strong> Hauttyp (falls angegeben), Hautprobleme, Jahreszeit, die Namen und Kategorien deiner Routineprodukte und der heute verwendeten Produkte, eine Zusammenfassung deines Verlaufs (Zahl der Check-ins, durchschnittliche Bewertung, Trend) sowie, nur wenn du sie angegeben hast, <strong>Allergien samt Beschreibung</strong>, damit keine ungeeigneten Inhaltsstoffe empfohlen werden. <strong>Gesundheitsdaten verlassen damit dein Gerät und gehen an Unternehmen in den USA.</strong></p>
+      <p><strong>Profilangaben, die mitgehen:</strong> Hauttyp (falls angegeben), Hautprobleme, Jahreszeit, Altersspanne und Hautziele, falls du sie in einer älteren Version der App angegeben hast, die Namen und Kategorien deiner Routineprodukte und der heute verwendeten Produkte, eine Zusammenfassung deines Verlaufs (Zahl der Check-ins, durchschnittliche Bewertung, Trend) sowie, nur wenn du sie angegeben hast, <strong>Allergien samt Beschreibung</strong>, damit keine ungeeigneten Inhaltsstoffe empfohlen werden. <strong>Gesundheitsdaten verlassen damit dein Gerät und gehen an Unternehmen in den USA.</strong></p>
 
       <p><strong>Nie gesendet werden:</strong> deine Angaben zu chronischen Hauterkrankungen, zu Hautkrebs und zu deinem Zyklus, deine Antwort auf die Frage nach dem Geschlecht, deine Notizen nach einer großen Veränderung, deine Verbesserungs-Schätzung, Produktnotizen, weitere Fotos aus deinem Verlauf, dein Name (die App kennt ihn nicht) und dein Standort.</p>
 
@@ -312,7 +312,7 @@
       </ul>
 
       <h3 id="produktlinks">5.7 &middot; Produktlinks</h3>
-      <p>Der Produktkatalog ist in der App enthalten. Tippst du auf einen Produktlink, öffnet sich in deinem Browser eine Suchseite von Amazon (amazon.de oder, je nach Regionseinstellung deines Geräts, eine andere Amazon-Länderseite wie amazon.com oder amazon.co.uk) oder dm (dm.de bzw. dm.at) mit dem Produktnamen als Suchbegriff. Ab dann ist der jeweilige Anbieter eigenständig Verantwortlicher. Wir übermitteln dabei keine Fotos, Scores oder Profilangaben. Es gibt keine Affiliate-Links und keine Provision; sollte sich das ändern, kennzeichnen wir solche Links als Werbung.</p>
+      <p>Der Produktkatalog ist in der App enthalten. Tippst du auf einen Produktlink, öffnet sich eine Seite in deinem Browser. In der iOS-App ist das, wenn dein Gerät auf Deutschland, Österreich, die Schweiz, Liechtenstein oder Luxemburg eingestellt ist, die Produktseite auf amazon.de, sonst eine Suche nach dem Produkt auf der Amazon-Länderseite deiner Region (etwa amazon.com oder amazon.co.uk); Links zu dm (dm.de bzw. dm.at) gibt es dort nur noch in Routinen, die mit älteren Versionen gespeichert wurden. In der Android-App ist es eine Suchseite von Amazon (amazon.de oder, je nach Regionseinstellung deines Geräts, eine andere Amazon-Länderseite) oder dm (dm.de bzw. dm.at) mit dem Produktnamen als Suchbegriff. Ab dann ist der jeweilige Anbieter eigenständig Verantwortlicher. Wir übermitteln dabei keine Fotos, Scores oder Profilangaben. Es gibt keine Affiliate-Links und keine Provision; sollte sich das ändern, kennzeichnen wir solche Links als Werbung.</p>
 
       <h3 id="export-loeschen">5.8 &middot; Export und Löschen in der App</h3>
       <ul>
@@ -448,7 +448,7 @@
         <tbody>
           <tr><td>Gesundheit / Gesundheitsinformationen</td><td>Allergien, Hautprobleme in der KI-Anfrage</td><td>App-Funktionalität</td></tr>
           <tr><td>Fotos oder Videos / Fotos</td><td>Fotos für die KI-Analyse</td><td>App-Funktionalität</td></tr>
-          <tr><td>Sonstige Nutzerinhalte; sonstige Datentypen / sonstige Infos</td><td>Routine- und Produktnamen, Verlaufszusammenfassung, Hauttyp, Jahreszeit</td><td>App-Funktionalität</td></tr>
+          <tr><td>Sonstige Nutzerinhalte; sonstige Datentypen / sonstige Infos</td><td>Routine- und Produktnamen, Verlaufszusammenfassung, Hauttyp, Jahreszeit; Altersspanne und Ziele, falls in einer älteren Version angegeben</td><td>App-Funktionalität</td></tr>
           <tr><td>Geräte-ID / Geräte- oder andere IDs</td><td>App-Attest-Kennung bzw. Installations-ID des Vermittlungsdienstes; Installations-ID der Nutzungsstatistik (nur mit Einwilligung)</td><td>App-Funktionalität; Analyse</td></tr>
           <tr><td>Produktinteraktion / App-Interaktionen</td><td>Bildschirmaufrufe, Tippen, Onboarding-Schritte, Sitzungen (nur mit Einwilligung)</td><td>Analyse</td></tr>
           <tr><td>Kaufhistorie / Kaufverlauf</td><td>nur Produkt-ID und Abo-Ereignisse (nur mit Einwilligung)</td><td>Analyse</td></tr>
