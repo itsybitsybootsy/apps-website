@@ -128,6 +128,8 @@ html[data-g="f"] .hero6-photo { --subject-scale:.86; --subject-shift:-2.1%; }
 .hero6-guide-link:hover { background:#27302a; }
 .hero6-app-link:focus-visible,
 .hero6-guide-link:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+.hero6-cta .coming-soon-pill { display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:999px; background:rgba(255,255,255,.12); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,.2); color:#f4f7f3; font-size:15px; font-weight:600; letter-spacing:-.01em; text-decoration:none; white-space:nowrap; }
+.hero6-cta .coming-soon-pill:hover { background:rgba(255,255,255,.18); }
 @media (max-width:640px) {
   .hero6-prelaunch { justify-items:center; gap:6px; max-width:min(100%,390px); }
   .hero6-benefit { max-width:28ch; font-size:14px; text-align:center; }
