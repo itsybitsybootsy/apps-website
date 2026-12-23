@@ -32,7 +32,7 @@
     <div class="legal">
       <span class="eyebrow">Legal</span>
       <h1 class="display">Privacy Policy</h1>
-      <p class="meta">Last updated: 7 December 2026 (version 2026-12) &middot; Applies to the website skinmetrics.app and the <strong>Skinmetrics</strong> app for iOS and Android.</p>
+      <p class="meta">Last updated: 23 December 2026 (version 2026-12-23) &middot; Applies to the website skinmetrics.app and the <strong>Skinmetrics</strong> app for iOS and Android.</p>
 
       <div class="note">
         <p>This is a convenience translation. Where the versions differ, the <a href="datenschutz.html" hreflang="de" lang="de">German version</a> is legally binding.</p>
@@ -80,6 +80,7 @@
         <li>Company register number FN 691954f, Commercial Court of Vienna</li>
         <li>Managing director: Lucas Kaan Lammer</li>
         <li>Email: <a href="mailto:support@skinmetrics.app">support@skinmetrics.app</a></li>
+        <li>Phone: <a href="tel:+436603204142">+43 660 3204142</a></li>
       </ul>
 
       <p>For privacy questions and to exercise your rights, please write to <a href="mailto:support@skinmetrics.app">support@skinmetrics.app</a>.</p>
@@ -91,7 +92,7 @@
 
       <ul>
         <li><strong>No account, no login.</strong> We don't know who you are. Profile, photos, history and routine are stored in the app on your device. There is no cloud sync.</li>
-        <li><strong>AI analysis only with your explicit consent.</strong> For an analysis, the app sends your photos and selected profile information, including health information, through our relay service at Cloudflare to OpenRouter, which forwards them to hosted AI models (Meta Llama 4, Google Gemma 4, Alibaba Qwen3-VL). These recipients are based in the USA. We do not store the content.</li>
+        <li><strong>AI analysis only with your explicit consent.</strong> For an analysis, the app sends your photos and selected profile information, including health information, through our relay service at Cloudflare to OpenRouter, which forwards them to hosted AI models (Meta Llama 4, Google Gemma 4, Alibaba Qwen3-VL). These recipients are based in the USA. We do not store the content. Exception at OpenRouter: requests flagged by its automatic screening for child sexual abuse material may be retained including their content (see <a href="#ki">5.2</a>).</li>
         <li><strong>Usage statistics only if you allow them.</strong> The app then sends events such as "screen viewed" with a random installation ID to our own service, with data stored in the EU. Photos, scan results and health information are never included.</li>
         <li><strong>No advertising, no tracking, no sale of data.</strong> No third-party advertising, tracking, crash or analytics SDKs.</li>
         <li><strong>Website without cookies.</strong> Our own lean audience measurement, without cookies or device identifiers; you can object to it.</li>
@@ -169,7 +170,7 @@
       <ul>
         <li><strong>Legal bases:</strong> answering enquiries, <span class="lawtag">Art. 6(1)(f) GDPR</span>; for questions about a purchase, <span class="lawtag">Art. 6(1)(b) GDPR</span>; for requests about your data protection rights, <span class="lawtag">Art. 6(1)(c)</span> in conjunction with <span class="lawtag">Art. 12 GDPR</span>. If you send us health information on your own initiative, we process it on the basis of your explicit consent, <span class="lawtag">Art. 9(2)(a) GDPR</span>, only to reply.</li>
         <li><strong>Deletion:</strong> no later than 12 months after the enquiry is closed, unless we must keep it longer (e.g. seven years for business letters relevant for tax purposes under <span class="lawtag">§ 132 BAO</span>, <span class="lawtag">§ 212 UGB</span>) or need it for legal claims.</li>
-        <li><strong>Forwarding:</strong> emails to addresses at skinmetrics.app are received by the forwarding service ImprovMX (ImprovMX Incorporated, 8 The Green STE D, Dover, Delaware 19901, USA) and forwarded to our mailbox. ImprovMX receives messages in France (AWS, Paris region), stores them only until delivery and logs sender, subject, time and the IP address of the delivering server for 7 days; according to ImprovMX, it does not log the content. ImprovMX also uses servers in the USA.</li>
+        <li><strong>Forwarding:</strong> emails to addresses at skinmetrics.app are received by the forwarding service ImprovMX (ImprovMX Incorporated, 8 The Green STE D, Dover, Delaware 19901, USA) and forwarded to our mailbox. ImprovMX receives messages in France (AWS, Paris region), stores them only until delivery and logs sender, subject, time and the IP address of the delivering server for 7 days; according to ImprovMX, it does not log the content. ImprovMX also uses servers in the USA for delivery (PhoenixNAP, Servers.com).</li>
         <li><strong>Mailbox:</strong> our mailbox is a Gmail account of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google processes messages under its own privacy terms; processing in the USA is possible.</li>
       </ul>
 
@@ -253,7 +254,8 @@
 
       <h4>What OpenRouter and the model providers do</h4>
       <p>With every request we instruct OpenRouter to use only providers that do not collect user data (<code>data_collection: deny</code>) and do not retain inputs after processing (Zero Data Retention). In addition, we allow only a fixed list of providers per model: Google Vertex AI, DigitalOcean and Parasail (Llama 4), Google Vertex AI, DeepInfra, Cloudflare, CoreWeave and Parasail (Gemma 4), and DeepInfra (Qwen3-VL), all headquartered in the USA. If no allowed provider meets these conditions, the request fails instead of falling back to another provider.</p>
-      <p>OpenRouter decides which of these providers handles an individual request. We have no direct influence over their processing; we therefore don't promise that nothing is ever stored there, only that we exclusively request providers that make this commitment. According to its privacy policy, OpenRouter itself collects technical log data, does not use inputs or outputs for training, and does not keep images longer than needed to route the request, except as required for abuse detection, security, billing or legal obligations.</p>
+      <p>OpenRouter decides which of these providers handles an individual request. We have no direct influence over their processing; we therefore don't promise that nothing is ever stored there, only that we exclusively request providers that make this commitment. According to its privacy policy, OpenRouter itself collects technical log data, does not use inputs or outputs for training, and does not keep images longer than needed to route the request, except as required for abuse detection, security, billing or legal obligations. In our OpenRouter account, storing inputs and outputs (logging) is switched off.</p>
+      <p><strong>Exception: screening for child sexual abuse material.</strong> Since 27&nbsp;October 2026, OpenRouter automatically screens all requests during processing for child sexual abuse material (CSAM), including requests with Zero Data Retention. If a request is flagged, OpenRouter may retain it together with related context (which includes photos and information from the request) for human review and, where US law requires it, report it to the National Center for Missing &amp; Exploited Children (NCMEC) and preserve it; under US law, reported content must be preserved for one year (<span class="lawtag">18 U.S.C. § 2258A</span>). OpenRouter states no period for flagged content that is not reported. According to OpenRouter, this content may not be used for other purposes or for training. We do not expect ordinary photos of faces, skin and skincare products to be flagged, but we cannot rule it out. Sources: <a href="https://openrouter.ai/blog/announcements/csam-screening/" rel="noopener">OpenRouter announcement</a>, <a href="https://openrouter.ai/docs/features/zdr" rel="noopener">ZDR documentation</a>.</p>
 
       <h4>AI results can be wrong</h4>
       <p>The results are automatically generated estimates. Lighting, image quality and skin tone can distort them, and models may work less well for some skin tones. The analysis makes no decision with legal effect about you (<span class="lawtag">Art. 22 GDPR</span>).</p>
@@ -291,7 +293,7 @@
       <ul>
         <li>events with name and time from a fixed list in the app's code, e.g. screen viewed, button tapped (with a fixed label), onboarding step, paywall shown, purchase started, completed or cancelled (with product ID, without price or payment data), changes in subscription status, durations, counts and coarse error types without content; each event with a random event ID and a sequence number;</li>
         <li>sessions: start, duration and a random ID that is new for each session;</li>
-        <li>snapshot: premium yes/no, plan (none, quarterly, yearly, other), onboarding completed, days since installation, streak length, number of check-ins, consent status;</li>
+        <li>snapshot: premium yes/no, plan (none, monthly, quarterly, yearly, other; iOS reports the monthly plan as “other”), onboarding completed, days since installation, streak length, number of check-ins, consent status;</li>
         <li>technical: app version and build, operating system version, platform, device language with region setting (e.g. "de_AT"), flag for developer builds, time received;</li>
         <li>a <strong>random installation ID</strong> generated only for this purpose. It is not the advertising ID, not the vendor ID, not the Android ID and not the relay service's identifier, and we link it to none of them.</li>
       </ul>
@@ -306,7 +308,7 @@
 
       <h3 id="abo">5.5 &middot; Subscription and payment</h3>
 
-      <p>Skinmetrics Plus is available as an auto-renewing subscription (quarterly or yearly). Purchase, payment, renewal, cancellation and refunds are handled entirely by Apple's App Store (iOS) or Google Play (Android); Apple and Google are independent controllers for this. We receive neither your name nor your payment details nor your Apple ID or Google account. The app checks your purchase status on the device using Apple's or Google's transaction data; there is no server of ours for this. From Apple and Google we only receive aggregated sales reports. You can cancel in the subscription settings of your Apple account or in Google Play under "Payments &amp; subscriptions".</p>
+      <p>Skinmetrics Plus is available as an auto-renewing subscription (monthly, quarterly or yearly). Purchase, payment, renewal, cancellation and refunds are handled entirely by Apple's App Store (iOS) or Google Play (Android); Apple and Google are independent controllers for this. We receive neither your name nor your payment details nor your Apple ID or Google account. The app checks your purchase status on the device using Apple's or Google's transaction data; there is no server of ours for this. From Apple and Google we only receive aggregated sales reports. You can cancel in the subscription settings of your Apple account or in Google Play under "Payments &amp; subscriptions".</p>
 
       <h3 id="berechtigungen">5.6 &middot; Permissions and device features</h3>
       <ul>
@@ -349,8 +351,9 @@
       <ul>
         <li><strong>Who:</strong> OpenRouter, Inc., 169 Madison Avenue, New York, NY 10016, USA.</li>
         <li><strong>Data:</strong> photos and information in the AI request (<a href="#ki">5.2</a>), without any identifier of you or your device.</li>
-        <li><strong>Role:</strong> processor, <span class="lawtag">Art. 28 GDPR</span>, on the basis of OpenRouter's Data Processing Agreement.</li>
-        <li><strong>Third country:</strong> USA. OpenRouter is not certified under the Data Privacy Framework. The basis is the standard contractual clauses in the Data Processing Agreement, <span class="lawtag">Art. 46(2)(c) GDPR</span>.</li>
+        <li><strong>Role:</strong> processor, <span class="lawtag">Art. 28 GDPR</span>, on the basis of OpenRouter's Data Processing Agreement, which applies to organisation accounts under OpenRouter's terms.</li>
+        <li><strong>Retention:</strong> no storage of content (Zero Data Retention), except for requests flagged by the screening for child sexual abuse material (see <a href="#ki">5.2</a>).</li>
+        <li><strong>Third country:</strong> USA. OpenRouter is not certified under the Data Privacy Framework. The basis is the EU standard contractual clauses 2021 (Module 2, controller to processor) in the Data Processing Agreement, <span class="lawtag">Art. 46(2)(c) GDPR</span>.</li>
       </ul>
 
       <h3>Model providers selected by OpenRouter</h3>
@@ -383,7 +386,7 @@
 
       <h3>Email</h3>
       <ul>
-        <li><strong>ImprovMX</strong> (forwarding, see <a href="#kontakt">chapter 4</a>): processor, <span class="lawtag">Art. 28 GDPR</span>, on the basis of ImprovMX's data processing agreement. Not certified under the Data Privacy Framework; transfers to the USA are based on the standard contractual clauses in that agreement, <span class="lawtag">Art. 46(2)(c) GDPR</span>.</li>
+        <li><strong>ImprovMX</strong> (forwarding, see <a href="#kontakt">chapter 4</a>): processor, <span class="lawtag">Art. 28 GDPR</span>. ImprovMX Incorporated is based in the USA and is not certified under the Data Privacy Framework. ImprovMX offers its own data processing agreement, already signed by ImprovMX, which contains the EU standard contractual clauses 2021 (Module 2) for transfers to the USA (<span class="lawtag">Art. 46(2)(c) GDPR</span>). It only takes effect once we countersign it; this has been initiated but is not yet complete (as of 23&nbsp;December 2026). We will update this passage once the agreement applies. If you want to avoid ImprovMX, you can reach us by phone or by post (see the <a href="impressum.html">Impressum</a>).</li>
         <li><strong>Google Ireland Limited</strong> (Gmail mailbox): processes messages under Google's own terms.</li>
       </ul>
 
