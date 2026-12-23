@@ -1,0 +1,6 @@
+# Security contact for skinmetrics.app and the Skinmetrics apps (QSYS GmbH, Vienna)
+Contact: mailto:support@skinmetrics.app
+Contact: tel:+43-660-3204142
+Expires: 2027-12-23T00:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://skinmetrics.app/.well-known/security.txt
