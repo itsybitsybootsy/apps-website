@@ -13,7 +13,7 @@
 .hero .hero-store-badge img { display:block; width:calc(100% - 2px); height:auto; flex:none; clip-path:inset(3px 5px); }
 .hero-play-store[hidden] { display:none!important; }
 .hero-play-store { display:flex; }
-.play-store-badge { cursor:default; }
+.play-store-badge { cursor:pointer; }
 .hero .play-store-badge img { display:block; width:calc(100% - 2px); max-width:none; height:auto; flex:none; clip-path:inset(12px 5px); }
 .skip-link { position:fixed; top:12px; left:12px; transform:translateY(-160%); z-index:100; padding:12px 18px; border-radius:8px; background:#fff; color:#293a2d; }
 .skip-link:focus { transform:none; }
@@ -122,3 +122,8 @@
 
 /* Pre-launch: replaces the App Store badge in the download section. */
 .coming-soon-note { margin:0; color:#4f6654; font-size:16px; font-weight:600; letter-spacing:-.01em; }
+
+/* Google Play badge in the download section: same crop and frame as the hero badge. */
+.closing .closing-store-invite .play-store-badge { display:inline-flex; align-items:center; justify-content:center; width:164px; height:54px; margin:0; padding:0; border:1px solid #777; border-radius:12px; background:#000; overflow:hidden; }
+.closing .closing-store-invite .play-store-badge img { display:block; width:calc(100% - 2px); max-width:none; height:auto; flex:none; clip-path:inset(12px 5px); }
+.closing .closing-store-invite .play-store-badge img:is([src$="google-play-en.png"],[src$="google-play-ar.png"],[src$="google-play-he.png"]) { width:calc((100% - 12px) * 646 / 554); clip-path:inset(18.4% 7.12% round 8px); }
