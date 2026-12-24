@@ -28,7 +28,7 @@ assert(!page.includes('data-language-search'),'language picker stays search-free
 assert(page.includes('<dialog id="language-dialog"'));
 assert(!page.includes('data-language-picker'));
 assert(page.includes('assets/css/i18n.css?v=64'));
-assert(page.includes('assets/css/hero6.css?v=24'));
+assert(page.includes('assets/css/hero6.css?v=25'));
 assert(page.includes('assets/js/hero6.js?v=15'));
 assert(page.indexOf('assets/js/i18n.js')<page.indexOf('assets/js/mobile-story.js'));
 console.log('PASS all '+catalog.languages.length+' catalogues are complete; labels, assets and all three controls are wired');

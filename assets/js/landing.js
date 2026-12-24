@@ -1,13 +1,6 @@
 /* Product tabs, the photo comparison and the existing magnetic CTA feel. */
 (function () {
   'use strict';
-  // Store presentation only: Safari keeps the iOS badge; Chrome also previews
-  // Android. No Google Play link is offered until the app is published there.
-  var userAgent = navigator.userAgent;
-  var isChrome = /(?:Chrome|CriOS)\//.test(userAgent) && !/(?:Edg|EdgiOS|EdgA|OPR|Opera|SamsungBrowser)\//.test(userAgent);
-  document.querySelectorAll('[data-google-play]').forEach(function (badge) {
-    badge.hidden = !isChrome;
-  });
   document.querySelectorAll('[data-explorer]').forEach(function (explorer) {
     var tabs = Array.from(explorer.querySelectorAll('[role="tab"]'));
     var panels = Array.from(explorer.querySelectorAll('[role="tabpanel"]'));
